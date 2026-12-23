@@ -1,0 +1,18 @@
+---
+import Closing from '../components/Closing.astro';
+import FaqSection from '../components/Faq.astro';
+import Plans from '../components/Plans.astro';
+import { dictionary } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import { getFaqs, getPlans } from '../lib/api';
+import { loadSite } from '../lib/site';
+
+const t = dictionary('fr');
+const [site, plans, faqs] = await Promise.all([loadSite(), getPlans(), getFaqs()]);
+---
+
+<Layout t={t} site={site} locale="fr" title={t.meta.plansTitle} description={t.meta.plansDescription} noindex={plans.length === 0}>
+  <Plans t={t} plans={plans} page />
+  {faqs.length > 0 && <FaqSection t={t} items={faqs} />}
+  <Closing t={t} site={site} />
+</Layout>

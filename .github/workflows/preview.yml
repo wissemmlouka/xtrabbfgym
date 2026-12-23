@@ -1,0 +1,53 @@
+# Publishes the public website as a static preview on GitHub Pages, under /premium/.
+# It starts the real platform with demonstration data, copies the pages, and leaves the rest of the gh-pages branch alone.
+name: Online preview
+
+on:
+  push:
+    branches: [premium-platform, main]
+  workflow_dispatch:
+
+concurrency:
+  group: online-preview
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the platform with demonstration data
+        run: ./tools/demo.sh
+        env:
+          STATIC_PREVIEW: "true"
+
+      - name: Export the website
+        run: |
+          docker compose -p xtra-bbf-demo --env-file .env.demo cp website:/app/dist/client "$RUNNER_TEMP/client"
+          node tools/export-preview.mjs http://localhost:8080 "$RUNNER_TEMP/client" "$RUNNER_TEMP/premium" \
+            "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/premium"
+
+      - name: Show the logs if something failed
+        if: failure()
+        run: docker compose -p xtra-bbf-demo --env-file .env.demo logs --tail 80
+
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+
+      - name: Publish
+        working-directory: pages
+        run: |
+          rm -rf premium
+          cp -r "$RUNNER_TEMP/premium" premium
+          git add -A premium
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Update the online preview from ${GITHUB_SHA::7}"
+          git push

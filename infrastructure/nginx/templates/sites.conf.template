@@ -1,0 +1,11 @@
+# Local and demonstration setup: one port per site, no TLS.
+# In production, docker-compose.production.yml replaces this file with ../tls.conf.template.
+server {
+    listen 80;
+    include snippets/public-site.conf;
+}
+
+server {
+    listen 81;
+    include snippets/admin-site.conf;
+}

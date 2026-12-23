@@ -1,0 +1,21 @@
+<article class="section light">
+  <div class="wrap"><slot /></div>
+</article>
+
+<style>
+  .wrap :global(> *) {
+    max-width: 68ch;
+  }
+  .wrap :global(h1) {
+    max-width: 16ch;
+    margin-block-end: 32px;
+  }
+  .wrap :global(h2) {
+    margin-block: 44px 10px;
+    font-size: 1.5rem;
+    letter-spacing: -0.015em;
+  }
+  .wrap :global(p + p) {
+    margin-block-start: 14px;
+  }
+</style>

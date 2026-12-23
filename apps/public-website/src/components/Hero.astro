@@ -1,0 +1,162 @@
+---
+import type { Dictionary } from '../i18n';
+import { imageSources } from '../lib/images';
+import type { Site } from '../lib/site';
+
+interface Props {
+  t: Dictionary;
+  site: Site;
+}
+const { t, site } = Astro.props;
+const custom = site.get('hero_image');
+const wide = imageSources(custom ?? '/images/hero') ?? imageSources('/images/hero')!;
+const tall = custom ? null : imageSources('/images/hero-portrait');
+---
+
+<section class="hero" id="accueil" data-section>
+  <picture class="photo">
+    {tall && <source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset={tall.avif} sizes="100vw" />}
+    {tall && <source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset={tall.webp} sizes="100vw" />}
+    {wide.avif && <source type="image/avif" srcset={wide.avif} sizes="100vw" />}
+    <source type="image/webp" srcset={wide.webp} sizes="100vw" />
+    <img src={wide.fallback} alt="" width={wide.width} height={wide.height} fetchpriority="high" />
+  </picture>
+  {!custom && <div class="lights-off" aria-hidden="true" />}
+  <div class="shade" aria-hidden="true"></div>
+  <div class="wrap content">
+    <p class="place">{site.get('hero_label') ?? 'LA MARSA · TUNISIE'}</p>
+    <h1 class="display">{site.get('hero_title') ?? 'La performance a une nouvelle adresse.'}</h1>
+    <div class="row">
+      <p class="lead">{site.get('hero_text')}</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#demande" data-open-lead="hero">{site.cta}</a>
+        <a class="btn btn-line" href="#le-club">{t.hero.explore}</a>
+      </div>
+    </div>
+  </div>
+  {!custom && <p class="note credit">{t.common.illustration}</p>}
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: min(100svh, 1080px);
+    background: var(--ink);
+    overflow: clip;
+  }
+  .photo,
+  .photo img,
+  .lights-off,
+  .shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .photo img {
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+  .shade {
+    background:
+      linear-gradient(to top, rgb(16 17 19 / 0.94) 6%, rgb(16 17 19 / 0.62) 36%, transparent 68%),
+      linear-gradient(to bottom, rgb(16 17 19 / 0.6), transparent 20%);
+  }
+  .content {
+    position: relative;
+    padding-block: 140px clamp(36px, 5vw, 72px);
+  }
+  .place {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+    margin-block-end: 18px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px 64px;
+    margin-block-start: clamp(22px, 2.6vw, 38px);
+  }
+  .display {
+    max-width: 13.5ch;
+  }
+  .lead {
+    max-width: 50ch;
+    color: var(--ivory);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .credit {
+    position: absolute;
+    inset-block-start: 92px;
+    inset-inline-end: var(--gutter);
+    color: var(--ivory);
+    opacity: 0.8;
+  }
+
+  /* The club before opening: dusk through the windows, then the lights come on, line by line. */
+  .lights-off {
+    display: none;
+  }
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .lights-off {
+      display: block;
+      background: url('/images/hero-eteint-800.webp') 50% 40% / cover var(--ink);
+      animation: switch-on 1.9s 0.25s both;
+      pointer-events: none;
+    }
+    :global(.lights-seen) .lights-off {
+      display: none;
+    }
+  }
+  @keyframes switch-on {
+    0%,
+    18% {
+      opacity: 1;
+      animation-timing-function: steps(1, end);
+    }
+    19% {
+      opacity: 0.55;
+    }
+    23% {
+      opacity: 0.95;
+    }
+    40% {
+      opacity: 0.45;
+      animation-timing-function: steps(1, end);
+    }
+    44% {
+      opacity: 0.7;
+      animation-timing-function: ease-out;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @media (max-width: 760px) {
+    .shade {
+      background:
+        linear-gradient(to top, rgb(16 17 19 / 0.96) 22%, rgb(16 17 19 / 0.72) 62%, transparent 86%),
+        linear-gradient(to bottom, rgb(16 17 19 / 0.6), transparent 20%);
+    }
+    .content {
+      padding-block-end: 40px;
+    }
+    .actions,
+    .actions .btn {
+      width: 100%;
+    }
+    .credit {
+      inset-block-start: 80px;
+    }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import Prose from '../components/Prose.astro';
+import { dictionary } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import { formatPhone, loadSite } from '../lib/site';
+
+const t = dictionary('fr');
+const site = await loadSite();
+const soon = t.common.comingSoon;
+const email = site.get('email');
+---
+
+<Layout t={t} site={site} locale="fr" title={t.meta.legalTitle}>
+  <Prose>
+    <h1 class="title">{t.footer.legal}</h1>
+    <h2>Éditeur du site</h2>
+    <p>{site.get('legal_company_name') ?? soon}</p>
+    <p>{site.address}, {t.location.country}</p>
+    {site.get('legal_registration') && <p>{site.get('legal_registration')}</p>}
+    {(site.phone || email) && <p>{[site.phone && formatPhone(site.phone), email].filter(Boolean).join(', ')}</p>}
+    <h2>Hébergement</h2>
+    <p>{site.get('legal_host') ?? soon}</p>
+    <h2>Images</h2>
+    <p>Les images signalées « {t.common.illustration} » sont des créations en trois dimensions. Elles ne représentent pas le club.</p>
+    <h2>Données personnelles</h2>
+    <p>Consultez notre <a href="/confidentialite">politique de confidentialité</a>.</p>
+  </Prose>
+</Layout>

@@ -1,0 +1,148 @@
+.panel {
+  overflow: clip;
+}
+.tabs {
+  padding-inline: 10px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  border-block-end: 1px solid var(--line);
+}
+.top p {
+  max-width: 64ch;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 10px 20px 10px 12px;
+  background: var(--surface);
+  border-block-end: 1px solid var(--line);
+}
+li:last-child {
+  border-block-end: 0;
+}
+.grip {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 40px;
+  color: #9a9b9e;
+  cursor: grab;
+}
+li:not(:has(.grip)) {
+  padding-inline-start: 20px;
+}
+img,
+.noimg {
+  flex: none;
+  width: 72px;
+  height: 52px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.noimg {
+  display: grid;
+  place-items: center;
+  background: #ececea;
+  color: #77787c;
+}
+.draft img {
+  opacity: 0.55;
+}
+.what {
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: start;
+}
+.title:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.what p {
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-weight: 560;
+}
+.state {
+  min-width: 68px;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  text-align: end;
+}
+.switch i {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 11px;
+  background: #8b8c8f;
+  transition: background-color 0.15s;
+}
+.switch i::after {
+  content: '';
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.15s;
+}
+.switch[aria-checked='true'] i {
+  background: var(--success);
+}
+.switch[aria-checked='true'] i::after {
+  translate: 16px;
+}
+.switch[aria-checked='true'] .state {
+  color: var(--success);
+}
+.tools {
+  display: flex;
+}
+.cdk-drag-preview {
+  box-shadow: var(--shadow);
+  border: 0;
+}
+.cdk-drag-placeholder {
+  opacity: 0.35;
+}
+.cdk-drag-animating,
+.cdk-drop-list-dragging li:not(.cdk-drag-placeholder) {
+  transition: transform 0.18s ease-out;
+}
+@media (max-width: 760px) {
+  li {
+    flex-wrap: wrap;
+  }
+  .what {
+    flex-basis: 55%;
+  }
+  .tools {
+    margin-inline-start: auto;
+  }
+}

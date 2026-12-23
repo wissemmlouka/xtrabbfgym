@@ -1,0 +1,17 @@
+---
+import Prose from '../components/Prose.astro';
+import { dictionary } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import { loadSite } from '../lib/site';
+
+const t = dictionary('fr');
+const site = await loadSite();
+---
+
+<Layout t={t} site={site} locale="fr" title={t.meta.notFoundTitle} noindex>
+  <Prose>
+    <h1 class="title">{t.notFound.title}</h1>
+    <p class="lead">{t.notFound.text}</p>
+    <p><a class="link" href="/">{t.notFound.back}</a></p>
+  </Prose>
+</Layout>

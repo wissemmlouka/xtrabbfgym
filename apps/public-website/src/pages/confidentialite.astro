@@ -1,0 +1,56 @@
+---
+import Prose from '../components/Prose.astro';
+import { dictionary } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import { loadSite } from '../lib/site';
+
+const t = dictionary('fr');
+const site = await loadSite();
+const email = site.get('email');
+const months = site.get('lead_retention_months');
+const tracking = Boolean(site.get('ga4_measurement_id') || site.get('meta_pixel_id'));
+---
+
+<Layout t={t} site={site} locale="fr" title={t.meta.privacyTitle}>
+  <Prose>
+    <h1 class="title">{t.footer.privacy}</h1>
+    <p class="lead">Ce que nous enregistrons quand vous nous écrivez, pourquoi, et comment garder la main.</p>
+
+    <h2>Qui est responsable de vos données</h2>
+    <p>{site.get('legal_company_name') ?? 'XTRA BBF GYM PREMIUM'}, {site.address}, {t.location.country}.</p>
+
+    <h2>Ce que nous enregistrons</h2>
+    <p>Votre nom, votre numéro de téléphone et, si vous les indiquez, votre objectif, la durée d’abonnement souhaitée et votre message.</p>
+    <p>Nous notons aussi la date de votre accord, la version de cette notice, la page d’arrivée et le site ou la campagne qui vous a mené jusqu’ici.</p>
+
+    <h2>Pourquoi</h2>
+    <p>Pour répondre à votre demande et vous parler des offres du club, avec votre accord. Vos données ne sont ni vendues ni louées.</p>
+
+    <h2>Qui y a accès</h2>
+    <p>Les membres de l’équipe chargés de vous répondre, et les prestataires techniques qui hébergent le site et envoient nos alertes internes.</p>
+
+    <h2>Combien de temps</h2>
+    <p>{months ? `Au plus ${months} mois après notre dernier échange. Vos données sont ensuite supprimées ou rendues anonymes.` : 'Le temps nécessaire au traitement de votre demande.'}</p>
+
+    <h2>Vos droits</h2>
+    <p>
+      Vous pouvez à tout moment consulter, corriger ou faire supprimer vos données, et retirer votre accord.
+      {email ? <>Écrivez à <a href={`mailto:${email}`}>{email}</a>.</> : 'Adressez-vous à l’accueil du club.'}
+    </p>
+    <p>Vous pouvez aussi vous adresser à l’Instance nationale de protection des données à caractère personnel (INPDP), en Tunisie.</p>
+
+    <h2>Cookies et services externes</h2>
+    {
+      tracking ? (
+        <p>
+          La mesure d’audience et la publicité ne démarrent que si vous les acceptez. Si vous acceptez, votre numéro peut être transmis à Meta sous une forme chiffrée irréversible pour mesurer nos campagnes. Vous pouvez changer d’avis avec le lien « Gérer les cookies » en bas de page.
+        </p>
+      ) : (
+        <p>Ce site n’utilise ni cookie publicitaire ni outil de mesure d’audience.</p>
+      )
+    }
+    <p>La carte de Google et la conversation WhatsApp ne s’ouvrent que si vous cliquez dessus.</p>
+
+    <p class="note">Version {site.get('consent_version') ?? 'à définir'}.</p>
+  </Prose>
+</Layout>

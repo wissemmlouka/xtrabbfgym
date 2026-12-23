@@ -1,0 +1,87 @@
+---
+import type { Dictionary } from '../i18n';
+import type { Faq } from '../lib/types';
+
+interface Props {
+  t: Dictionary;
+  items: Faq[];
+}
+const { t, items } = Astro.props;
+---
+
+<section class="section faq" id="faq" data-section>
+  <div class="wrap grid">
+    <h2 class="title">{t.faq.title}</h2>
+    <div>
+      {
+        items.map((f) => (
+          <details name="faq">
+            <summary>
+              <span>{f.question}</span>
+            </summary>
+            <p>{f.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--graphite);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 36px 6%;
+  }
+  details {
+    border-block-start: 1px solid var(--line);
+  }
+  details:last-child {
+    border-block-end: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    min-height: 76px;
+    padding-block: 18px;
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    font-weight: 560;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    flex: none;
+    width: 17px;
+    height: 17px;
+    background:
+      linear-gradient(var(--gold), var(--gold)) center / 100% 1.5px no-repeat,
+      linear-gradient(var(--gold), var(--gold)) center / 1.5px 100% no-repeat;
+    transition: background-size 0.3s var(--ease);
+  }
+  details[open] summary::after {
+    background-size:
+      100% 1.5px,
+      1.5px 0;
+  }
+  details p {
+    max-width: 64ch;
+    padding-block-end: 28px;
+    color: var(--soft);
+    white-space: pre-line;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

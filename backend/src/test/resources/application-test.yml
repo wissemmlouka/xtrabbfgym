@@ -1,0 +1,16 @@
+app:
+  outbox-interval: 1h
+  cookie-secure: false
+  media-dir: ./target/test-media
+  mail-from: site@example.test
+  lead-rate-limit:
+    per-minute: 1000
+    per-day: 1000
+  bootstrap-admin:
+    email: ""
+spring:
+  mail:
+    host: localhost
+logging:
+  level:
+    root: WARN

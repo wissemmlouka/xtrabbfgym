@@ -1,0 +1,18 @@
+---
+import Activities from '../components/Activities.astro';
+import Closing from '../components/Closing.astro';
+import Schedule from '../components/Schedule.astro';
+import { dictionary } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import { getActivities, getSchedule } from '../lib/api';
+import { loadSite } from '../lib/site';
+
+const t = dictionary('fr');
+const [site, activities, sessions] = await Promise.all([loadSite(), getActivities(), getSchedule()]);
+---
+
+<Layout t={t} site={site} locale="fr" title={t.meta.activitiesTitle} description={t.meta.activitiesDescription} noindex={activities.length === 0}>
+  <Activities t={t} site={site} activities={activities} page />
+  <Schedule t={t} sessions={sessions} />
+  <Closing t={t} site={site} />
+</Layout>

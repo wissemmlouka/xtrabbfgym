@@ -1,0 +1,116 @@
+<app-page-header heading="Réglages du site" />
+
+@if (list.error()) {
+  <div class="panel"><app-load-error [error]="list.error()" (retry)="list.reload()" /></div>
+} @else if (ready()) {
+  @if (toVerify()) {
+    <p class="notice">
+      <app-icon name="alert" [size]="18" />
+      <span>{{ toVerify() }} {{ toVerify() > 1 ? 'informations attendent' : 'information attend' }} votre confirmation. {{ toVerify() > 1 ? 'Elles viennent' : 'Elle vient' }} de l’ancien site et {{ toVerify() > 1 ? 'restent masquées' : 'reste masquée' }} en ligne.</span>
+    </p>
+  }
+  <form [formGroup]="form" class="layout" (ngSubmit)="$event.preventDefault()" novalidate>
+    @for (g of groups(); track g.key) {
+      <section [attr.aria-labelledby]="g.key">
+        <header>
+          <h2 [id]="g.key">{{ g.label }}</h2>
+          <p class="muted">{{ g.text }}</p>
+        </header>
+        <div class="panel">
+          @if (error()?.group === g.key) {
+            <p class="form-error" role="alert">{{ error()!.text }}</p>
+          }
+          @for (s of g.items; track s.key) {
+            <div class="item">
+              @switch (s.type) {
+                @case ('IMAGE') {
+                  <div class="group">
+                    <p class="label">{{ s.label }}</p>
+                    <app-image-input [formControlName]="s.key" [label]="s.label" />
+                    <p class="hint">{{ s.helpText }}</p>
+                  </div>
+                }
+                @case ('HOURS') {
+                  <div class="group">
+                    <p class="label">{{ s.label }}</p>
+                    <app-hours-input [formControlName]="s.key" />
+                    <p class="hint">{{ s.helpText }}</p>
+                    @if (form.controls[s.key].getError('server'); as message) {
+                      <p class="wrong" role="alert">{{ message }}</p>
+                    }
+                  </div>
+                }
+                @default {
+                  <app-field [label]="s.label" [help]="s.helpText">
+                    @switch (s.type) {
+                      @case ('LONG_TEXT') {
+                        <textarea appControl [formControlName]="s.key" rows="4"></textarea>
+                      }
+                      @case ('PHASE') {
+                        <select appControl [formControlName]="s.key">
+                          <option value="PRE_LAUNCH">Avant l’ouverture</option>
+                          <option value="OPENING">Ouverture</option>
+                          <option value="OPERATIONAL">Club ouvert</option>
+                        </select>
+                      }
+                      @case ('DATE') {
+                        <input appControl type="date" class="short" [formControlName]="s.key" />
+                      }
+                      @case ('NUMBER') {
+                        <input appControl inputmode="numeric" class="short" [formControlName]="s.key" />
+                      }
+                      @case ('PHONE') {
+                        <input appControl type="tel" class="medium" [formControlName]="s.key" />
+                      }
+                      @default {
+                        <input appControl [formControlName]="s.key" />
+                      }
+                    }
+                  </app-field>
+                }
+              }
+              @if (s.needsVerification && s.value) {
+                <div class="verify" [class.ok]="s.verified">
+                  <span>{{ s.verified ? 'Confirmé, affiché sur le site' : 'À confirmer, masqué sur le site' }}</span>
+                  <button type="button" class="btn btn-small" [class]="s.verified ? 'btn-quiet' : 'btn-line'" [disabled]="form.controls[s.key].dirty" (click)="verify(s)" [attr.aria-label]="(s.verified ? 'Retirer la confirmation : ' : 'Je confirme : ') + s.label">
+                    {{ s.verified ? 'Retirer' : 'Je confirme' }}
+                  </button>
+                </div>
+              }
+            </div>
+          }
+          <footer>
+            <button type="button" class="btn btn-primary" [attr.aria-disabled]="saving() === g.key" (click)="save(g.key, g.items)">{{ saving() === g.key ? 'Enregistrement…' : 'Enregistrer' }}</button>
+          </footer>
+        </div>
+      </section>
+    }
+  </form>
+
+  @if (retention.hasValue()) {
+    <section class="layout">
+      <section aria-labelledby="retention">
+        <header>
+          <h2 id="retention">Anciennes fiches</h2>
+          <p class="muted">Effacer les coordonnées des personnes que le club ne contacte plus.</p>
+        </header>
+        <div class="panel">
+          <div class="item">
+            <p>
+              @if (retention.value()!.expiredLeads; as n) {
+                {{ n }} {{ n > 1 ? 'fiches sont' : 'fiche est' }} sans échange depuis plus de {{ retention.value()!.retentionMonths }} mois.
+              } @else {
+                Aucune fiche n’a dépassé la durée de conservation de {{ retention.value()!.retentionMonths }} mois.
+              }
+            </p>
+            @if (retention.value()!.expiredLeads) {
+              <button type="button" class="btn btn-danger-line" (click)="applyRetention()">Anonymiser ces fiches</button>
+            }
+          </div>
+        </div>
+      </section>
+    </section>
+  }
+} @else {
+  <div class="panel pad" aria-busy="true"><span class="skeleton" style="height: 320px"></span></div>
+}

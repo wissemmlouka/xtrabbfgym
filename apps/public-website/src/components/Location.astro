@@ -1,0 +1,202 @@
+---
+import type { Dictionary } from '../i18n';
+import { formatPhone, type Site } from '../lib/site';
+
+interface Props {
+  t: Dictionary;
+  site: Site;
+  page?: boolean;
+}
+const { t, site, page = false } = Astro.props;
+const Title = page ? 'h1' : 'h2';
+const email = site.get('email');
+const opening = site.get('opening_date');
+const flag = (key: string) => (site.isVerified(key) ? '' : t.common.toConfirm);
+const time = (s: string) => s.replace(/^0/, '').replace(':', ' h ').replace(/ 00$/, '');
+function dayLabel(days: number[]) {
+  const d = [...days].sort();
+  const name = (n: number) => t.schedule.days[n - 1]!;
+  if (d.length === 1) return name(d[0]!);
+  const consecutive = d.every((x, i) => i === 0 || x === d[i - 1]! + 1);
+  if (d.length === 2) return t.location.dayPair(name(d[0]!), name(d[1]!));
+  return consecutive ? t.location.dayRange(name(d[0]!), name(d.at(-1)!)) : d.map(name).join(', ');
+}
+---
+
+<section class="section" id="contact" data-section>
+  <div class="wrap">
+    <Title class="title">{t.location.title}</Title>
+    <div class="grid">
+      <div class="map" data-map={site.mapUrl} data-title={t.location.mapTitle}>
+        <div class="cover">
+          <p class="accent">{site.get('address_street') ?? 'Espace Perle Bleue, Route de Gammarth'}</p>
+          <button type="button" class="btn btn-line" data-show-map>{t.location.showMap}</button>
+          <p class="notice">{t.location.mapNotice}</p>
+        </div>
+      </div>
+      <dl>
+        <div>
+          <dt>{t.location.address}</dt>
+          <dd>
+            <address>
+              {site.get('club_name') ?? 'XTRA BBF GYM PREMIUM'}<br />{site.get('address_street') ?? 'Espace Perle Bleue, Route de Gammarth'}<br />{site.get('address_city') ?? 'La Marsa'}, {t.location.country}
+            </address>
+          </dd>
+        </div>
+        {
+          opening && (
+            <div>
+              <dt>{t.location.openingDate}</dt>
+              <dd>
+                {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(opening))} <span class="note">{flag('opening_date')}</span>
+              </dd>
+            </div>
+          )
+        }
+        {
+          site.phone && (
+            <div>
+              <dt>{t.location.phone}</dt>
+              <dd>
+                <a href={`tel:${site.phone}`} data-track="phone_click">{formatPhone(site.phone)}</a> <span class="note">{flag('phone')}</span>
+              </dd>
+            </div>
+          )
+        }
+        {
+          site.whatsappUrl && (
+            <div>
+              <dt>{t.location.whatsapp}</dt>
+              <dd>
+                <a href={site.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp_click">{t.location.whatsappAction}</a> <span class="note">{flag('whatsapp_number')}</span>
+              </dd>
+            </div>
+          )
+        }
+        {
+          email && (
+            <div>
+              <dt>{t.location.email}</dt>
+              <dd>
+                <a href={`mailto:${email}`}>{email}</a> <span class="note">{flag('email')}</span>
+              </dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>{t.location.hours}</dt>
+          <dd>
+            {
+              site.hours.length ? (
+                <>
+                  {site.hours.map((h) => (
+                    <span class="hours">
+                      <span>{dayLabel(h.days)}</span>
+                      <span>
+                        {time(h.opens)} à {time(h.closes)}
+                      </span>
+                    </span>
+                  ))}
+                  <span class="note">{flag('opening_hours')}</span>
+                </>
+              ) : (
+                t.location.hoursEmpty
+              )
+            }
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <a class="btn btn-gold go" href={site.directionsUrl} target="_blank" rel="noopener" data-track="directions_click">{t.location.directions}</a>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(32px, 6vw, 104px);
+    margin-block-start: clamp(36px, 4vw, 64px);
+  }
+  .map {
+    min-height: 480px;
+    display: grid;
+    background: var(--card);
+  }
+  .map :global(iframe) {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    border: 0;
+  }
+  .cover {
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: 20px;
+    padding: clamp(24px, 3vw, 48px);
+  }
+  .cover .accent {
+    font-size: clamp(1.75rem, 3vw, 2.875rem);
+    line-height: 1.15;
+    max-width: 14ch;
+    margin-block-end: 12px;
+  }
+  .notice {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+  dl {
+    align-self: end;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 12px;
+    padding-block: 17px;
+    border-block-start: 1px solid var(--line);
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  address {
+    font-style: normal;
+  }
+  dd a {
+    display: inline-block;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+  .hours {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 20px;
+  }
+  .go {
+    margin-block-start: 36px;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .map,
+    .map :global(iframe) {
+      min-height: 340px;
+    }
+  }
+  @media (max-width: 560px) {
+    .go {
+      width: 100%;
+    }
+    dl > div {
+      grid-template-columns: 96px 1fr;
+    }
+  }
+</style>

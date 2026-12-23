@@ -1,0 +1,45 @@
+---
+import type { Dictionary } from '../i18n';
+
+interface Props {
+  t: Dictionary;
+}
+const { t } = Astro.props;
+---
+
+<section class="cookies no-print" data-cookies aria-label={t.cookies.title} hidden>
+  <p>{t.cookies.text} <a href="/confidentialite">{t.footer.privacy}</a></p>
+  <div>
+    <button type="button" class="btn btn-line" data-consent="refused">{t.cookies.refuse}</button>
+    <button type="button" class="btn btn-line" data-consent="granted">{t.cookies.accept}</button>
+  </div>
+</section>
+
+<style>
+  .cookies {
+    position: fixed;
+    z-index: 30;
+    inset-block-end: 24px;
+    inset-inline-start: 24px;
+    width: min(calc(100% - 48px), 460px);
+    display: grid;
+    gap: 18px;
+    padding: 24px;
+    background: var(--card);
+    color: var(--ivory);
+    border: 1px solid #56564f;
+  }
+  .cookies div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 760px) {
+    .cookies {
+      inset-inline: 0;
+      inset-block-end: 0;
+      width: 100%;
+      padding-block-end: max(24px, env(safe-area-inset-bottom));
+    }
+  }
+</style>

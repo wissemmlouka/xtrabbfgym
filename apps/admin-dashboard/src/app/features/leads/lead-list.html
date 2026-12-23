@@ -1,0 +1,104 @@
+<app-page-header heading="Prospects">
+  @if (auth.can('LEADS_EXPORT')) {
+    <a class="btn btn-line" [href]="exportUrl()" download><app-icon name="download" [size]="18" />Exporter en CSV</a>
+  }
+</app-page-header>
+
+<div class="panel">
+  <div class="filters" role="search" aria-label="Filtrer les prospects">
+    <div class="search">
+      <app-icon name="search" [size]="18" />
+      <input class="control" type="search" [formControl]="search" placeholder="Nom ou téléphone" aria-label="Rechercher par nom ou téléphone" />
+    </div>
+    <select class="control" aria-label="Statut" (change)="go({ statut: value($event) })">
+      <option value="">Tous les statuts</option>
+      @for (s of statuses; track s) {
+        <option [value]="s" [selected]="s === statut()">{{ statusLabels[s] }}</option>
+      }
+    </select>
+    <select class="control" aria-label="Canal" (change)="go({ source: value($event) })">
+      <option value="">Tous les canaux</option>
+      @for (s of sources.value(); track s) {
+        <option [value]="s" [selected]="s === source()">{{ sourceLabel(s) }}</option>
+      }
+    </select>
+    @if (auth.can('LEADS_ASSIGN')) {
+      <select class="control" aria-label="Responsable" (change)="go({ responsable: value($event) })">
+        <option value="">Toute l’équipe</option>
+        <option value="aucun" [selected]="responsable() === 'aucun'">Sans responsable</option>
+        @for (u of team.value(); track u.id) {
+          <option [value]="u.id" [selected]="u.id === responsable()">{{ u.fullName }}</option>
+        }
+      </select>
+    }
+    <div class="dates">
+    <label class="date">Du <input class="control" type="date" [value]="du() ?? ''" [max]="au() ?? ''" (change)="go({ du: value($event) })" /></label>
+    <label class="date">au <input class="control" type="date" [value]="au() ?? ''" [min]="du() ?? ''" (change)="go({ au: value($event) })" /></label>
+    </div>
+    @if (filtered()) {
+      <button type="button" class="btn btn-quiet" (click)="clear()">Tout effacer</button>
+    }
+  </div>
+
+  <app-data-table
+    caption="Prospects"
+    [columns]="columns"
+    [rows]="shown()?.items"
+    [loading]="leads.isLoading()"
+    [error]="leads.error()"
+    [sort]="sort()"
+    (sortChange)="go({ tri: $event.key + '.' + $event.direction })"
+    (retry)="leads.reload()"
+  >
+    <ng-template appCell="fullName" let-l>
+      <a class="name" [routerLink]="['/prospects', l.id]">{{ l.fullName }}</a>
+      @if (l.demo) {
+        <span class="tag tag-warning">Démo</span>
+      }
+    </ng-template>
+    <ng-template appCell="phoneNumber" let-l>
+      @if (l.phoneNumber) {
+        <a class="phone num" [href]="'tel:' + l.phoneNumber">{{ phone(l.phoneNumber) }}</a>
+      }
+    </ng-template>
+    <ng-template appCell="wish" let-l>
+      <span>{{ l.fitnessObjective ? objectives[l.fitnessObjective] : 'Non précisé' }}</span>
+      @if (l.preferredMembershipDuration) {
+        <span class="second">{{ durations[l.preferredMembershipDuration] }}</span>
+      }
+    </ng-template>
+    <ng-template appCell="source" let-l>
+      <span>{{ sourceLabel(l.source) }}</span>
+      @if (l.campaignName) {
+        <span class="second">{{ l.campaignName }}</span>
+      }
+    </ng-template>
+    <ng-template appCell="assignedUserName" let-l>
+      @if (l.assignedUserName) {
+        {{ l.assignedUserName }}
+      } @else {
+        <span class="muted">Personne</span>
+      }
+    </ng-template>
+    <ng-template appCell="status" let-l><app-status [status]="l.status" /></ng-template>
+    <ng-template appCell="createdAt" let-l><span class="num nowrap">{{ l.createdAt | date: 'd MMM, HH:mm' }}</span></ng-template>
+    <ng-template appCell="lastInteractionAt" let-l><span class="num nowrap">{{ l.lastInteractionAt | date: 'd MMM, HH:mm' }}</span></ng-template>
+    <ng-template appCell="nextFollowUpAt" let-l>
+      @if (l.nextFollowUpAt) {
+        <span class="num nowrap" [class.late]="late(l.nextFollowUpAt)">{{ l.nextFollowUpAt | date: 'd MMM, HH:mm' }}@if (late(l.nextFollowUpAt)) {<span class="sr"> (en retard)</span>}</span>
+      }
+    </ng-template>
+
+    @if (filtered()) {
+      <app-empty heading="Aucun prospect ne correspond" text="Élargissez la période ou retirez un filtre."><button type="button" class="btn btn-line" (click)="clear()">Tout effacer</button></app-empty>
+    } @else {
+      <app-empty icon="people" heading="Aucun prospect pour le moment" text="Chaque demande envoyée depuis le site apparaît ici, avec son origine." />
+    }
+  </app-data-table>
+
+  @if (shown(); as p) {
+    @if (p.total && !leads.error()) {
+      <app-paginator [page]="p.page" [size]="size" [total]="p.total" (pageChange)="go({ page: $event ? $event + 1 : null })" />
+    }
+  }
+</div>

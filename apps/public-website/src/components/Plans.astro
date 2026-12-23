@@ -1,0 +1,178 @@
+---
+import type { Dictionary } from '../i18n';
+import { formatPrice } from '../lib/site';
+import type { Plan } from '../lib/types';
+
+interface Props {
+  t: Dictionary;
+  plans: Plan[];
+  page?: boolean;
+}
+const { t, plans, page = false } = Astro.props;
+const Title = page ? 'h1' : 'h2';
+const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_MONTHS: 12 };
+---
+
+<section class="section light plans" id="abonnements" data-section data-plans={plans.length > 0 || undefined}>
+  <div class="wrap">
+    {
+      plans.length === 0 ? (
+        <div class="soon">
+          <Title class="title">{t.plans.empty}</Title>
+          <div>
+            <p class="lead">{t.plans.emptyText}</p>
+            <a class="btn btn-gold" href="#demande" data-open-lead="plans">{t.plans.emptyCta}</a>
+          </div>
+        </div>
+      ) : (
+        <>
+          <Title class="title">{t.plans.title}</Title>
+          <ul style={`--n:${Math.min(plans.length, 4)}`}>
+            {plans.map((p) => (
+              <li class:list={{ recommended: p.recommended }}>
+                <h3>{p.name}</h3>
+                <p class="price">
+                  {formatPrice(p.price)} <span>{t.plans.currency}</span>
+                </p>
+                <p class="monthly">{months[p.duration] && t.plans.perMonth(formatPrice(Math.round((p.price / months[p.duration]!) * 10) / 10))}</p>
+                {p.recommended && <p class="accent advice">{t.plans.recommended}</p>}
+                {p.benefits.length > 0 && (
+                  <ul class="benefits">
+                    {p.benefits.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+                {p.conditions && <p class="conditions">{p.conditions}</p>}
+                <a class:list={['btn', p.recommended ? 'btn-gold' : 'btn-line']} href="#demande" data-open-lead="plans" data-duration={p.duration}>
+                  {p.ctaLabel ?? t.plans.choose}
+                  <span class="sr">: {p.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .soon {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 32px 8%;
+    align-items: end;
+  }
+  .soon .title {
+    max-width: 12ch;
+  }
+  .soon div {
+    display: grid;
+    gap: 28px;
+    justify-items: start;
+  }
+  .wrap > ul {
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    margin-block-start: clamp(44px, 5vw, 84px);
+  }
+  .wrap > ul > li {
+    display: flex;
+    flex-direction: column;
+    padding: 26px clamp(18px, 2vw, 32px) 32px;
+    border-inline-start: 1px solid var(--line);
+  }
+  .wrap > ul > li.recommended {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: transparent;
+    --soft: #c9c7c0;
+    --muted: var(--grey);
+    --accent: var(--gold);
+    --line: #34352f;
+    --fg: var(--ivory);
+  }
+  h3 {
+    font-size: 1.1875rem;
+  }
+  .price {
+    margin-block-start: 26px;
+    font-size: clamp(2.5rem, 3.9vw, 3.75rem);
+    font-weight: 620;
+    font-stretch: 112%;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .price span {
+    font-size: 1.125rem;
+    letter-spacing: 0;
+    font-stretch: 100%;
+  }
+  .monthly {
+    min-height: 1.6em;
+    margin-block-start: 8px;
+    color: var(--muted);
+  }
+  .advice {
+    margin-block-start: 10px;
+    font-size: 1.1875rem;
+    color: var(--accent);
+  }
+  .benefits {
+    display: grid;
+    gap: 10px;
+    margin-block: 24px;
+    color: var(--soft);
+  }
+  .benefits li {
+    padding-inline-start: 20px;
+    position: relative;
+    line-height: 1.45;
+  }
+  .benefits li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.68em;
+    width: 9px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .conditions {
+    margin-block-end: 24px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .btn {
+    margin-block-start: auto;
+    padding-inline: 14px;
+  }
+  .monthly + .btn,
+  .advice + .btn {
+    margin-block-start: 28px;
+  }
+  @media (max-width: 1080px) {
+    .wrap > ul {
+      grid-template-columns: repeat(min(var(--n), 2), 1fr);
+      row-gap: 40px;
+    }
+  }
+  @media (max-width: 760px) {
+    .soon,
+    .wrap > ul {
+      grid-template-columns: 1fr;
+    }
+    .wrap > ul > li {
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--line);
+      padding-inline: 0;
+    }
+    .wrap > ul > li.recommended {
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+    }
+  }
+</style>

@@ -1,0 +1,10 @@
+# Development: only the database and the e-mail catcher run in Docker, reachable from your computer.
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db mailpit
+services:
+  db:
+    ports:
+      - "127.0.0.1:${DATABASE_PORT:-5432}:5432"
+  mailpit:
+    profiles: !reset []
+    ports:
+      - "127.0.0.1:1025:1025"

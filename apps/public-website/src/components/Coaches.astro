@@ -1,0 +1,76 @@
+---
+import type { Dictionary } from '../i18n';
+import type { Coach } from '../lib/types';
+import Picture from './Picture.astro';
+
+interface Props {
+  t: Dictionary;
+  coaches: Coach[];
+}
+const { t, coaches } = Astro.props;
+---
+
+<section class="section coaches" id="coachs" data-section>
+  <div class="wrap">
+    <h2 class="title">{t.coaches.title}</h2>
+    <ul>
+      {
+        coaches.map((c) => (
+          <li>
+            <Picture src={c.photoUrl} alt={c.fullName} sizes="(max-width: 700px) 100vw, 40vw" reveal />
+            <h3>{c.fullName}</h3>
+            <p class="accent role">{[c.title, c.specialization].filter(Boolean).join(', ')}</p>
+            {c.biography && <p class="bio">{c.biography}</p>}
+            {c.qualifications.length > 0 && (
+              <p class="diplomas">
+                {t.coaches.qualifications} : {c.qualifications.join(', ')}
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: clamp(36px, 4vw, 72px);
+    margin-block-start: clamp(40px, 5vw, 80px);
+  }
+  li {
+    max-width: 560px;
+  }
+  @media (min-width: 900px) {
+    li:nth-child(even) {
+      margin-block-start: 88px;
+    }
+  }
+  li :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  h3 {
+    margin-block-start: 20px;
+    font-size: 1.625rem;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+  .role {
+    font-size: 1.25rem;
+    color: var(--gold);
+  }
+  .bio {
+    margin-block-start: 12px;
+    color: var(--soft);
+    max-width: 56ch;
+  }
+  .diplomas {
+    margin-block-start: 10px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+</style>

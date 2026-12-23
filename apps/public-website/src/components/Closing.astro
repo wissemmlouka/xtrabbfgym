@@ -1,0 +1,105 @@
+---
+import type { Dictionary } from '../i18n';
+import type { Site } from '../lib/site';
+import LeadForm from './LeadForm.astro';
+import Picture from './Picture.astro';
+
+interface Props {
+  t: Dictionary;
+  site: Site;
+}
+const { t, site } = Astro.props;
+const custom = site.get('closing_image');
+---
+
+<section class="closing" id="demande" data-section>
+  <Picture src={custom ?? '/images/final'} alt="" sizes="100vw" class="bg" />
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 class="title">{site.get('closing_title') ?? 'Votre prochain niveau commence ici.'}</h2>
+      <p class="lead">{site.get('closing_text')}</p>
+      {!custom && <p class="note">{t.common.illustration}</p>}
+    </div>
+    <div class="panel">
+      <p class="intro">{t.form.intro[site.phase]}</p>
+      <LeadForm t={t} site={site} id="c" submitLabel={site.closingCta} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    isolation: isolate;
+    background: var(--ink);
+    padding-block: clamp(72px, 9vw, 144px);
+  }
+  .closing :global(.bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .closing :global(.bg img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 50%;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr minmax(380px, 540px);
+    gap: 48px 8%;
+    align-items: end;
+  }
+  .copy {
+    display: grid;
+    gap: 22px;
+    padding: 28px 28px 28px 0;
+    background: radial-gradient(farthest-side at 30% 55%, rgb(16 17 19 / 0.86), rgb(16 17 19 / 0));
+  }
+  .title {
+    max-width: 10ch;
+    font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+  }
+  .copy .lead {
+    max-width: 44ch;
+    color: var(--ivory);
+  }
+  .copy .note {
+    color: var(--ivory);
+    opacity: 0.8;
+  }
+  .panel {
+    padding: clamp(24px, 3vw, 44px);
+    background: var(--graphite);
+  }
+  .intro {
+    margin-block-end: 24px;
+    color: var(--soft);
+  }
+  .panel:has([data-lead-done]:not([hidden])) .intro {
+    display: none;
+  }
+  @media (max-width: 960px) {
+    .closing {
+      padding-block-end: 0;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: 0;
+    }
+    .copy {
+      padding: 180px var(--gutter) 0;
+      background: linear-gradient(transparent, rgb(16 17 19 / 0.85) 40%);
+    }
+    .closing :global(.bg) {
+      inset-block-end: auto;
+      height: 620px;
+      mask-image: linear-gradient(#000 60%, transparent);
+    }
+    .panel {
+      padding-inline: var(--gutter);
+      padding-block-end: 64px;
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import Closing from '../components/Closing.astro';
+import Location from '../components/Location.astro';
+import { dictionary } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import { loadSite } from '../lib/site';
+
+const t = dictionary('fr');
+const site = await loadSite();
+---
+
+<Layout t={t} site={site} locale="fr" title={t.meta.contactTitle} description={t.meta.contactDescription}>
+  <Location t={t} site={site} page />
+  <Closing t={t} site={site} />
+</Layout>

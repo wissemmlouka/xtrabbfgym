@@ -1,0 +1,44 @@
+---
+import Activities from '../components/Activities.astro';
+import Closing from '../components/Closing.astro';
+import Club from '../components/Club.astro';
+import Coaches from '../components/Coaches.astro';
+import FaqSection from '../components/Faq.astro';
+import Hero from '../components/Hero.astro';
+import Location from '../components/Location.astro';
+import Plans from '../components/Plans.astro';
+import Spaces from '../components/Spaces.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { dictionary, type Locale } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import { getActivities, getCoaches, getFaqs, getGallery, getPlans, getTestimonials } from '../lib/api';
+import { loadSite } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = dictionary(locale);
+const [site, activities, plans, coaches, gallery, testimonials, faqs] = await Promise.all([
+  loadSite(),
+  getActivities(),
+  getPlans(),
+  getCoaches(),
+  getGallery(),
+  getTestimonials(),
+  getFaqs(),
+]);
+---
+
+<Layout t={t} site={site} locale={locale} title={t.meta.homeTitle} description={t.meta.homeDescription} overlay>
+  <Hero t={t} site={site} />
+  <Club t={t} site={site} />
+  <Spaces t={t} site={site} images={gallery} />
+  <Activities t={t} site={site} activities={activities} />
+  {coaches.length > 0 && <Coaches t={t} coaches={coaches} />}
+  <Plans t={t} plans={plans} />
+  {testimonials.length > 0 && <Testimonials t={t} items={testimonials} />}
+  <Location t={t} site={site} />
+  {faqs.length > 0 && <FaqSection t={t} items={faqs} />}
+  <Closing t={t} site={site} />
+</Layout>

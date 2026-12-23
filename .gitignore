@@ -1,7 +1,25 @@
+# Dependencies and builds
 node_modules/
 dist/
-data/
-.env
-*.log
-.claude/
 dist-pages/
+target/
+.astro/
+.angular/
+coverage/
+test-results/
+playwright-report/
+
+# Local data and secrets
+data/
+backups/
+certs/
+.env
+.env.*
+!.env.example
+*.log
+
+# Tools
+.claude/
+.idea/
+.vscode/
+.DS_Store

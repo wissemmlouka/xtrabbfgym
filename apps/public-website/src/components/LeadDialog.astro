@@ -1,0 +1,74 @@
+---
+import type { Dictionary } from '../i18n';
+import type { Site } from '../lib/site';
+import LeadForm from './LeadForm.astro';
+
+interface Props {
+  t: Dictionary;
+  site: Site;
+}
+const { t, site } = Astro.props;
+---
+
+<dialog class="lead" id="lead-dialog" aria-labelledby="lead-title">
+  <button class="close" type="button" data-close-dialog aria-label={t.common.close}><span></span><span></span></button>
+  <h2 id="lead-title">{t.form.title[site.phase]}</h2>
+  <p class="intro">{t.form.intro[site.phase]}</p>
+  <LeadForm t={t} site={site} id="d" submitLabel={site.cta} />
+</dialog>
+
+<style>
+  .lead {
+    width: min(100%, 580px);
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    margin-inline-start: auto;
+    padding: clamp(24px, 5vw, 56px) clamp(20px, 5vw, 56px) 40px;
+    background: var(--graphite);
+    color: var(--ivory);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .lead[open] {
+    animation: enter 0.45s var(--ease);
+  }
+  @keyframes enter {
+    from {
+      translate: 80px 0;
+      opacity: 0;
+    }
+  }
+  h2 {
+    max-width: 12ch;
+    font-size: clamp(2rem, 4vw, 2.875rem);
+    font-stretch: 114%;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+  .intro {
+    margin-block: 14px 28px;
+    color: var(--soft);
+    max-width: 46ch;
+  }
+  .lead:has([data-lead-done]:not([hidden])) :is(h2, .intro) {
+    display: none;
+  }
+  .close {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-end: 14px;
+    width: 48px;
+    height: 48px;
+  }
+  .close span {
+    position: absolute;
+    inset: 23px 11px auto;
+    height: 2px;
+    background: currentColor;
+    rotate: 45deg;
+  }
+  .close span + span {
+    rotate: -45deg;
+  }
+</style>

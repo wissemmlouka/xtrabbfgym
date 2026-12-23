@@ -1,0 +1,59 @@
+<app-page-header heading="Contenu du site" />
+
+<div class="panel">
+  <nav class="tabs" aria-label="Rubriques du site">
+    @for (m of modules; track m.slug) {
+      <a [routerLink]="['/contenu', m.slug]" routerLinkActive="on" ariaCurrentWhenActive="page">{{ m.label }}</a>
+    }
+  </nav>
+  <div class="top">
+    <p class="muted">{{ config().text }}</p>
+    <button type="button" class="btn btn-primary" (click)="edit()"><app-icon name="plus" [size]="18" />{{ config().add }}</button>
+  </div>
+
+  @if (list.error()) {
+    <app-load-error [error]="list.error()" (retry)="list.reload()" />
+  } @else if (items(); as all) {
+    @if (all.length) {
+      <ul cdkDropList (cdkDropListDropped)="drop($event)" [cdkDropListDisabled]="config().fixedOrder">
+        @for (item of all; track item.id; let i = $index; let first = $first; let last = $last) {
+          <li cdkDrag cdkDragLockAxis="y" [class.draft]="!item.published">
+            @if (!config().fixedOrder) {
+              <span class="grip" cdkDragHandle title="Glisser pour changer l’ordre"><app-icon name="grip" /></span>
+            }
+            @if (config().image; as key) {
+              @if (item[key]) {
+                <img [src]="preview($any(item[key]))" alt="" loading="lazy" />
+              } @else {
+                <span class="noimg"><app-icon name="image" /></span>
+              }
+            }
+            <div class="what">
+              <button type="button" class="title" (click)="edit(item)">{{ config().title(item) }}</button>
+              <p class="muted">{{ config().summary(item) }}</p>
+            </div>
+            <button type="button" class="switch" role="switch" [attr.aria-checked]="item.published" [attr.aria-label]="'En ligne : ' + config().title(item)" [disabled]="busy() === item.id" (click)="publish(item)">
+              <span class="state">{{ item.published ? 'En ligne' : 'Brouillon' }}</span><i></i>
+            </button>
+            <div class="tools">
+              @if (!config().fixedOrder) {
+                <button type="button" class="icon-btn" [disabled]="first" (click)="moveTo(i, i - 1)" [attr.aria-label]="'Monter : ' + config().title(item)"><app-icon name="up" [size]="18" /></button>
+                <button type="button" class="icon-btn" [disabled]="last" (click)="moveTo(i, i + 1)" [attr.aria-label]="'Descendre : ' + config().title(item)"><app-icon name="down" [size]="18" /></button>
+              }
+              <button type="button" class="icon-btn" (click)="edit(item)" [attr.aria-label]="'Modifier : ' + config().title(item)"><app-icon name="note" [size]="18" /></button>
+              <button type="button" class="icon-btn" (click)="remove(item)" [attr.aria-label]="'Supprimer : ' + config().title(item)"><app-icon name="trash" [size]="18" /></button>
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <app-empty icon="page" [heading]="config().empty" text="Tant que rien n’est publié, cette rubrique reste masquée sur le site." />
+    }
+  } @else {
+    <ul aria-busy="true">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <li><span class="skeleton" style="width: 30%"></span></li>
+      }
+    </ul>
+  }
+</div>

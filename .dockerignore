@@ -1,5 +1,7 @@
-node_modules
-dist
-data
-.env
-.git
+*
+!apps/admin-dashboard
+!infrastructure/nginx
+**/node_modules
+**/dist
+**/.angular
+**/.env*

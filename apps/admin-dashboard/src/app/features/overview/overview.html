@@ -1,0 +1,140 @@
+<app-page-header heading="Vue d’ensemble" [text]="wholeTeam() ? undefined : 'Résultats des prospects qui vous sont attribués.'" />
+
+<div class="filters" role="group" aria-label="Période">
+  <div class="segmented">
+    @for (p of presets; track p.days) {
+      <button type="button" [attr.aria-pressed]="isPreset(p.days)" (click)="preset(p.days)">{{ p.label }}</button>
+    }
+  </div>
+  <div class="range">
+    <label>Du <input class="control" type="date" [value]="from()" [max]="to()" (change)="setDate('from', $any($event.target).value)" /></label>
+    <label>au <input class="control" type="date" [value]="to()" [min]="from()" [max]="today" (change)="setDate('to', $any($event.target).value)" /></label>
+  </div>
+</div>
+
+@if (data()?.containsDemoData) {
+  <p class="demo"><app-icon name="alert" [size]="18" /> Ces chiffres comprennent des prospects de démonstration. Ils ne décrivent pas l’activité réelle du club.</p>
+}
+
+@if (report.error() && !data()) {
+  <div class="panel"><app-load-error [error]="report.error()" (retry)="report.reload()" /></div>
+} @else {
+  <div class="grid" [class.stale]="report.isLoading() && data()" [attr.aria-busy]="report.isLoading()">
+    <section class="panel figures" aria-label="Chiffres de la période">
+      @if (data(); as d) {
+        <div class="lead">
+          <p>Demandes reçues</p>
+          <strong>{{ d.total | number }}</strong>
+          <p class="muted">{{ change() }}</p>
+        </div>
+        <div>
+          <p>Contactés</p>
+          <strong>{{ d.byStatus.CONTACTED ?? 0 | number }}</strong>
+        </div>
+        <div>
+          <p>Intéressés</p>
+          <strong>{{ d.byStatus.INTERESTED ?? 0 | number }}</strong>
+        </div>
+        <div>
+          <p>Inscrits</p>
+          <strong>{{ d.byStatus.CONVERTED ?? 0 | number }}</strong>
+        </div>
+        <div>
+          <p>Taux d’inscription</p>
+          <strong>{{ d.conversionRate === null ? 'n. c.' : (d.conversionRate | percent: '1.0-1') }}</strong>
+          @if (d.conversionRate === null) {
+            <p class="muted">Aucune demande à mesurer</p>
+          }
+        </div>
+      } @else {
+        @for (n of [1, 2, 3, 4, 5]; track n) {
+          <div [class.lead]="n === 1"><span class="skeleton" style="width: 60%"></span><span class="skeleton" style="width: 40%; height: 30px; margin-top: 12px"></span></div>
+        }
+      }
+    </section>
+
+    <section class="panel pad trend">
+      <header>
+        <h2>Demandes et inscriptions</h2>
+        <div class="segmented" role="group" aria-label="Regrouper par">
+          @for (b of buckets; track b.value) {
+            <button type="button" [attr.aria-pressed]="bucket() === b.value" (click)="bucket.set(b.value)">{{ b.label }}</button>
+          }
+        </div>
+      </header>
+      @if (data(); as d) {
+        @if (d.total || hasConversions(d)) {
+          <app-trend-chart [points]="d.trend" [bucket]="d.bucket" />
+        } @else {
+          <app-empty icon="overview" heading="Aucune demande sur cette période" text="Les demandes envoyées depuis le site apparaissent ici dès leur enregistrement." />
+        }
+      } @else {
+        <span class="skeleton" style="height: 260px"></span>
+      }
+    </section>
+
+    <section class="panel todo" aria-labelledby="todo">
+      <h2 id="todo">À traiter</h2>
+      <ul>
+        <li>
+          <a routerLink="/relances" [queryParams]="{ vue: 'OVERDUE' }"><span>Relances en retard</span><b class="num" [class.hot]="counts()?.overdue">{{ counts()?.overdue ?? '…' }}</b></a>
+        </li>
+        <li>
+          <a routerLink="/relances" [queryParams]="{ vue: 'TODAY' }"><span>Relances d’aujourd’hui</span><b class="num">{{ counts()?.today ?? '…' }}</b></a>
+        </li>
+        <li>
+          <a routerLink="/prospects" [queryParams]="{ statut: 'NEW', du: from(), au: to() }"><span>Nouveaux prospects <small class="muted">sur la période</small></span><b class="num">{{ data() ? (data()!.byStatus.NEW ?? 0) : '…' }}</b></a>
+        </li>
+        @if (wholeTeam()) {
+          <li>
+            <a routerLink="/prospects" [queryParams]="{ responsable: 'aucun', du: from(), au: to() }"><span>Sans responsable <small class="muted">sur la période</small></span><b class="num">{{ data()?.unassigned ?? '…' }}</b></a>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="panel pad statuses">
+      <h2>Où en sont ces prospects</h2>
+      <ul>
+        @for (s of statuses; track s) {
+          <li>
+            <a routerLink="/prospects" [queryParams]="{ statut: s, du: from(), au: to() }"><app-status [status]="s" /></a>
+            <span class="track"><i [style.width.%]="((data()?.byStatus?.[s] ?? 0) / topStatus()) * 100"></i></span>
+            <b class="num">{{ data()?.byStatus?.[s] ?? 0 }}</b>
+            <span class="num muted">{{ data()?.total ? ((data()!.byStatus[s] ?? 0) / data()!.total | percent) : '' }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="panel pad sources">
+      <h2>D’où viennent les demandes</h2>
+      @if (sources().length) {
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Canal</th>
+              <th scope="col">Demandes</th>
+              <th scope="col" class="end" title="Intéressés, visites réservées et inscrits">Qualifiés</th>
+              <th scope="col" class="end">Inscrits</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of sources(); track s.source) {
+              <tr>
+                <th scope="row">{{ sourceLabel(s.source) }}</th>
+                <td>
+                  <div class="cell"><span class="track"><i [style.width.%]="(s.leads / topSource()) * 100"></i></span><b class="num">{{ s.leads }}</b></div>
+                </td>
+                <td class="end num">{{ s.qualified }}</td>
+                <td class="end num">{{ s.converted }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else if (data()) {
+        <app-empty icon="megaphone" heading="Aucun canal à comparer" text="Utilisez les liens de la page Campagnes dans vos publications : chaque demande sera rattachée à son origine." />
+      }
+    </section>
+  </div>
+}

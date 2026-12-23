@@ -1,0 +1,26 @@
+# docker compose -f docker-compose.yml -f docker-compose.production.yml up -d --build
+services:
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      COOKIE_SECURE: "true"
+      DEMO_MODE: "false"
+      API_DOCS_ENABLED: "false"
+      SITE_URL: https://${PUBLIC_HOST}
+      ADMIN_URL: https://${ADMIN_HOST}
+
+  website:
+    environment:
+      SITE_URL: https://${PUBLIC_HOST}
+
+  gateway:
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set PUBLIC_HOST in .env}
+      ADMIN_HOST: ${ADMIN_HOST:?Set ADMIN_HOST in .env}
+    ports: !override
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infrastructure/nginx/tls.conf.template:/etc/nginx/templates/sites.conf.template:ro
+      - ${CERTS_DIR:-./certs}:/etc/nginx/certs:ro
+      - ${ACME_DIR:-./certs/acme}:/var/www/acme:ro

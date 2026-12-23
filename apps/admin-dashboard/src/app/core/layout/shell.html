@@ -1,0 +1,40 @@
+<a class="skip" href="#contenu" (click)="main.focus(); $event.preventDefault()">Aller au contenu</a>
+<header class="topbar">
+  <button type="button" class="burger" (click)="open.set(true)" aria-label="Ouvrir le menu" [attr.aria-expanded]="open()"><app-icon name="menu" [size]="22" /></button>
+  <app-brand />
+</header>
+@if (open()) {
+  <div class="veil" (click)="open.set(false)"></div>
+}
+<aside [class.open]="open()" [cdkTrapFocus]="open()">
+  <div class="brand"><app-brand /></div>
+  <nav aria-label="Navigation principale">
+    @for (group of groups(); track group.label) {
+      <h2 [id]="'g' + $index">{{ group.label }}</h2>
+      <ul [attr.aria-labelledby]="'g' + $index">
+        @for (e of group.entries; track e.path) {
+          <li>
+            <a [routerLink]="e.path" routerLinkActive="on" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: e.path === '/' }">
+              <app-icon [name]="e.icon" />
+              <span>{{ e.label }}</span>
+              @if (e.path === '/relances' && due()) {
+                <span class="count num">{{ due() }}<span class="sr"> à traiter</span></span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </nav>
+  <div class="me">
+    <div class="who">
+      <p>{{ auth.user()?.fullName }}</p>
+      <p class="role">{{ role() }}</p>
+    </div>
+    <a class="icon" routerLink="/mot-de-passe" aria-label="Changer mon mot de passe" title="Changer mon mot de passe"><app-icon name="user" /></a>
+    <button type="button" class="icon" (click)="logout()" aria-label="Se déconnecter" title="Se déconnecter"><app-icon name="logout" /></button>
+  </div>
+</aside>
+<main id="contenu" tabindex="-1" #main>
+  <router-outlet />
+</main>

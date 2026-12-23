@@ -1,0 +1,36 @@
+# Production: two host names, HTTPS only.
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_session_cache shared:tls:10m;
+ssl_session_timeout 1d;
+ssl_session_tickets off;
+
+server {
+    listen 80 default_server;
+    # Certificate renewal (HTTP-01 challenge)
+    location /.well-known/acme-challenge/ {
+        root /var/www/acme;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${PUBLIC_HOST};
+    ssl_certificate /etc/nginx/certs/public/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/public/privkey.pem;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    include snippets/public-site.conf;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${ADMIN_HOST};
+    ssl_certificate /etc/nginx/certs/admin/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/admin/privkey.pem;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    include snippets/admin-site.conf;
+}

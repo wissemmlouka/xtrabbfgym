@@ -1,0 +1,124 @@
+---
+import type { Dictionary } from '../i18n';
+import { formatPhone, type Site } from '../lib/site';
+import Logo from './Logo.astro';
+
+interface Props {
+  t: Dictionary;
+  site: Site;
+  tracking: boolean;
+}
+const { t, site, tracking } = Astro.props;
+const instagram = site.get('instagram_url');
+const facebook = site.get('facebook_url');
+const google = site.get('google_business_url');
+const email = site.get('email');
+---
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <Logo />
+        <address>{site.address}, {t.location.country}</address>
+      </div>
+      <nav aria-label={t.footer.navigation}>
+        <a href="/#le-club">{t.nav.club}</a>
+        <a href="/#espaces">{t.nav.spaces}</a>
+        <a href="/activites">{t.nav.activities}</a>
+        <a href="/abonnements">{t.nav.plans}</a>
+        <a href="/contact">{t.nav.contact}</a>
+      </nav>
+      <ul>
+        {site.phone && <li><a href={`tel:${site.phone}`} data-track="phone_click">{formatPhone(site.phone)}</a></li>}
+        {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
+        {site.whatsappUrl && <li><a href={site.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp</a></li>}
+        {instagram && <li><a href={instagram} target="_blank" rel="noopener">Instagram</a></li>}
+        {facebook && <li><a href={facebook} target="_blank" rel="noopener">Facebook</a></li>}
+        {google && <li><a href={google} target="_blank" rel="noopener">Google</a></li>}
+      </ul>
+    </div>
+    <div class="legal">
+      <p>© {new Date().getFullYear()} XTRA BBF Premium. {t.footer.rights}</p>
+      <a href="/confidentialite">{t.footer.privacy}</a>
+      <a href="/mentions-legales">{t.footer.legal}</a>
+      {tracking && <button type="button" data-manage-cookies>{t.cookies.manage}</button>}
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--ink);
+    color: var(--ivory);
+    padding-block: clamp(56px, 6vw, 96px) 36px;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 6fr 3fr 3fr;
+    gap: 40px;
+  }
+  .brand :global(b) {
+    font-size: clamp(1.75rem, 3vw, 2.625rem);
+  }
+  .brand :global(i) {
+    font-size: clamp(1.9rem, 3.3vw, 2.875rem);
+  }
+  address {
+    margin-block-start: 18px;
+    font-style: normal;
+    color: var(--soft);
+    max-width: 32ch;
+  }
+  nav,
+  .top ul {
+    display: grid;
+    align-content: start;
+  }
+  .top :is(nav, ul) a {
+    display: inline-block;
+    padding-block: 6px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a:hover,
+  button:hover {
+    color: var(--gold);
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin-block-start: clamp(48px, 5vw, 80px);
+    padding-block-start: 22px;
+    border-block-start: 1px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .legal p {
+    margin-inline-end: auto;
+    padding-block: 6px;
+  }
+  .legal :is(a, button) {
+    padding-block: 6px;
+    text-underline-offset: 4px;
+  }
+  .legal button {
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    footer {
+      padding-block-end: 108px;
+    }
+    .top {
+      grid-template-columns: 2fr 3fr;
+      gap: 32px 24px;
+    }
+    .brand {
+      grid-column: 1 / -1;
+    }
+    .legal p {
+      width: 100%;
+    }
+  }
+</style>

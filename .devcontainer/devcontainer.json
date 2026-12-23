@@ -1,0 +1,12 @@
+{
+  "name": "XTRA BBF Premium, demonstration",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "postAttachCommand": "./tools/demo.sh",
+  "forwardPorts": [8080, 8081],
+  "portsAttributes": {
+    "8080": { "label": "Website", "onAutoForward": "notify" },
+    "8081": { "label": "Dashboard", "onAutoForward": "notify" }
+  }
+}

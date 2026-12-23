@@ -1,0 +1,83 @@
+.panel {
+  overflow: clip;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-block-end: 1px solid var(--line);
+}
+.search {
+  position: relative;
+  flex: 1 1 170px;
+  max-width: 320px;
+}
+.search app-icon {
+  position: absolute;
+  inset-block-start: 11px;
+  inset-inline-start: 12px;
+  color: var(--text-2);
+  pointer-events: none;
+}
+.search .control {
+  padding-inline-start: 38px;
+}
+select.control {
+  width: auto;
+  max-width: 172px;
+}
+.date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+}
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.date .control {
+  width: 142px;
+  padding-inline: 10px 8px;
+  color: var(--text);
+}
+.name {
+  margin-inline-end: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.phone {
+  display: inline-block;
+  padding-block: 3px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.phone:hover {
+  text-decoration: underline;
+}
+.second {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+.late {
+  color: var(--danger);
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .filters select.control {
+    flex: 1 1 45%;
+    max-width: none;
+  }
+}

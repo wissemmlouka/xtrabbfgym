@@ -1,0 +1,198 @@
+---
+import type { Dictionary } from '../i18n';
+import type { Site } from '../lib/site';
+import Logo from './Logo.astro';
+
+interface Props {
+  t: Dictionary;
+  site: Site;
+  hasCoaches: boolean;
+  overlay: boolean;
+}
+const { t, site, hasCoaches, overlay } = Astro.props;
+const links = [
+  ['/#accueil', t.nav.home],
+  ['/#le-club', t.nav.club],
+  ['/#espaces', t.nav.spaces],
+  ['/#activites', t.nav.activities],
+  ...(hasCoaches ? [['/#coachs', t.nav.coaches]] : []),
+  ['/#abonnements', t.nav.plans],
+  ['/#contact', t.nav.contact],
+] as [string, string][];
+---
+
+<header class:list={['bar', { overlay }]} data-header>
+  <a class="brand" href="/"><Logo /><span class="sr">, {t.nav.homeLink}</span></a>
+  <nav aria-label={t.nav.label}>
+    {links.slice(1).map(([href, label]) => <a href={href} data-nav>{label}</a>)}
+  </nav>
+  <a class="btn btn-gold cta" href="#demande" data-open-lead="header">{site.cta}</a>
+  <button class="burger" type="button" aria-label={t.nav.open} aria-haspopup="dialog" data-open-menu><span></span><span></span></button>
+</header>
+
+<dialog class="drawer" id="menu" aria-label={t.nav.label}>
+  <div class="drawer-top">
+    <Logo />
+    <button class="close" type="button" data-close-dialog aria-label={t.nav.close}><span></span><span></span></button>
+  </div>
+  <nav aria-label={t.nav.label}>
+    {links.map(([href, label]) => <a href={href} data-close-dialog>{label}</a>)}
+  </nav>
+  <div class="drawer-end">
+    <a class="btn btn-gold" href="#demande" data-open-lead="menu">{site.cta}</a>
+    {site.whatsappUrl && <a class="btn btn-line" href={site.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp_click">{t.location.whatsappAction}</a>}
+  </div>
+</dialog>
+
+<style>
+  .bar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 32px);
+    min-height: 76px;
+    padding: 11px var(--gutter);
+    color: var(--ivory);
+    background: var(--ink);
+    transition: background-color 0.35s;
+  }
+  .overlay {
+    margin-block-end: -76px;
+  }
+  .overlay:not(.solid) {
+    background: transparent;
+  }
+  .brand {
+    text-decoration: none;
+    margin-inline-end: auto;
+    padding-block: 10px;
+  }
+  .bar nav {
+    display: flex;
+    gap: clamp(14px, 1.7vw, 30px);
+  }
+  .bar nav a {
+    position: relative;
+    padding-block: 12px;
+    font-size: 0.9688rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .bar nav a::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 7px;
+    height: 1px;
+    background: var(--gold);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.35s var(--ease);
+  }
+  .bar nav a:hover::after,
+  .bar nav a[aria-current]::after {
+    scale: 1 1;
+  }
+  .cta {
+    min-height: 48px;
+    padding: 11px 20px;
+    font-size: 0.9688rem;
+  }
+  .burger {
+    display: none;
+    width: 48px;
+    height: 48px;
+    margin-inline-end: -12px;
+    place-content: center;
+    gap: 8px;
+  }
+  .burger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: currentColor;
+  }
+  @media (max-width: 1120px) {
+    .bar nav {
+      display: none;
+    }
+    .burger {
+      display: grid;
+    }
+  }
+  @media (max-width: 640px) {
+    .cta {
+      display: none;
+    }
+  }
+
+  .drawer {
+    width: 100%;
+    max-width: 480px;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 14px var(--gutter) max(28px, env(safe-area-inset-bottom));
+    background: var(--graphite);
+    color: var(--ivory);
+    overflow-y: auto;
+  }
+  .drawer[open] {
+    display: flex;
+    flex-direction: column;
+    animation: slide 0.4s var(--ease);
+  }
+  @keyframes slide {
+    from {
+      translate: 60px 0;
+      opacity: 0;
+    }
+  }
+  .drawer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 48px;
+  }
+  .close {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    margin-inline-end: -12px;
+  }
+  .close span {
+    position: absolute;
+    inset: 23px 11px auto;
+    height: 2px;
+    background: currentColor;
+    rotate: 45deg;
+  }
+  .close span + span {
+    rotate: -45deg;
+  }
+  .drawer nav {
+    display: grid;
+    margin-block: auto;
+    padding-block: 24px;
+  }
+  .drawer nav a {
+    padding-block: 9px;
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+    font-weight: 600;
+    font-stretch: 114%;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .drawer nav a:hover {
+    color: var(--gold);
+  }
+  .drawer-end {
+    display: grid;
+    gap: 12px;
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import type { Dictionary } from '../i18n';
+import type { Testimonial } from '../lib/types';
+import Picture from './Picture.astro';
+
+interface Props {
+  t: Dictionary;
+  items: Testimonial[];
+}
+const { t, items } = Astro.props;
+---
+
+<section class="section light" id="temoignages" data-section>
+  <div class="wrap">
+    <h2 class="title">{t.testimonials.title}</h2>
+    <ul>
+      {
+        items.map((i) => (
+          <li>
+            <blockquote class="accent">{i.content}</blockquote>
+            <div class="by">
+              {i.photoUrl && <Picture src={i.photoUrl} alt="" sizes="56px" class="face" />}
+              <p>
+                <b>{i.displayName}</b>
+                <span>{i.origin}</span>
+                {i.rating && <span>{t.testimonials.rating(i.rating)}</span>}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: clamp(40px, 5vw, 88px);
+    margin-block-start: clamp(36px, 4vw, 64px);
+  }
+  blockquote {
+    font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+    line-height: 1.34;
+    white-space: pre-line;
+  }
+  .by {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-block-start: 22px;
+  }
+  .by p {
+    display: grid;
+    line-height: 1.4;
+  }
+  .by span {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .by :global(.face img) {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+</style>

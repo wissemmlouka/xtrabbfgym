@@ -1,0 +1,182 @@
+<a class="back" routerLink="/prospects"><app-icon name="left" [size]="16" />Prospects</a>
+
+@if (lead.error() && !value()) {
+  <div class="panel"><app-load-error [error]="lead.error()" (retry)="lead.reload()" /></div>
+} @else if (value(); as l) {
+  <header class="head">
+    <div>
+      <h1>{{ l.fullName }}</h1>
+      <p class="muted">
+        {{ requests[l.requestType] }}, demande reçue le {{ l.createdAt | date: "d MMMM yyyy 'à' HH:mm" }}
+        @if (l.demo) {
+          <span class="tag tag-warning">Prospect de démonstration</span>
+        }
+        @if (l.anonymized) {
+          <span class="tag">Fiche anonymisée</span>
+        }
+      </p>
+    </div>
+    @if (l.phoneNumber && !l.anonymized) {
+      <div class="actions">
+        <a class="btn btn-primary" [href]="'tel:' + l.phoneNumber" (click)="prepare('CALL')"><app-icon name="phone" [size]="18" /><span>Appeler <span class="num">{{ phone() }}</span></span></a>
+        <a class="btn btn-line" [href]="whatsapp()" target="_blank" rel="noopener" (click)="prepare('WHATSAPP')"><app-icon name="chat" [size]="18" />WhatsApp</a>
+      </div>
+    }
+  </header>
+
+  <section class="panel steps" aria-label="Statut">
+    <ol>
+      @for (s of path; track s; let i = $index) {
+        <li [class.past]="i < step()" [class.now]="l.status === s">
+          <button type="button" (click)="move(s)" [disabled]="l.anonymized" [attr.aria-current]="l.status === s ? 'step' : null">
+            <span class="dot">@if (i < step()) {<app-icon name="check" [size]="14" />}</span>{{ statusLabels[s] }}
+          </button>
+        </li>
+      }
+    </ol>
+    <button type="button" class="lost" [class.now]="l.status === 'LOST'" [disabled]="l.anonymized" (click)="move('LOST')" [attr.aria-current]="l.status === 'LOST' ? 'step' : null">
+      <app-icon name="close" [size]="16" />Perdu
+    </button>
+  </section>
+
+  <div class="cols">
+    <section class="panel journal" aria-labelledby="journal">
+      <h2 id="journal">Suivi</h2>
+      @if (!l.anonymized) {
+        <form (submit)="log(); $event.preventDefault()">
+          <div class="segmented" role="group" aria-label="Type d’entrée">
+            @for (e of entries; track e.type) {
+              <button type="button" [attr.aria-pressed]="entry() === e.type" (click)="entry.set(e.type)">{{ e.label }}</button>
+            }
+          </div>
+          <textarea #composer class="control" rows="3" maxlength="2000" [formControl]="text" [placeholder]="placeholder()" aria-label="Texte à ajouter au suivi"></textarea>
+          <button type="submit" class="btn btn-primary" [attr.aria-disabled]="saving() || !text.value.trim()">Ajouter au suivi</button>
+        </form>
+      }
+      @if (timeline.error()) {
+        <app-load-error [error]="timeline.error()" (retry)="timeline.reload()" />
+      } @else {
+        <ol class="timeline">
+          @for (a of activities()?.items; track a.id) {
+            <li>
+              <span class="mark"><app-icon [name]="icons[a.type]" [size]="16" /></span>
+              <div>
+                <p class="what">
+                  <b>{{ activityLabels[a.type] }}</b>
+                  @if (a.newStatus && a.type === 'STATUS_CHANGED') {
+                    <app-status [status]="a.newStatus" />
+                  }
+                </p>
+                @if (a.description) {
+                  <p class="text">{{ a.description }}</p>
+                }
+                <p class="when muted">{{ a.createdAt | date: "d MMMM yyyy 'à' HH:mm" }}{{ a.userName ? ', ' + a.userName : '' }}</p>
+              </div>
+            </li>
+          } @empty {
+            <li><span class="mark"></span><span class="skeleton" style="width: 60%"></span></li>
+          }
+        </ol>
+        @if (activities(); as p) {
+          @if (p.total > p.items.length) {
+            <button type="button" class="btn btn-quiet" (click)="timelineSize.set(100)" [disabled]="timelineSize() === 100">Afficher la suite</button>
+          }
+        }
+      }
+    </section>
+
+    <div class="side">
+      <section class="panel pad" aria-labelledby="relance">
+        <h2 id="relance">Prochaine relance</h2>
+        @for (f of pending(); track f.id) {
+          <div class="followup">
+            <p><b [class.late]="late(f)">{{ f.scheduledAt | date: "EEEE d MMMM 'à' HH:mm" }}</b>@if (late(f)) {<span class="late"> en retard</span>}</p>
+            @if (f.note) {
+              <p class="text">{{ f.note }}</p>
+            }
+            <p class="muted">{{ f.assignedUserName }}</p>
+            <div class="actions">
+              <button type="button" class="btn btn-line btn-small" (click)="close(f, 'DONE')"><app-icon name="check" [size]="16" />Effectuée</button>
+              <button type="button" class="btn btn-quiet btn-small" (click)="schedule(f)">Déplacer</button>
+              <button type="button" class="btn btn-quiet btn-small" (click)="close(f, 'CANCELLED')">Annuler la relance</button>
+            </div>
+          </div>
+        } @empty {
+          <p class="muted">Aucune relance prévue.</p>
+        }
+        @if (!l.anonymized) {
+          <button type="button" class="btn btn-line" (click)="schedule()"><app-icon name="calendar" [size]="18" />Programmer une relance</button>
+        }
+      </section>
+
+      <section class="panel pad">
+        <h2 id="resp">Responsable</h2>
+        @if (auth.can('LEADS_ASSIGN') && !l.anonymized) {
+          <select class="control" aria-labelledby="resp" (change)="assign($event)">
+            <option value="" [selected]="!l.assignedUserId">Personne</option>
+            @for (u of team.value(); track u.id) {
+              <option [value]="u.id" [selected]="u.id === l.assignedUserId">{{ u.fullName }}</option>
+            }
+          </select>
+        } @else {
+          <p>{{ l.assignedUserName ?? 'Personne' }}</p>
+        }
+      </section>
+
+      <section class="panel pad">
+        <h2>Demande</h2>
+        <dl>
+          <dt>Objectif</dt>
+          <dd>{{ l.fitnessObjective ? objectives[l.fitnessObjective] : 'Non précisé' }}</dd>
+          <dt>Durée souhaitée</dt>
+          <dd>{{ l.preferredMembershipDuration ? durations[l.preferredMembershipDuration] : 'Non précisée' }}</dd>
+          @if (l.email) {
+            <dt>E-mail</dt>
+            <dd><a [href]="'mailto:' + l.email">{{ l.email }}</a></dd>
+          }
+          @if (l.message) {
+            <dt>Message</dt>
+            <dd class="text">{{ l.message }}</dd>
+          }
+        </dl>
+      </section>
+
+      <section class="panel pad">
+        <h2>Origine et consentement</h2>
+        <dl>
+          <dt>Canal</dt>
+          <dd>{{ sourceLabel(l.source) }}{{ l.medium ? ' (' + l.medium + ')' : '' }}</dd>
+          @if (l.campaignName) {
+            <dt>Campagne</dt>
+            <dd>{{ l.campaignName }}</dd>
+          }
+          @if (l.landingPage) {
+            <dt>Page d’arrivée</dt>
+            <dd>{{ l.landingPage }}</dd>
+          }
+          <dt>Accord de contact</dt>
+          <dd>{{ l.consentTimestamp | date: "d MMM yyyy 'à' HH:mm" }}, notice {{ l.consentVersion }}</dd>
+        </dl>
+      </section>
+
+      @if (auth.can('LEADS_ERASE')) {
+        <section class="panel pad">
+          <h2>Données personnelles</h2>
+          <p class="muted">Quand la personne demande l’effacement de ses données, anonymisez sa fiche.</p>
+          <div class="actions">
+            @if (!l.anonymized) {
+              <button type="button" class="btn btn-danger-line btn-small" (click)="anonymize()">Anonymiser</button>
+            }
+            <button type="button" class="btn btn-danger-line btn-small" (click)="remove()">Supprimer</button>
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="panel pad" aria-busy="true">
+    <span class="skeleton" style="width: 220px; height: 26px"></span>
+    <span class="skeleton" style="width: 340px; margin-top: 14px"></span>
+    <span class="skeleton" style="height: 180px; margin-top: 28px"></span>
+  </div>
+}
