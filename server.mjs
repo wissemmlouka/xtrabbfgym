@@ -87,7 +87,10 @@ async function handleAdmin(req, res, path) {
   if (req.method === 'GET' && path === '/admin/export.csv') return send(res, 200, toCsv(store.all()), 'text/csv; charset=utf-8', { ...priv, 'Content-Disposition': 'attachment; filename="preinscriptions.csv"' });
   if (req.method === 'POST' && path === '/admin/lead') {
     // Browsers attach Basic credentials to cross-site posts too, so the origin has to be ours.
-    if (req.headers['sec-fetch-site'] !== 'same-origin') return send(res, 403, 'Origine refusée.', 'text/plain; charset=utf-8');
+    // Sec-Fetch-Site is only sent over https and on localhost; plain http falls back to comparing Origin with Host.
+    const site = req.headers['sec-fetch-site'];
+    const sameOrigin = site ? site === 'same-origin' : req.headers.origin === `http://${req.headers.host}`;
+    if (!sameOrigin) return send(res, 403, 'Origine refusée.', 'text/plain; charset=utf-8');
     const body = await readBody(req);
     if (body.action === 'supprimer') store.remove(Number(body.id));
     else store.setStatus(Number(body.id), body.status);

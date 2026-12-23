@@ -51,8 +51,10 @@ test('the dashboard needs the password, escapes names and refuses cross-site pos
   assert.equal((await fetch(base + '/admin', { headers: { Authorization: 'Basic ' + btoa('x:wrong') } })).status, 401);
   const html = await (await fetch(base + '/admin', { headers: auth })).text();
   assert.match(html, /Sarra &#60;b&#62;/);
-  const res = await fetch(base + '/admin/lead', { method: 'POST', headers: { ...auth, 'Sec-Fetch-Site': 'cross-site' }, body: new URLSearchParams({ id: '1', action: 'supprimer' }) });
-  assert.equal(res.status, 403);
+  const change = async (headers) => (await fetch(base + '/admin/lead', { method: 'POST', redirect: 'manual', headers: { ...auth, ...headers }, body: new URLSearchParams({ id: '1', status: 'contacte' }) })).status;
+  assert.equal(await change({ Origin: 'http://evil.test' }), 403);
+  assert.equal(await change({}), 403);
+  assert.equal(await change({ Origin: base }), 303);
 });
 
 test('files outside dist are not served', async () => {
