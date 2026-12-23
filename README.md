@@ -50,3 +50,7 @@ docker run -p 4173:4173 -v xtra-data:/data --env-file .env -e DB_FILE=/data/lead
 - `src/` : la page, les styles, la barre en 3D (`scene.js`) et le parcours (`main.js`)
 - `server.mjs`, `lib/` : serveur, préinscriptions (SQLite), tableau de bord. Aucune dépendance à l'exécution.
 - `public/` : images, polices (Anybody et Hanken Grotesk, licence OFL), page de confidentialité
+
+## Démonstration sur GitHub Pages
+
+`npm run build:pages` prépare dans `dist-pages/` une version statique, publiée sur la branche `gh-pages`. GitHub Pages n'exécute pas de serveur : les préinscriptions restent dans le navigateur du visiteur et rien n'est envoyé au club. Pour recevoir de vraies préinscriptions, il faut héberger `server.mjs`.

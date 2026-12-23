@@ -22,3 +22,5 @@ table { width: 100%; border-collapse: collapse; }
 select { min-height: 2.5rem; padding: 0 .5rem; border: 1px solid #8a8178; border-radius: 4px; background: #fff; font: inherit; }
 :focus-visible { outline: 3px solid #c98a0c; outline-offset: 2px; }
 .empty { padding: 2rem; background: #fff; border-radius: 6px; }
+.demo { margin: 0 0 1.5rem; padding: .6rem 1rem; background: #ffcb6b; border-radius: 4px; font-weight: 600; }
+.demo a { color: inherit; }

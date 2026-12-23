@@ -1,3 +1,5 @@
+import * as demo from './demo-store.js';
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
@@ -114,7 +116,7 @@ form.addEventListener('submit', async (e) => {
   button.disabled = true;
   button.textContent = 'Envoi en cours';
   try {
-    const res = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const res = STATIC_DEMO ? demo.submit(data) : await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     const out = await res.json();
     if (res.status === 422) return showErrors(out.errors);
     if (!res.ok) throw new Error(out.error);
@@ -137,6 +139,11 @@ async function finish(name, { phone, spots }) {
   $('#done').hidden = false;
   $('#dock').remove();
   $('#done-text').textContent = `Merci ${first}, votre préinscription est enregistrée. Le club vous écrira au ${phone ? phone.replace(/^(\+216)(\d\d)(\d{3})(\d{3})$/, '$1\u00a0$2\u00a0$3\u00a0$4') : 'numéro indiqué'} dès que la date et les tarifs sont fixés.`;
+  if (STATIC_DEMO) {
+    $('#done-text').textContent = `Merci ${first}. Ceci est une démonstration : votre préinscription est restée sur cet appareil, rien n’a été envoyé au club.`;
+    const link = Object.assign(document.createElement('a'), { href: 'admin.html', className: 'btn btn-line', textContent: 'Voir le tableau de bord' });
+    $('#done .actions a').replaceWith(link);
+  }
   $('#done-title').focus({ preventScroll: true });
   $('#accueil').scrollIntoView({ behavior: scrollMode });
   if (spots !== undefined) $('#spots').textContent = spots;
@@ -147,7 +154,7 @@ async function finish(name, { phone, spots }) {
 
 $('#share').addEventListener('click', async () => {
   const text = 'Ma barre est prête pour l’ouverture de XTRA BBF Premium à La Marsa.';
-  const url = location.origin + '/';
+  const url = new URL('./', location.href).href;
   const file = barbell && await storyImage();
   try {
     if (file && navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: `${text} ${url}` });
@@ -187,7 +194,7 @@ async function storyImage() {
   x.font = '600 44px "Hanken Grotesk"';
   x.fillText('XTRA BBF Premium, La Marsa', 80, 1720);
   x.fillStyle = '#ffcb6b';
-  x.fillText(location.host, 80, 1784);
+  x.fillText((location.host + location.pathname).replace(/\/(index\.html)?$/, ''), 80, 1784);
   const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9));
   return new File([blob], 'ma-barre-xtra-bbf.jpg', { type: 'image/jpeg' });
 }
@@ -213,3 +220,5 @@ $$('a[href="#inscription"]').forEach((a) => a.addEventListener('click', (e) => {
 }));
 
 new IntersectionObserver(([e]) => { const d = $('#dock'); if (d) d.hidden = e.isIntersecting; }).observe($('.hero'));
+
+if (STATIC_DEMO) $('#spots').textContent = demo.spotsLeft();
