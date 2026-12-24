@@ -6,7 +6,7 @@
 }
 .picture {
   position: relative;
-  background: linear-gradient(to top, rgb(16 17 19 / 0.85), rgb(16 17 19 / 0.1) 60%), url('/images/hero-portrait.webp') 50% 30% / cover;
+  background: linear-gradient(to top, rgb(16 17 19 / 0.85), rgb(16 17 19 / 0.1) 60%), url('/images/objectif-muscle.webp') 50% 30% / cover;
 }
 .picture app-brand {
   position: absolute;

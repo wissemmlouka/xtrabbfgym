@@ -31,7 +31,7 @@ Migrations run when the API starts. Stop with `docker compose down`; the data st
 
 The shortest way is `./tools/demo.sh`: it creates its own settings and prints the addresses, the e-mail and the password. By hand:
 
-Set `DEMO_MODE=true` in `.env` **before the first start**. The API then adds fictitious leads and follow-ups, and labels them "Démo" wherever they appear. The website shows a banner and asks search engines not to index it. Contact details that are still to be confirmed are visible in this mode only, for the presentation.
+Set `DEMO_MODE=true` in `.env` **before the first start**. The API then adds fictitious leads and follow-ups, and labels them "Démo" wherever they appear. The website carries the word "Maquette", explains it in the footer, and asks search engines not to index it. Contact details that are still to be confirmed are visible in this mode only, for the presentation.
 
 Never turn it on for a database that will hold real leads: use a separate `.env` and `docker compose -p xtra-bbf-demo` for the demonstration.
 

@@ -46,9 +46,9 @@ export function initLeadForm(root: HTMLElement, origin: Origin) {
       focusFirst(form);
       return;
     }
-    // The exported preview has no API behind it: say so rather than fail, and never confirm anything.
+    // The exported preview has no API behind it: the last screen says that nothing was sent.
     if (form.dataset.preview) {
-      show(form, 'form', form.dataset.preview);
+      finish(form.dataset.preview);
       return;
     }
     sending = true;
@@ -81,7 +81,7 @@ export function initLeadForm(root: HTMLElement, origin: Origin) {
         track('generate_lead', { request_type: form.dataset.requestType! }, submissionId);
         if (form.dataset.requestType === 'VISIT') track('book_visit');
         submissionId = crypto.randomUUID();
-        success(saved.firstName);
+        finish(done.querySelector<HTMLElement>('[data-title]')!.dataset.title!.replace('{name}', saved.firstName));
         return;
       }
       const problem = (await response.json().catch(() => ({}))) as { detail?: string; errors?: Errors };
@@ -99,9 +99,8 @@ export function initLeadForm(root: HTMLElement, origin: Origin) {
     }
   });
 
-  function success(firstName: string) {
-    const title = done.querySelector<HTMLElement>('[data-title]')!;
-    title.textContent = title.dataset.title!.replace('{name}', firstName);
+  function finish(heading: string) {
+    done.querySelector<HTMLElement>('[data-title]')!.textContent = heading;
     form.hidden = true;
     form.reset();
     done.hidden = false;

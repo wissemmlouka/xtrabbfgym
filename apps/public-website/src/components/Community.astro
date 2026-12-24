@@ -1,0 +1,108 @@
+---
+import type { Dictionary } from '../i18n';
+import type { Site } from '../lib/site';
+
+interface Props {
+  t: Dictionary;
+  site: Site;
+}
+const { t, site } = Astro.props;
+/** The club's own films, taken from its current website. Shown only while the two facts they rest on may be shown. */
+const since = site.get('club_since');
+const place = site.get('first_club_place');
+const videos = Object.entries(t.community.videos);
+---
+
+{
+  since && place && (
+    <section class="section community" id="communaute" data-section>
+      <div class="wrap">
+        <header>
+          <h2 class="title">{t.community.title}</h2>
+          <p class="lead">{t.community.text(since, place)}</p>
+        </header>
+        <ul>
+          {videos.map(([file, label]) => (
+            <li>
+              <button type="button" data-video={`/videos/${file}.mp4`} data-play={`${t.community.play} : ${label}`} data-pause={`${t.community.pause} : ${label}`} aria-label={`${t.community.play} : ${label}`}>
+                <img class={file} src={`/videos/${file}.webp`} alt="" width="480" height="854" loading="lazy" decoding="async" />
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 4l14 8-14 8z" />
+                </svg>
+              </button>
+              <p>{label}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .community {
+    background: var(--graphite);
+  }
+  header {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 20px 6%;
+    align-items: end;
+    margin-block-end: clamp(32px, 4vw, 64px);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 22px);
+  }
+  button {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  button :global(:is(img, video)) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* This film was exported with a black frame around it. */
+  button :global(.ambiance) {
+    scale: 1.12;
+  }
+  svg {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: 14px;
+    inset-inline-start: 14px;
+    width: 52px;
+    height: 52px;
+    padding: 15px 13px 15px 16px;
+    background: var(--gold);
+    fill: var(--ink);
+    transition: background-color 0.2s;
+  }
+  button:hover svg {
+    background: var(--gold-light);
+  }
+  button:global(.playing) svg {
+    display: none;
+  }
+  li p {
+    margin-block-start: 12px;
+    font-weight: 600;
+  }
+  @media (max-width: 860px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 22px;
+    }
+  }
+</style>

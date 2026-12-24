@@ -1,21 +1,15 @@
-<span class="logo"><b>XTRA BBF</b> <i>Premium</i></span>
+---
+interface Props {
+  height: number;
+}
+const { height } = Astro.props;
+---
 
-<style>
+<img class="logo" src="/brand/logo.webp" alt="XTRA BBF Gym Premium" width={Math.round((height * 306) / 348)} height={height} />
+
+<style define:vars={{ h: `${height}px` }}>
   .logo {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.4em;
-    white-space: nowrap;
-    line-height: 1;
-  }
-  b {
-    font-stretch: 125%;
-    font-weight: 780;
-    font-size: 1.1875rem;
-    letter-spacing: -0.02em;
-  }
-  i {
-    font: italic 420 1.3125rem/1 var(--serif);
-    color: var(--gold);
+    height: var(--h);
+    width: auto;
   }
 </style>

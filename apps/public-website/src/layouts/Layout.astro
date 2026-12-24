@@ -56,7 +56,6 @@ const hasCoaches = (await getCoaches()).length > 0;
   </head>
   <body data-ga4={ga4} data-pixel={pixel}>
     <a class="skip" href="#contenu">{t.nav.skip}</a>
-    {site.demo && <aside class="demo" aria-label={t.common.demoLabel}>{t.common.demoBanner}</aside>}
     <Header t={t} site={site} hasCoaches={hasCoaches} overlay={overlay} />
     <main id="contenu"><slot /></main>
     <Footer t={t} site={site} tracking={Boolean(ga4 || pixel)} />
@@ -68,15 +67,3 @@ const hasCoaches = (await getCoaches()).length > 0;
     </script>
   </body>
 </html>
-
-<style>
-  .demo {
-    padding: 7px var(--gutter);
-    background: var(--gold);
-    color: var(--ink);
-    font-size: 0.9375rem;
-    font-weight: 560;
-    line-height: 1.35;
-    text-align: center;
-  }
-</style>

@@ -47,6 +47,6 @@ select gen_random_uuid(), id,
        'Démonstration : rappeler pour proposer une visite.'
 from leads where is_demo and status in ('CONTACTED', 'INTERESTED', 'VISIT_BOOKED') order by phone_number limit 12;
 
--- Published for the presentation only; the site carries a "Maquette" banner in demo mode.
+-- Published for the presentation only; the site says "Maquette" in demo mode.
 update activities set published = true;
 update gallery_images set published = true;

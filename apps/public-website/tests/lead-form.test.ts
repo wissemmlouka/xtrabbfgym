@@ -49,13 +49,14 @@ describe('lead form', () => {
     expect(document.activeElement).toBe($('[name=fullName]'));
   });
 
-  it('sends nothing and confirms nothing in the exported preview', async () => {
-    $('form').dataset.preview = 'Aperçu en ligne';
+  it('sends nothing in the exported preview, and says so on the last screen', async () => {
+    $('form').dataset.preview = 'Rien n’a été envoyé';
     fill();
     await submit();
     expect(fetchMock).not.toHaveBeenCalled();
-    expect($('[data-error=form]').textContent).toBe('Aperçu en ligne');
-    expect($('[data-lead-done]').hidden).toBe(true);
+    expect($('[data-lead-done]').hidden).toBe(false);
+    expect($('[data-title]').textContent).toBe('Rien n’a été envoyé');
+    expect(track).not.toHaveBeenCalledWith('generate_lead', expect.anything(), expect.anything());
   });
 
   it('thanks the visitor and records the conversion only once the API has saved the lead', async () => {

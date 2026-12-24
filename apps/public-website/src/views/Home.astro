@@ -2,8 +2,10 @@
 import Activities from '../components/Activities.astro';
 import Closing from '../components/Closing.astro';
 import Club from '../components/Club.astro';
+import Community from '../components/Community.astro';
 import Coaches from '../components/Coaches.astro';
 import FaqSection from '../components/Faq.astro';
+import Goals from '../components/Goals.astro';
 import Hero from '../components/Hero.astro';
 import Location from '../components/Location.astro';
 import Plans from '../components/Plans.astro';
@@ -34,7 +36,9 @@ const [site, activities, plans, coaches, gallery, testimonials, faqs] = await Pr
   <Hero t={t} site={site} />
   <Club t={t} site={site} />
   <Spaces t={t} site={site} images={gallery} />
+  <Goals t={t} activities={activities} />
   <Activities t={t} site={site} activities={activities} />
+  <Community t={t} site={site} />
   {coaches.length > 0 && <Coaches t={t} coaches={coaches} />}
   <Plans t={t} plans={plans} />
   {testimonials.length > 0 && <Testimonials t={t} items={testimonials} />}

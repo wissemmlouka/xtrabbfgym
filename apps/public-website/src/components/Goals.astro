@@ -1,0 +1,164 @@
+---
+import type { Dictionary } from '../i18n';
+import type { Activity } from '../lib/types';
+import Picture from './Picture.astro';
+
+interface Props {
+  t: Dictionary;
+  activities: Activity[];
+}
+const { t, activities } = Astro.props;
+const goals = (
+  [
+    ['MUSCLE_GAIN', 'muscle', '50%'],
+    ['WEIGHT_LOSS', 'poids', '58%'],
+    ['ENDURANCE', 'endurance', '46%'],
+    ['FITNESS', 'forme', '62%'],
+    ['WELLBEING', 'mobilite', '45%'],
+  ] as const
+).map(([key, image, focus]) => ({ key, image, focus, names: activities.filter((a) => a.objectives.includes(key)).map((a) => a.name) }));
+---
+
+<section class="goals" aria-labelledby="goals-title">
+  <header class="wrap">
+    <h2 class="title" id="goals-title">{t.goals.title}</h2>
+    <p class="note">{t.common.illustrations}</p>
+  </header>
+  <div class="strips" data-strips>
+    {
+      goals.map((g, i) => (
+        <article class:list={{ open: i === 0 }} style={`--focus:${g.focus}`}>
+          <Picture src={`/images/objectif-${g.image}`} alt="" sizes="(max-width: 860px) 100vw, 46vw" />
+          <div>
+            <h3>{t.goals[g.key]}</h3>
+            <div class="more">
+              <div>
+                {g.names.length > 0 && <p>{g.names.join(', ')}</p>}
+                <a class="link" href="#demande" data-open-lead="goals" data-objective={g.key}>
+                  {t.goals.cta}
+                  <span class="sr"> : {t.goals[g.key]}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .goals {
+    padding-block-start: var(--section);
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px 40px;
+    margin-block-end: clamp(32px, 4vw, 64px);
+  }
+  .strips {
+    display: flex;
+    gap: 6px;
+    height: clamp(520px, 52vw, 760px);
+  }
+  article {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    transition: flex-grow 0.6s var(--ease);
+  }
+  .open {
+    flex-grow: 3.4;
+  }
+  article :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus) 30%;
+    filter: grayscale(1) brightness(0.72);
+    transition: filter 0.6s var(--ease);
+  }
+  .open :global(img) {
+    filter: none;
+  }
+  article::after {
+    content: '';
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(to top, rgb(16 17 19 / 0.95), rgb(16 17 19 / 0.55) 45%, transparent);
+  }
+  article > div {
+    position: absolute;
+    z-index: 1;
+    inset: auto clamp(16px, 1.8vw, 32px) clamp(20px, 2vw, 34px);
+  }
+  h3 {
+    max-width: 9ch;
+    font-size: clamp(1.0625rem, 1.72vw, 2rem);
+    font-stretch: 112%;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    /* Same line breaks whether the strip is narrow or wide. */
+    text-wrap: wrap;
+  }
+  .more {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.5s var(--ease),
+      opacity 0.3s;
+  }
+  .more > div {
+    overflow: hidden;
+    min-width: min(30vw, 420px);
+  }
+  .more p {
+    padding-block-start: 14px;
+    max-width: 38ch;
+  }
+  .more .link {
+    margin-block: 10px 4px;
+  }
+  .open .more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  @media (max-width: 860px) {
+    .strips {
+      flex-direction: column;
+      height: auto;
+    }
+    article {
+      flex: none;
+      height: clamp(280px, 74vw, 520px);
+    }
+    article :global(img) {
+      filter: none;
+      object-position: var(--focus) 22%;
+    }
+    article > div {
+      inset: auto var(--gutter) 24px;
+    }
+    h3 {
+      max-width: none;
+      font-size: clamp(1.75rem, 7.4vw, 2.5rem);
+    }
+    .more {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .more > div {
+      min-width: 0;
+    }
+    .more p {
+      padding-block-start: 8px;
+    }
+  }
+</style>

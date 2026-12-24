@@ -11,7 +11,6 @@ const { t, site, page = false } = Astro.props;
 const Title = page ? 'h1' : 'h2';
 const email = site.get('email');
 const opening = site.get('opening_date');
-const flag = (key: string) => (site.isVerified(key) ? '' : t.common.toConfirm);
 const time = (s: string) => s.replace(/^0/, '').replace(':', ' h ').replace(/ 00$/, '');
 function dayLabel(days: number[]) {
   const d = [...days].sort();
@@ -27,12 +26,17 @@ function dayLabel(days: number[]) {
   <div class="wrap">
     <Title class="title">{t.location.title}</Title>
     <div class="grid">
-      <div class="map" data-map={site.mapUrl} data-title={t.location.mapTitle}>
-        <div class="cover">
-          <p class="accent">{site.get('address_street') ?? 'Espace Perle Bleue, Route de Gammarth'}</p>
+      <div class="place">
+        <p class="street">{(site.get('address_street') ?? 'Espace Perle Bleue, Route de Gammarth').split(', ').map((line) => <span>{line}</span>)}</p>
+        <div class="actions">
+          <a class="btn btn-gold" href={site.directionsUrl} target="_blank" rel="noopener" data-track="directions_click">{t.location.directions}</a>
           <button type="button" class="btn btn-line" data-show-map>{t.location.showMap}</button>
-          <p class="notice">{t.location.mapNotice}</p>
         </div>
+        <p class="note" data-map-notice>{t.location.mapNotice}</p>
+        <figure>
+          <img src="/brand/projet-facade.webp" alt={t.club.facadeAlt} width="512" height="288" loading="lazy" decoding="async" />
+          <figcaption class="note">{t.club.project}</figcaption>
+        </figure>
       </div>
       <dl>
         <div>
@@ -48,7 +52,7 @@ function dayLabel(days: number[]) {
             <div>
               <dt>{t.location.openingDate}</dt>
               <dd>
-                {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(opening))} <span class="note">{flag('opening_date')}</span>
+                {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(opening))}
               </dd>
             </div>
           )
@@ -58,7 +62,7 @@ function dayLabel(days: number[]) {
             <div>
               <dt>{t.location.phone}</dt>
               <dd>
-                <a href={`tel:${site.phone}`} data-track="phone_click">{formatPhone(site.phone)}</a> <span class="note">{flag('phone')}</span>
+                <a href={`tel:${site.phone}`} data-track="phone_click">{formatPhone(site.phone)}</a>
               </dd>
             </div>
           )
@@ -68,7 +72,7 @@ function dayLabel(days: number[]) {
             <div>
               <dt>{t.location.whatsapp}</dt>
               <dd>
-                <a href={site.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp_click">{t.location.whatsappAction}</a> <span class="note">{flag('whatsapp_number')}</span>
+                <a href={site.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp_click">{t.location.whatsappAction}</a>
               </dd>
             </div>
           )
@@ -78,7 +82,7 @@ function dayLabel(days: number[]) {
             <div>
               <dt>{t.location.email}</dt>
               <dd>
-                <a href={`mailto:${email}`}>{email}</a> <span class="note">{flag('email')}</span>
+                <a href={`mailto:${email}`}>{email}</a>
               </dd>
             </div>
           )
@@ -97,7 +101,7 @@ function dayLabel(days: number[]) {
                       </span>
                     </span>
                   ))}
-                  <span class="note">{flag('opening_hours')}</span>
+                 
                 </>
               ) : (
                 t.location.hoursEmpty
@@ -107,48 +111,56 @@ function dayLabel(days: number[]) {
         </div>
       </dl>
     </div>
-    <a class="btn btn-gold go" href={site.directionsUrl} target="_blank" rel="noopener" data-track="directions_click">{t.location.directions}</a>
+    <div class="map" data-map={site.mapUrl} data-title={t.location.mapTitle} hidden></div>
   </div>
 </section>
 
 <style>
   .grid {
     display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: clamp(32px, 6vw, 104px);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(36px, 6vw, 104px);
     margin-block-start: clamp(36px, 4vw, 64px);
   }
-  .map {
-    min-height: 480px;
+  .place {
     display: grid;
+    align-content: start;
+    gap: 28px;
+  }
+  .street {
+    font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+    font-weight: 780;
+    font-stretch: 114%;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    color: var(--gold);
+  }
+  .street span {
+    display: block;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  figure {
+    display: grid;
+    gap: 10px;
+    justify-self: start;
+    margin-block-start: 8px;
+  }
+  .place .note {
+    max-width: 44ch;
+  }
+  .map {
+    height: clamp(360px, 40vw, 560px);
+    margin-block-start: clamp(32px, 4vw, 56px);
     background: var(--card);
   }
   .map :global(iframe) {
     width: 100%;
     height: 100%;
-    min-height: 480px;
     border: 0;
-  }
-  .cover {
-    display: grid;
-    align-content: end;
-    justify-items: start;
-    gap: 20px;
-    padding: clamp(24px, 3vw, 48px);
-  }
-  .cover .accent {
-    font-size: clamp(1.75rem, 3vw, 2.875rem);
-    line-height: 1.15;
-    max-width: 14ch;
-    margin-block-end: 12px;
-  }
-  .notice {
-    font-size: 0.9375rem;
-    color: var(--muted);
-    max-width: 44ch;
-  }
-  dl {
-    align-self: end;
   }
   dl > div {
     display: grid;
@@ -179,21 +191,14 @@ function dayLabel(days: number[]) {
     justify-content: space-between;
     gap: 0 20px;
   }
-  .go {
-    margin-block-start: 36px;
-  }
   @media (max-width: 860px) {
     .grid {
-      grid-template-columns: 1fr;
-    }
-    .map,
-    .map :global(iframe) {
-      min-height: 340px;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 560px) {
-    .go {
-      width: 100%;
+    .actions .btn {
+      flex: 1 1 100%;
     }
     dl > div {
       grid-template-columns: 96px 1fr;

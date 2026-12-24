@@ -19,7 +19,7 @@ const email = site.get('email');
   <div class="wrap">
     <div class="top">
       <div class="brand">
-        <Logo />
+        <Logo height={132} />
         <address>{site.address}, {t.location.country}</address>
       </div>
       <nav aria-label={t.footer.navigation}>
@@ -38,6 +38,7 @@ const email = site.get('email');
         {google && <li><a href={google} target="_blank" rel="noopener">Google</a></li>}
       </ul>
     </div>
+    {site.demo && <p class="demo">{t.common.demoNotice}</p>}
     <div class="legal">
       <p>© {new Date().getFullYear()} XTRA BBF Premium. {t.footer.rights}</p>
       <a href="/confidentialite">{t.footer.privacy}</a>
@@ -57,12 +58,6 @@ const email = site.get('email');
     display: grid;
     grid-template-columns: 6fr 3fr 3fr;
     gap: 40px;
-  }
-  .brand :global(b) {
-    font-size: clamp(1.75rem, 3vw, 2.625rem);
-  }
-  .brand :global(i) {
-    font-size: clamp(1.9rem, 3.3vw, 2.875rem);
   }
   address {
     margin-block-start: 18px;
@@ -84,6 +79,13 @@ const email = site.get('email');
   a:hover,
   button:hover {
     color: var(--gold);
+  }
+  .demo {
+    margin-block-start: clamp(40px, 4vw, 64px);
+    color: var(--soft);
+  }
+  .demo + .legal {
+    margin-block-start: 20px;
   }
   .legal {
     display: flex;

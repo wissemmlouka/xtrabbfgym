@@ -61,7 +61,7 @@ Le site affiche seulement ce que vous publiez. Une modification apparaît en 30 
 Dans **Contenu** se trouvent les activités, les coachs, le planning, les abonnements, les espaces, les témoignages et les questions. Pour chaque élément : remplissez, enregistrez, puis publiez. L'ordre se change en faisant glisser les lignes, ou avec les flèches. Une rubrique sans élément publié n'apparaît pas sur le site.
 
 - **Activités** : huit brouillons viennent de l'autre club. Publiez uniquement celles proposées à La Marsa.
-- **Abonnements** : un prix est obligatoire pour publier. Sans formule publiée, le site annonce que les formules arrivent bientôt.
+- **Abonnements** : un prix est obligatoire pour publier. Sans formule publiée, le site montre les quatre durées avec la mention « Tarif à venir ».
 - **Coachs** : les diplômes s'affichent seulement si vous indiquez avoir vu les justificatifs.
 - **Témoignages** : seulement de vraies personnes, avec leur accord.
 - **Espaces** : remplacez les images d'illustration par des photos du club, puis décochez « Cette image ne montre pas le club ». La mention disparaît du site.

@@ -26,9 +26,8 @@ const preview = process.env.STATIC_PREVIEW === 'true';
     data-consent-version={site.get('consent_version') ?? 'non-renseignee'}
     data-sending={f.sending}
     data-errors={JSON.stringify(f.errors)}
-    data-preview={preview ? f.preview : undefined}
+    data-preview={preview ? f.previewTitle : undefined}
   >
-    {preview && <p class="hint">{f.preview}</p>}
     <div class="field">
       <label for={`${id}-name`}>{f.name}</label>
       <input id={`${id}-name`} name="fullName" type="text" autocomplete="name" autocapitalize="words" maxlength="120" required aria-describedby={`${id}-name-e`} />
@@ -75,13 +74,14 @@ const preview = process.env.STATIC_PREVIEW === 'true';
     </div>
     <p class="error summary" role="alert" data-error="form"></p>
     <button class="btn btn-gold submit" type="submit">{submitLabel}</button>
+    {preview && <p class="hint">{f.previewHint}</p>}
     <noscript>
       <p class="hint">{f.noscript} {site.phone && formatPhone(site.phone)}</p>
     </noscript>
   </form>
   <div class="done" data-lead-done tabindex="-1" hidden>
     <p class="heading" data-title={f.successTitle('{name}')}></p>
-    <p>{f.successText}</p>
+    <p>{preview ? f.previewText : f.successText}</p>
     {site.whatsappUrl && <a class="btn btn-line" href={site.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp_click">{f.successWhatsapp}</a>}
   </div>
 </div>
@@ -97,7 +97,7 @@ const preview = process.env.STATIC_PREVIEW === 'true';
     align-content: start;
   }
   label {
-    font-weight: 560;
+    font-weight: 600;
     line-height: 1.35;
   }
   label span {
@@ -114,7 +114,6 @@ const preview = process.env.STATIC_PREVIEW === 'true';
     color: var(--ivory);
     background: var(--card);
     border: 1px solid #7d7c74;
-    border-radius: 3px;
   }
   select {
     appearance: none;
@@ -130,7 +129,6 @@ const preview = process.env.STATIC_PREVIEW === 'true';
     appearance: none;
     background: var(--card);
     border: 1px solid #7d7c74;
-    border-radius: 3px;
   }
   input[type='checkbox']:checked {
     border-color: var(--gold);
@@ -214,9 +212,9 @@ const preview = process.env.STATIC_PREVIEW === 'true';
   }
   .heading {
     font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-    font-weight: 620;
-    font-stretch: 114%;
-    letter-spacing: -0.03em;
+    font-weight: 800;
+    font-stretch: 116%;
+    letter-spacing: -0.04em;
     line-height: 1.05;
     overflow-wrap: anywhere;
   }

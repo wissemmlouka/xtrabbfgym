@@ -2,25 +2,15 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-brand',
-  template: `<b>XTRA BBF</b> <i>Premium</i>`,
+  template: `<img src="/logo.webp" alt="XTRA BBF Gym Premium" width="306" height="348" />`,
   styles: `
     :host {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.4em;
-      line-height: 1;
-      white-space: nowrap;
-      color: var(--ivory);
+      display: inline-block;
+      line-height: 0;
     }
-    b {
-      font-stretch: 125%;
-      font-weight: 780;
-      letter-spacing: -0.02em;
-      font-size: 1.0625em;
-    }
-    i {
-      font: italic 420 1.2em/1 'Newsreader', serif;
-      color: var(--gold);
+    img {
+      width: auto;
+      height: var(--brand-height, 64px);
     }
   `,
 })

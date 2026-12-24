@@ -14,11 +14,11 @@ Written after inspecting the repository and https://xtrabbfpremium.com/, then ke
 - **Lead handling rules**: French messages, Tunisian phone formats, honeypot, consent, no confirmation before the lead is stored.
 - **The first version itself**, moved unchanged to `legacy/preinscription-demo`.
 
-The old pictures and fonts were not reused, because they did not match the new visual direction.
+The club's logo, two visuals of the project and its four films come from its current website. See [photos.md](photos.md).
 
 ## What was created
 
-1. Public website (Astro), with its own design system and nine original computer-generated pictures, always labelled "Visuel d'illustration".
+1. Public website (Astro), with its own design system and licensed photographs, labelled "Photo d'illustration".
 2. API (Spring Boot, PostgreSQL, Flyway).
 3. Dashboard (Angular), with its own components.
 4. Docker Compose for local use and production, nginx gateway, backup script.
@@ -29,7 +29,7 @@ The old pictures and fonts were not reused, because they did not match the new v
 | Constraint | Consequence |
 | --- | --- |
 | Opening date, prices, coaches, amenities and activities are not confirmed | Every such section reads the database and stays hidden, or says that the information is coming, until someone publishes it |
-| No photographs of the club | Rendered pictures, replaceable from the dashboard. The "illustration" label goes when a real photograph is uploaded |
+| No photographs of the club | Licensed photographs, replaceable from the dashboard. The "illustration" label goes when a real photograph is uploaded |
 | Contact details come from another branch's site | Hidden in production until an administrator confirms each one |
 | Leads are personal data | Consent with date and notice version, configurable retention, anonymisation, export restricted to a permission, journal |
 | Small team to maintain it | One API, one database, no message broker, no cache server |

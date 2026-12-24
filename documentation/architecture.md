@@ -87,7 +87,9 @@ The browser and the server send Meta the same event identifier, so that a lead c
 
 ### Pictures
 
-The pictures in `public/images` are original renders made with `tools/renders/render.py` (Blender). `npm run images` produces the AVIF and WebP sizes from `tools/renders/masters`. They carry the label "Visuel d'illustration". A photograph uploaded in the dashboard replaces them.
+`scripts/photos.json` lists the licensed photographs: name, Unsplash identifier and crop. `npm run images` downloads them, gives them one common look and writes the AVIF and WebP sizes to `public/images`, plus thumbnails for the dashboard. The cut-out athlete is already final and lives in `scripts/masters`. Sources, licence and what still needs the club's agreement: [photos.md](photos.md).
+
+The lettering behind the athlete is drawn as SVG shapes inside `Hero.astro`: one wide version, one condensed version for upright screens. A photograph chosen in the dashboard (`hero_image`) replaces both the lettering and the athlete.
 
 ### Adding Arabic
 

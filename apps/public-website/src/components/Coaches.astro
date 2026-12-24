@@ -17,9 +17,9 @@ const { t, coaches } = Astro.props;
       {
         coaches.map((c) => (
           <li>
-            <Picture src={c.photoUrl} alt={c.fullName} sizes="(max-width: 700px) 100vw, 40vw" reveal />
+            <Picture src={c.photoUrl} alt={c.fullName} sizes="(max-width: 700px) 100vw, 40vw" />
             <h3>{c.fullName}</h3>
-            <p class="accent role">{[c.title, c.specialization].filter(Boolean).join(', ')}</p>
+            <p class="role">{[c.title, c.specialization].filter(Boolean).join(', ')}</p>
             {c.biography && <p class="bio">{c.biography}</p>}
             {c.qualifications.length > 0 && (
               <p class="diplomas">
@@ -60,7 +60,7 @@ const { t, coaches } = Astro.props;
     letter-spacing: -0.02em;
   }
   .role {
-    font-size: 1.25rem;
+    font-weight: 600;
     color: var(--gold);
   }
   .bio {

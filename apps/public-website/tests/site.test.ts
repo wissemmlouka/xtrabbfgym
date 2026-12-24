@@ -1,5 +1,7 @@
 // @vitest-environment node
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import photos from '../scripts/photos.json';
 import { imageSources } from '../src/lib/images';
 import { businessJsonLd } from '../src/lib/jsonld';
 import { buildSite, formatPhone, formatPrice } from '../src/lib/site';
@@ -56,8 +58,17 @@ describe('structured data', () => {
 
 describe('images', () => {
   it('resolves bundled and uploaded pictures', () => {
-    expect(imageSources('/images/hero')?.avif).toContain('/images/hero-2000.avif 2000w');
+    expect(imageSources('/images/athlete')?.avif).toContain('/images/athlete-2000.avif 2000w');
     expect(imageSources('/media/0b8f8a1e-1111-4222-8333-444455556666')?.webp).toContain('-480.webp 480w');
+  });
+
+  it('offers only files that exist', () => {
+    for (const name of [...Object.keys(photos), 'athlete']) {
+      const s = imageSources(`/images/${name}`)!;
+      for (const file of [s.fallback, ...[s.avif!, s.webp].flatMap((set) => set.split(', ').map((x) => x.split(' ')[0]!))]) {
+        expect(existsSync(`public${file}`), file).toBe(true);
+      }
+    }
   });
 
   it('refuses anything else', () => {

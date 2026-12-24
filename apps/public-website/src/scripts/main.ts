@@ -9,14 +9,6 @@ initTracking();
 $$('[data-lead]').forEach((root) => initLeadForm(root, origin));
 $$('a[data-track]').forEach((a) => a.addEventListener('click', () => track(a.dataset.track as TrackEvent)));
 
-/* The lights only switch on once per visit. */
-try {
-  if (sessionStorage.getItem('xbbf-lights')) document.documentElement.classList.add('lights-seen');
-  sessionStorage.setItem('xbbf-lights', '1');
-} catch {
-  /* storage blocked: the sequence simply plays again */
-}
-
 /* Header becomes solid once it leaves the hero */
 const header = $('[data-header]');
 if (header?.classList.contains('overlay')) {
@@ -48,34 +40,82 @@ $$('a[data-open-lead]').forEach((a) =>
     form.hidden = false;
     done.hidden = true;
     if (a.dataset.duration) (form.elements.namedItem('preferredMembershipDuration') as HTMLSelectElement).value = a.dataset.duration;
+    if (a.dataset.objective) (form.elements.namedItem('fitnessObjective') as HTMLSelectElement).value = a.dataset.objective;
     leadDialog.showModal();
     leadDialog.scrollTop = 0;
     if (matchMedia('(hover: hover)').matches) (form.elements.namedItem('fullName') as HTMLInputElement).focus();
   }),
 );
 
-/* Activities: filters, and the picture that follows the row being read */
+/* Goals: the strip under the pointer, or holding the focus, opens */
+const strips = $$('[data-strips] > article');
+for (const strip of strips) {
+  const open = () => strips.forEach((s) => s.classList.toggle('open', s === strip));
+  strip.addEventListener('pointerenter', open);
+  strip.addEventListener('focusin', open);
+}
+
+/* Activities: filters, and arrows for the row of pictures */
 const activities = $('[data-activities]');
 if (activities) {
   const rows = $$('[data-activity]', activities);
-  const frames = $$('[data-frame]', activities);
+  const rail = $('[data-rail]', activities);
   const status = $('[data-filter-status]', activities)!;
-  const activate = (i?: string) => {
-    rows.forEach((r) => r.classList.toggle('active', r.dataset.activity === i));
-    frames.forEach((f) => f.classList.toggle('active', f.dataset.frame === i));
+  const arrows = $$<HTMLButtonElement>('[data-rail-step]', activities);
+  const updateArrows = () => {
+    if (!rail) return;
+    const [back, forward] = arrows;
+    const position = Math.abs(rail.scrollLeft);
+    back!.disabled = position < 8;
+    forward!.disabled = position > rail.scrollWidth - rail.clientWidth - 8;
   };
-  rows.forEach((r) => r.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && activate(r.dataset.activity)));
   const filters = $$<HTMLButtonElement>('[data-filter]', activities);
   filters.forEach((b) =>
     b.addEventListener('click', () => {
       filters.forEach((f) => f.setAttribute('aria-pressed', String(f === b)));
       rows.forEach((r) => (r.hidden = Boolean(b.dataset.filter) && r.dataset.category !== b.dataset.filter));
-      const visible = rows.filter((r) => !r.hidden);
-      activate(visible[0]?.dataset.activity);
-      status.textContent = visible.length > 1 ? status.dataset.many!.replace('9', String(visible.length)) : status.dataset.one!;
+      const visible = rows.filter((r) => !r.hidden).length;
+      status.textContent = visible > 1 ? status.dataset.many!.replace('9', String(visible)) : status.dataset.one!;
+      rail?.scrollTo({ left: 0, behavior: 'instant' });
+      updateArrows();
     }),
   );
+  arrows.forEach((b) =>
+    b.addEventListener('click', () => {
+      const direction = Number(b.dataset.railStep) * (document.documentElement.dir === 'rtl' ? -1 : 1);
+      rail!.scrollBy({ left: direction * rail!.clientWidth * 0.75, behavior: 'smooth' });
+    }),
+  );
+  rail?.addEventListener('scroll', updateArrows, { passive: true });
+  updateArrows();
 }
+
+/* The club's films: nothing is downloaded before the first press, and only one plays at a time */
+const films = $$<HTMLButtonElement>('button[data-video]');
+const setPlaying = (button: HTMLButtonElement, playing: boolean) => {
+  button.classList.toggle('playing', playing);
+  button.setAttribute('aria-label', (playing ? button.dataset.pause : button.dataset.play)!);
+};
+films.forEach((button) =>
+  button.addEventListener('click', () => {
+    let video = $<HTMLVideoElement>('video', button);
+    if (!video) {
+      const poster = $<HTMLImageElement>('img', button)!;
+      video = document.createElement('video');
+      video.className = poster.className;
+      Object.assign(video, { src: button.dataset.video!, poster: poster.currentSrc, muted: true, loop: true, playsInline: true });
+      video.addEventListener('play', () => setPlaying(button, true));
+      video.addEventListener('pause', () => setPlaying(button, false));
+      poster.after(video);
+    }
+    if (!video.paused) {
+      video.pause();
+      return;
+    }
+    films.forEach((other) => other !== button && $<HTMLVideoElement>('video', other)?.pause());
+    video.play().catch(() => setPlaying(button, false));
+  }),
+);
 
 /* Gallery */
 const viewer = $<HTMLDialogElement>('#lightbox');
@@ -101,16 +141,19 @@ if (viewer) {
 
 /* Google Maps loads on request only */
 $('[data-show-map]')?.addEventListener('click', (e) => {
-  const box = (e.currentTarget as HTMLElement).closest<HTMLElement>('[data-map]')!;
+  const box = $('[data-map]')!;
   const frame = document.createElement('iframe');
   frame.src = box.dataset.map!;
   frame.title = box.dataset.title!;
   frame.referrerPolicy = 'no-referrer-when-downgrade';
+  box.hidden = false;
   box.replaceChildren(frame);
+  (e.currentTarget as HTMLElement).hidden = true;
+  $('[data-map-notice]')!.hidden = true;
   frame.focus();
 });
 
-/* What is on screen: navigation state, one-time image reveal, quick actions, memberships seen */
+/* What is on screen: navigation state, quick actions, memberships seen */
 const links = $$<HTMLAnchorElement>('[data-nav]');
 const quick = $('[data-quick]');
 const sections = new IntersectionObserver(
@@ -145,17 +188,4 @@ if (plans) {
     { threshold: 0.3 },
   );
   seen.observe(plans);
-}
-
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('reveal-on');
-  const reveal = new IntersectionObserver(
-    (entries) =>
-      entries.filter((e) => e.isIntersecting).forEach((e) => {
-        e.target.classList.add('seen');
-        reveal.unobserve(e.target);
-      }),
-    { rootMargin: '0px 0px -12%' },
-  );
-  $$('[data-reveal]').forEach((p) => reveal.observe(p));
 }

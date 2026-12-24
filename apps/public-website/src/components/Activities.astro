@@ -8,7 +8,7 @@ interface Props {
   t: Dictionary;
   site: Site;
   activities: Activity[];
-  /** On the dedicated page the section carries the page's h1. */
+  /** On the dedicated page the section carries the page's h1 and shows everything at once. */
   page?: boolean;
 }
 const { t, site, activities, page = false } = Astro.props;
@@ -17,202 +17,225 @@ const Name = page ? 'h2' : 'h3';
 const categories = (['STRENGTH', 'CARDIO', 'GROUP', 'MOBILITY'] as ActivityCategory[]).filter((c) =>
   activities.some((a) => a.category === c),
 );
+/** In a demonstration nothing is confirmed yet: the footer says it once instead of every picture repeating it. */
+const availability = (a: Activity) => (site.demo && a.availability === 'TO_CONFIRM' ? '' : t.activities.availability[a.availability]);
 ---
 
 <section class="section activities" id="activites" data-section>
-  <div class="wrap">
+  <div class="wrap" data-activities>
     <header>
-      <Title class="title">{t.activities.title}</Title>
-      <p class="lead">
-        {activities.length === 0 ? t.activities.empty : site.demo ? t.activities.introDemo : t.activities.intro}
-      </p>
-      {activities.length === 0 && <a class="link" href="#demande" data-open-lead="activities">{site.cta}</a>}
+      <div>
+        <Title class="title">{t.activities.title}</Title>
+        <p class="lead">{activities.length === 0 ? t.activities.empty : t.activities.intro}</p>
+      </div>
+      {activities.length === 0 && <a class="btn btn-gold" href="#demande" data-open-lead="activities">{site.cta}</a>}
+      {
+        categories.length > 1 && (
+          <div class="filters" role="group" aria-label={t.activities.filterLabel}>
+            <button type="button" aria-pressed="true" data-filter="">{t.activities.all}</button>
+            {categories.map((c) => (
+              <button type="button" aria-pressed="false" data-filter={c}>{t.activities.category[c]}</button>
+            ))}
+          </div>
+        )
+      }
     </header>
+    <p class="sr" role="status" data-filter-status data-one={t.activities.count(1)} data-many={t.activities.count(9)}></p>
     {
       activities.length > 0 && (
-        <div data-activities>
-          {categories.length > 1 && (
-            <div class="filters" role="group" aria-label={t.activities.filterLabel}>
-              <button type="button" aria-pressed="true" data-filter="">{t.activities.all}</button>
-              {categories.map((c) => (
-                <button type="button" aria-pressed="false" data-filter={c}>{t.activities.category[c]}</button>
-              ))}
+        <div class={page ? undefined : 'rail'} {...(page ? {} : { 'data-rail': '', tabindex: 0, role: 'region', 'aria-label': t.activities.title })}>
+          <ul class={page ? 'all' : undefined}>
+            {activities.map((a) => (
+              <li data-category={a.category} data-activity>
+                <Picture src={a.imageUrl} alt="" sizes={page ? '(max-width: 620px) 100vw, (max-width: 1080px) 50vw, 24vw' : '(max-width: 760px) 74vw, 26vw'} />
+                <Name>{a.name}</Name>
+                <p>{a.description}</p>
+                {page && a.objectives.length > 0 && (
+                  <p class="meta">
+                    {t.activities.objectives} : {a.objectives.map((o) => t.objective[o].toLowerCase()).join(', ')}
+                  </p>
+                )}
+                {page && a.scheduleNote && <p class="meta">{a.scheduleNote}</p>}
+                {availability(a) && <span class="tag">{availability(a)}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    {
+      activities.length > 0 && (
+        <footer>
+          {page ? <span /> : <a class="link" href="/activites">{t.activities.more}</a>}
+          {activities.some((a) => a.illustrative) && <p class="note">{t.common.illustrations}</p>}
+          {!page && (
+            <div class="arrows" data-rail-arrows>
+              <button type="button" data-rail-step="-1" aria-label={t.activities.previous}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
+              </button>
+              <button type="button" data-rail-step="1" aria-label={t.activities.next}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
+              </button>
             </div>
           )}
-          <p class="sr" role="status" data-filter-status data-one={t.activities.count(1)} data-many={t.activities.count(9)} />
-          <div class="layout">
-            <ul>
-              {activities.map((a, i) => (
-                <li data-category={a.category} data-activity={i} class:list={{ active: i === 0 }}>
-                  <div class="thumb">
-                    <Picture src={a.imageUrl} alt="" sizes="(max-width: 960px) 100vw, 40vw" />
-                  </div>
-                  <Name>{a.name}</Name>
-                  <div class="detail">
-                    <p>{a.description}</p>
-                    <p class="meta">
-                      {a.objectives.length > 0 && (
-                        <span>
-                          {t.activities.objectives} : {a.objectives.map((o) => t.objective[o].toLowerCase()).join(', ')}
-                        </span>
-                      )}
-                      {a.scheduleNote && <span>{a.scheduleNote}</span>}
-                      {t.activities.availability[a.availability] && <span class="tag">{t.activities.availability[a.availability]}</span>}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div class="stage" aria-hidden="true">
-              {activities.map((a, i) => (
-                <div class:list={['frame', { active: i === 0 }]} data-frame={i}>
-                  <Picture src={a.imageUrl} alt="" sizes="40vw" />
-                </div>
-              ))}
-              {activities.some((a) => a.illustrative) && <p class="note">{t.common.illustration}</p>}
-            </div>
-          </div>
-          {!page && <a class="link more" href="/activites">{t.activities.more}</a>}
-        </div>
+        </footer>
       )
     }
   </div>
 </section>
 
 <style>
-  .activities {
-    background: var(--graphite);
-  }
   header {
-    display: grid;
-    gap: 24px;
-    justify-items: start;
-    margin-block-end: clamp(36px, 4vw, 64px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px 48px;
+    margin-block-end: clamp(32px, 4vw, 56px);
   }
   .title {
-    max-width: 15ch;
+    max-width: 11ch;
   }
   header .lead {
-    max-width: 56ch;
+    margin-block-start: 18px;
   }
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 30px;
-    margin-block-end: 28px;
+    gap: 8px;
   }
   .filters button {
-    min-height: 44px;
-    color: var(--muted);
+    min-height: 46px;
+    padding-inline: 18px;
+    border: 1px solid #56564f;
     font-weight: 600;
-    border-block-end: 1px solid transparent;
-    transition: color 0.2s;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
   .filters button:hover {
-    color: var(--fg);
+    border-color: var(--fg);
   }
   .filters button[aria-pressed='true'] {
-    color: var(--fg);
-    border-color: var(--gold);
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--ink);
   }
-  .layout {
+
+  .rail ul {
     display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: clamp(32px, 6vw, 112px);
-    align-items: start;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(260px, 25vw, 380px);
+    gap: clamp(12px, 1.4vw, 22px);
+    width: max-content;
   }
-  li {
-    padding-block: 22px;
-    border-block-start: 1px solid var(--line);
+  .rail {
+    margin-inline: calc(-1 * var(--side));
+    padding-inline: var(--side);
+    padding-block-end: 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--side);
+    scrollbar-width: thin;
+    scrollbar-color: #56564f transparent;
   }
-  ul li:last-child {
-    border-block-end: 1px solid var(--line);
+  .rail:focus-visible {
+    outline-offset: -2px;
+  }
+  .rail li {
+    scroll-snap-align: start;
+  }
+  .all {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(40px, 5vw, 80px) clamp(16px, 2vw, 32px);
+  }
+  li :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
   }
   li :is(h2, h3) {
-    font-size: clamp(1.9rem, 3.5vw, 3.375rem);
+    margin-block: 18px 6px;
+    font-size: clamp(1.5rem, 2.1vw, 2.125rem);
     font-stretch: 114%;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
-    transition: color 0.3s;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
-  .detail {
-    display: grid;
-    gap: 10px;
-    max-width: 60ch;
-    padding-block-start: 12px;
+  li p {
+    max-width: 44ch;
     color: var(--soft);
+    line-height: 1.5;
   }
-  .meta {
+  li .meta {
+    margin-block-start: 8px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .tag {
+    margin-block-start: 12px;
+  }
+
+  footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 20px;
-    font-size: 0.9688rem;
-    color: var(--muted);
+    gap: 16px 32px;
+    margin-block-start: 12px;
   }
-  .thumb {
-    display: none;
+  footer .note {
+    margin-inline-start: auto;
   }
-  .stage {
-    position: sticky;
-    inset-block-start: 108px;
+  .arrows {
+    display: flex;
+    gap: 8px;
+  }
+  .arrows button {
     display: grid;
-    height: min(calc(100svh - 170px), 760px);
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid #56564f;
+    transition: border-color 0.2s;
   }
-  .frame {
-    grid-area: 1 / 1;
-    min-height: 0;
-    opacity: 0;
-    transition: opacity 0.6s;
+  .arrows button:hover {
+    border-color: var(--gold);
   }
-  .frame.active {
-    opacity: 1;
+  .arrows button:disabled {
+    cursor: default;
+    opacity: 0.35;
+    border-color: #56564f;
   }
-  .frame :global(picture),
-  .frame :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .arrows svg {
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
   }
-  .stage .note {
-    position: absolute;
-    inset-block-start: calc(100% + 10px);
+  :global([dir='rtl']) .arrows svg {
+    scale: -1 1;
   }
-  .more {
-    margin-block-start: 40px;
-  }
-  @media (min-width: 961px) and (hover: hover) {
-    ul:hover li:not(.active) :is(h2, h3) {
-      color: var(--muted);
+  @media (max-width: 1080px) {
+    .all {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  @media (max-width: 960px) {
-    .layout {
-      grid-template-columns: 1fr;
+  @media (max-width: 760px) {
+    .rail ul {
+      grid-auto-columns: 74vw;
     }
-    .stage {
+    .arrows {
       display: none;
     }
-    .thumb {
-      display: block;
-      margin-block-end: 18px;
-    }
-    .thumb :global(img) {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-    li {
-      border: 0 !important;
-      padding-block: 0 44px;
-    }
   }
-  @media (min-width: 620px) and (max-width: 960px) {
-    ul {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 28px;
+  @media (max-width: 620px) {
+    .all {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .all li :global(img) {
+      aspect-ratio: 1;
+      object-position: 50% 30%;
     }
   }
 </style>

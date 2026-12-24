@@ -13,36 +13,23 @@ interface Props {
 const { t, site, images } = Astro.props;
 ---
 
-<section class="section spaces" id="espaces" data-section>
-  <div class="wrap">
-    <header>
-      <h2 class="title">{t.spaces.title}</h2>
-      {
-        images.length > 0 ? (
-          <p class="lead">{t.spaces.intro}</p>
-        ) : (
-          <div class="empty">
-            <p class="lead">{t.spaces.empty}</p>
-            <a class="link" href="#demande" data-open-lead="spaces">{site.cta}</a>
-          </div>
-        )
-      }
-    </header>
-  </div>
+<section class="spaces" id="espaces" data-section>
+  <header class="wrap">
+    <h2 class="title">{t.spaces.title}</h2>
+    {images.length === 0 && <p class="lead">{t.spaces.empty}</p>}
+    {images.some((g) => g.illustrative) && <p class="note">{t.spaces.intro}</p>}
+    {images.length === 0 && <a class="btn btn-gold" href="#demande" data-open-lead="spaces">{site.cta}</a>}
+  </header>
   {
     images.length > 0 && (
-      <ul class="wall">
+      <ul>
         {images.map((g, i) => (
           <li>
-            <button type="button" data-lightbox={i} aria-label={`${t.spaces.enlarge} : ${g.title}`}>
-              <Picture src={g.imageUrl} alt={g.altText} sizes={i % 4 === 0 ? '100vw' : '(max-width: 760px) 100vw, 55vw'} reveal />
+            <button type="button" data-lightbox={i}>
+              <span class="sr">{t.spaces.enlarge} : </span>
+              <Picture src={g.imageUrl} alt="" sizes={i % 5 === 0 ? '100vw' : '(max-width: 760px) 100vw, 58vw'} />
+              <span class="name">{g.title}</span>
             </button>
-            <div class="caption">
-              <h3>{g.title}</h3>
-              <p>
-                {g.caption} {g.illustrative && <span class="note">{t.common.illustration}</span>}
-              </p>
-            </div>
           </li>
         ))}
       </ul>
@@ -58,7 +45,10 @@ const { t, site, images } = Astro.props;
         return (
           s && (
             <figure data-slide={i} hidden>
-              <img loading="lazy" srcset={s.webp} sizes="100vw" src={s.fallback} alt={g.altText} />
+              <picture>
+                {s.avif && <source type="image/avif" srcset={s.avif} sizes="100vw" />}
+                <img loading="lazy" srcset={s.webp} sizes="100vw" src={s.fallback} alt={g.altText} />
+              </picture>
               <figcaption>
                 <b>{g.title}</b> {g.caption} {g.illustrative && <span class="note">{t.common.illustration}</span>}
               </figcaption>
@@ -81,46 +71,52 @@ const { t, site, images } = Astro.props;
 
 <style>
   .spaces {
-    padding-block-end: 0;
+    padding-block-start: var(--section);
   }
   header {
-    display: grid;
-    grid-template-columns: 7fr 4fr;
-    gap: 24px 8%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: end;
-    margin-block-end: clamp(40px, 5vw, 80px);
+    gap: 18px 40px;
+    margin-block-end: clamp(32px, 4vw, 64px);
   }
   h2 {
-    max-width: 13ch;
+    max-width: 12ch;
   }
-  .empty {
-    padding-block-end: var(--section);
+  header .lead {
+    flex-basis: 100%;
+    max-width: 56ch;
   }
-  /* A wide frame, then two of unequal width set against each other, then one that steps in from the edge. */
-  .wall {
+  /* One picture across, then a wide and a narrow one, then the reverse. */
+  ul {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    column-gap: clamp(12px, 1.6vw, 28px);
-    row-gap: clamp(48px, 6vw, 104px);
-    padding-block-end: var(--section);
+    gap: 6px;
   }
-  li:nth-child(4n + 1) {
+  li {
+    grid-column: span 7;
+    height: clamp(300px, 38vw, 640px);
+  }
+  li:nth-child(5n + 1) {
+    grid-column: 1 / -1;
+    height: clamp(320px, 50vw, 860px);
+  }
+  li:nth-child(5n + 3),
+  li:nth-child(5n + 4) {
+    grid-column: span 5;
+  }
+  li:last-child:nth-child(5n + 2),
+  li:last-child:nth-child(5n + 4) {
     grid-column: 1 / -1;
   }
-  li:nth-child(4n + 2) {
-    grid-column: 1 / 6;
-  }
-  li:nth-child(4n + 3) {
-    grid-column: 6 / -1;
-    margin-block-start: clamp(0px, 9vw, 168px);
-  }
-  li:nth-child(4n) {
-    grid-column: 3 / 11;
-  }
   li button {
+    position: relative;
     display: block;
     width: 100%;
+    height: 100%;
     overflow: hidden;
+    text-align: start;
     cursor: zoom-in;
   }
   li button:focus-visible {
@@ -128,59 +124,40 @@ const { t, site, images } = Astro.props;
   }
   li :global(img) {
     width: 100%;
+    height: 100%;
     object-fit: cover;
-    transition: scale 1.2s var(--ease);
+    transition: scale 0.9s var(--ease);
   }
   li button:hover :global(img) {
-    scale: 1.025;
+    scale: 1.03;
   }
-  li:nth-child(4n + 1) :global(img) {
-    aspect-ratio: 21 / 10;
+  li button::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(to top, rgb(16 17 19 / 0.86), transparent);
   }
-  li:nth-child(4n + 2) :global(img) {
-    aspect-ratio: 4 / 5;
+  .name {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: clamp(16px, 2vw, 32px);
+    inset-inline: clamp(20px, 2.4vw, 40px);
+    font-size: clamp(1.25rem, 2.1vw, 2.125rem);
+    font-weight: 780;
+    font-stretch: 114%;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
   }
-  li:nth-child(4n + 3) :global(img) {
-    aspect-ratio: 7 / 6;
-  }
-  li:nth-child(4n) :global(img) {
-    aspect-ratio: 16 / 9;
-  }
-  .caption {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 24px;
-    padding: 18px var(--gutter) 0;
-  }
-  li:nth-child(4n + 3) .caption,
-  li:nth-child(4n) .caption {
-    padding-inline-start: 0;
-  }
-  h3 {
-    font-size: 1.375rem;
-    font-stretch: 112%;
-    letter-spacing: -0.015em;
-  }
-  .caption p {
-    color: var(--soft);
-  }
-  .caption .note {
-    margin-inline-start: 6px;
+  li:first-child .name {
+    inset-inline: var(--side);
   }
   @media (max-width: 760px) {
-    header {
-      grid-template-columns: 1fr;
-    }
-    .wall > li:nth-child(n) {
+    li:nth-child(n) {
       grid-column: 1 / -1;
-      margin-block-start: 0;
+      height: 62vw;
     }
-    li:nth-child(n) :global(img) {
-      aspect-ratio: 5 / 4;
-    }
-    li:nth-child(n) .caption {
-      padding-inline: var(--gutter);
+    .name {
+      inset-inline: var(--gutter);
     }
   }
 
@@ -194,12 +171,15 @@ const { t, site, images } = Astro.props;
   }
   .viewer[open] {
     display: grid;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: minmax(0, 1fr) auto;
   }
   .viewer figure {
     min-height: 0;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .viewer picture {
+    min-height: 0;
   }
   .viewer img {
     width: 100%;
@@ -210,6 +190,9 @@ const { t, site, images } = Astro.props;
     padding: 16px var(--gutter) 0;
     text-align: center;
   }
+  .viewer figcaption .note {
+    margin-inline-start: 8px;
+  }
   .controls {
     display: flex;
     flex-wrap: wrap;
@@ -217,10 +200,11 @@ const { t, site, images } = Astro.props;
     gap: 12px;
     padding: 18px var(--gutter) max(22px, env(safe-area-inset-bottom));
   }
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
     .controls .btn {
       flex: 1 1 40%;
-      padding-inline: 12px;
+      padding-inline: 10px;
+      font-size: 1rem;
     }
   }
 </style>

@@ -10,6 +10,12 @@ interface Props {
 }
 const { t, plans, page = false } = Astro.props;
 const Title = page ? 'h1' : 'h2';
+const durations = [
+  ['ONE_MONTH', 1],
+  ['THREE_MONTHS', 3],
+  ['SIX_MONTHS', 6],
+  ['TWELVE_MONTHS', 12],
+] as const;
 const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_MONTHS: 12 };
 ---
 
@@ -17,17 +23,27 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
   <div class="wrap">
     {
       plans.length === 0 ? (
-        <div class="soon">
-          <Title class="title">{t.plans.empty}</Title>
-          <div>
+        <>
+          <div class="soon">
+            <Title class="title">{t.plans.empty}</Title>
             <p class="lead">{t.plans.emptyText}</p>
-            <a class="btn btn-gold" href="#demande" data-open-lead="plans">{t.plans.emptyCta}</a>
           </div>
-        </div>
+          <ul class="durations">
+            {durations.map(([key, n]) => (
+              <li>
+                <a href="#demande" data-open-lead="plans" data-duration={key}>
+                  <b>{n}</b>
+                  <span>{t.plans.month}</span>
+                  <small>{t.plans.emptyNote}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
       ) : (
         <>
           <Title class="title">{t.plans.title}</Title>
-          <ul style={`--n:${Math.min(plans.length, 4)}`}>
+          <ul class="prices" style={`--n:${Math.min(plans.length, 4)}`}>
             {plans.map((p) => (
               <li class:list={{ recommended: p.recommended }}>
                 <h3>{p.name}</h3>
@@ -35,7 +51,7 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
                   {formatPrice(p.price)} <span>{t.plans.currency}</span>
                 </p>
                 <p class="monthly">{months[p.duration] && t.plans.perMonth(formatPrice(Math.round((p.price / months[p.duration]!) * 10) / 10))}</p>
-                {p.recommended && <p class="accent advice">{t.plans.recommended}</p>}
+                {p.recommended && <p class="advice">{t.plans.recommended}</p>}
                 {p.benefits.length > 0 && (
                   <ul class="benefits">
                     {p.benefits.map((b) => (
@@ -61,29 +77,76 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
   .soon {
     display: grid;
     grid-template-columns: 7fr 5fr;
-    gap: 32px 8%;
+    gap: 24px 8%;
     align-items: end;
   }
   .soon .title {
-    max-width: 12ch;
+    max-width: 14ch;
   }
-  .soon div {
+  /* The number itself is the button. */
+  .durations {
     display: grid;
-    gap: 28px;
-    justify-items: start;
+    grid-template-columns: 0.7fr 1fr 1fr 1.5fr;
+    margin-block-start: clamp(36px, 4vw, 72px);
+    border-block: 2px solid var(--ink);
   }
-  .wrap > ul {
+  .durations li + li {
+    border-inline-start: 2px solid var(--ink);
+  }
+  .durations a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: 12px;
+    height: 100%;
+    padding: clamp(18px, 2vw, 32px) clamp(14px, 1.8vw, 30px) clamp(16px, 1.6vw, 26px);
+    text-decoration: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .durations a:hover {
+    background: var(--ink);
+    color: var(--gold);
+  }
+  .durations a:focus-visible {
+    outline-offset: -6px;
+  }
+  .durations b {
+    font-size: clamp(5rem, 15vw, 15rem);
+    font-weight: 900;
+    font-stretch: 116%;
+    letter-spacing: -0.045em;
+    line-height: 0.76;
+    padding-block: 0.06em 0.02em;
+    margin-inline-end: 0.05em;
+  }
+  .durations span {
+    font-size: clamp(1.125rem, 1.6vw, 1.625rem);
+    font-weight: 750;
+    line-height: 1;
+  }
+  .durations small {
+    grid-column: 1 / -1;
+    margin-block-start: 20px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .durations a:hover small {
+    color: var(--ivory);
+  }
+  .prices {
     display: grid;
     grid-template-columns: repeat(var(--n), 1fr);
     margin-block-start: clamp(44px, 5vw, 84px);
   }
-  .wrap > ul > li {
+  .prices > li {
     display: flex;
     flex-direction: column;
     padding: 26px clamp(18px, 2vw, 32px) 32px;
     border-inline-start: 1px solid var(--line);
   }
-  .wrap > ul > li.recommended {
+  .prices > li.recommended {
     background: var(--ink);
     color: var(--ivory);
     border-color: transparent;
@@ -99,8 +162,8 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
   .price {
     margin-block-start: 26px;
     font-size: clamp(2.5rem, 3.9vw, 3.75rem);
-    font-weight: 620;
-    font-stretch: 112%;
+    font-weight: 850;
+    font-stretch: 114%;
     letter-spacing: -0.035em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -118,7 +181,7 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
   }
   .advice {
     margin-block-start: 10px;
-    font-size: 1.1875rem;
+    font-weight: 700;
     color: var(--accent);
   }
   .benefits {
@@ -155,22 +218,34 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
     margin-block-start: 28px;
   }
   @media (max-width: 1080px) {
-    .wrap > ul {
+    .prices {
       grid-template-columns: repeat(min(var(--n), 2), 1fr);
       row-gap: 40px;
     }
   }
   @media (max-width: 760px) {
+    .durations {
+      grid-template-columns: 1fr 1fr;
+    }
+    .durations li + li:nth-child(3) {
+      border-inline-start: 0;
+    }
+    .durations li:nth-child(n + 3) {
+      border-block-start: 2px solid var(--ink);
+    }
+    .durations b {
+      font-size: 26vw;
+    }
     .soon,
-    .wrap > ul {
+    .prices {
       grid-template-columns: 1fr;
     }
-    .wrap > ul > li {
+    .prices > li {
       border-inline-start: 0;
       border-block-start: 1px solid var(--line);
       padding-inline: 0;
     }
-    .wrap > ul > li.recommended {
+    .prices > li.recommended {
       margin-inline: calc(-1 * var(--gutter));
       padding-inline: var(--gutter);
     }

@@ -1,162 +1,242 @@
 ---
 import type { Dictionary } from '../i18n';
-import { imageSources } from '../lib/images';
 import type { Site } from '../lib/site';
+import Picture from './Picture.astro';
 
 interface Props {
   t: Dictionary;
   site: Site;
 }
 const { t, site } = Astro.props;
+/** A photo chosen in the dashboard has a background of its own: it fills the screen and replaces lettering and athlete. */
 const custom = site.get('hero_image');
-const wide = imageSources(custom ?? '/images/hero') ?? imageSources('/images/hero')!;
-const tall = custom ? null : imageSources('/images/hero-portrait');
 ---
 
-<section class="hero" id="accueil" data-section>
-  <picture class="photo">
-    {tall && <source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset={tall.avif} sizes="100vw" />}
-    {tall && <source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset={tall.webp} sizes="100vw" />}
-    {wide.avif && <source type="image/avif" srcset={wide.avif} sizes="100vw" />}
-    <source type="image/webp" srcset={wide.webp} sizes="100vw" />
-    <img src={wide.fallback} alt="" width={wide.width} height={wide.height} fetchpriority="high" />
-  </picture>
-  {!custom && <div class="lights-off" aria-hidden="true" />}
+<section class:list={['hero', { custom }]} id="accueil" data-section>
+  {/* The club's name in Mona Sans Black, drawn as shapes: expanded on wide screens, condensed (so taller) on upright ones. */}
+  {!custom && <div class="lettering" aria-hidden="true">
+    <svg class="word wide" viewBox="0 0 3139 729">
+      <path style="--i:0" d="M0 729 297 351 19 0H305L390 124L442 203L451 204L505 124L590 0H869L597 344L885 729H599L494 584L443 510H434L381 584L272 729Z" />
+      <path style="--i:1" d="M1072 729V165H1300V729ZM851 181V0H1527V181Z" />
+      <path style="--i:2" d="M1549 729V0H2023Q2079 0 2122 10Q2166 19 2198 38Q2229 56 2250 82Q2270 107 2280 139Q2289 171 2289 209Q2289 280 2252 327Q2214 374 2155 391V397Q2191 403 2217 420Q2242 436 2256 463Q2270 490 2270 530V653Q2270 675 2272 692Q2273 709 2278 729H2046Q2042 713 2041 694Q2041 676 2041 656V565Q2041 536 2032 518Q2023 501 2003 494Q1983 486 1948 486H1762V324H1946Q2011 324 2034 302Q2057 280 2057 244Q2057 223 2049 208Q2041 194 2026 186Q2012 178 1992 174Q1971 171 1946 171H1778V729Z" />
+      <path style="--i:3" d="M2255 729 2547 0H2845L3139 729H2890L2728 253L2699 164H2692L2664 253L2502 729ZM2529 605 2590 436H2802L2862 605Z" />
+    </svg>
+    <svg class="word tall" viewBox="0 0 1763 729">
+      <path style="--i:0" d="M0 729 111 352 6 0H188L221 174L233 259H239L253 174L288 0H466L361 347L471 729H289L250 538L236 454H231L216 538L177 729Z" />
+      <path style="--i:1" d="M559 729V143H743V729ZM471 159V0H836V159Z" />
+      <path style="--i:2" d="M854 729V0H1055Q1096 0 1132 6Q1167 13 1196 28Q1224 42 1244 66Q1265 91 1276 127Q1286 163 1286 212Q1286 284 1260 328Q1234 371 1180 384V391Q1219 395 1240 416Q1260 438 1268 470Q1275 501 1275 538V655Q1275 678 1277 696Q1279 713 1282 729H1101Q1097 714 1095 695Q1093 676 1093 666V558Q1093 527 1090 510Q1087 494 1080 488Q1072 481 1058 481H1017V341H1046Q1083 341 1094 317Q1106 293 1106 249Q1106 223 1102 206Q1099 188 1092 178Q1084 167 1072 162Q1061 157 1045 157H1033V729Z" />
+      <path style="--i:3" d="M1286 729 1398 0H1649L1763 729H1588L1536 238L1527 146H1520L1512 238L1461 729ZM1459 609 1473 469H1574L1589 609Z" />
+    </svg>
+  </div>}
+  <Picture src={custom ?? '/images/athlete'} alt="" sizes={custom ? '100vw' : '(max-aspect-ratio: 1/1) 170vw, min(76vw, 118vh)'} priority class="figure" />
   <div class="shade" aria-hidden="true"></div>
   <div class="wrap content">
-    <p class="place">{site.get('hero_label') ?? 'LA MARSA · TUNISIE'}</p>
-    <h1 class="display">{site.get('hero_title') ?? 'La performance a une nouvelle adresse.'}</h1>
-    <div class="row">
-      <p class="lead">{site.get('hero_text')}</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="#demande" data-open-lead="hero">{site.cta}</a>
-        <a class="btn btn-line" href="#le-club">{t.hero.explore}</a>
-      </div>
+    <h1>{site.get('hero_title') ?? 'La performance a une nouvelle adresse.'}</h1>
+    <p class="lead">{site.get('hero_text')}</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#demande" data-open-lead="hero">{site.cta}</a>
+      <a class="btn btn-line" href="#le-club">{t.hero.explore}</a>
     </div>
   </div>
-  {!custom && <p class="note credit">{t.common.illustration}</p>}
+  <p class="corner"><b>{site.get('hero_label') ?? 'LA MARSA · TUNISIE'}</b>{!custom && <span class="note">{t.common.illustration}</span>}</p>
 </section>
 
 <style>
   .hero {
+    --edge: clamp(10px, 1.5vw, 28px);
     position: relative;
     display: grid;
     align-items: end;
-    min-height: min(100svh, 1080px);
-    background: var(--ink);
+    min-height: max(min(100svh, 1240px), calc(23vw + 330px));
+    background: radial-gradient(58% 72% at 64% 42%, #3a3225, transparent), var(--ink);
     overflow: clip;
   }
-  .photo,
-  .photo img,
-  .lights-off,
+  .lettering {
+    position: absolute;
+    inset: calc(var(--header) + 4px) var(--edge) auto;
+  }
+  .word {
+    display: block;
+    width: 100%;
+    fill: var(--gold);
+    overflow: hidden;
+  }
+  .tall {
+    display: none;
+  }
+  .word path {
+    animation: rise 0.9s calc(var(--i) * 70ms) var(--ease) backwards;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(102%);
+    }
+  }
+  /* The letters sink behind the athlete as the page scrolls. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lettering {
+        animation: sink linear both;
+        animation-timeline: scroll();
+        animation-range: 0 90vh;
+      }
+    }
+  }
+  @keyframes sink {
+    to {
+      translate: 0 32%;
+    }
+  }
+  .hero :global(.figure img) {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 69%;
+    height: calc(100% - var(--header) - 5.5vw);
+    width: auto;
+    max-width: none;
+    translate: -38% 0;
+  }
   .shade {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .photo img {
-    object-fit: cover;
-    object-position: 50% 40%;
-  }
-  .shade {
-    background:
-      linear-gradient(to top, rgb(16 17 19 / 0.94) 6%, rgb(16 17 19 / 0.62) 36%, transparent 68%),
-      linear-gradient(to bottom, rgb(16 17 19 / 0.6), transparent 20%);
+    inset: auto 0 0;
+    height: 34%;
+    background: linear-gradient(to top, var(--ink), transparent);
   }
   .content {
     position: relative;
-    padding-block: 140px clamp(36px, 5vw, 72px);
+    padding-block: calc(var(--header) + 23vw + 16px) clamp(28px, 4.6vh, 64px);
   }
-  .place {
-    font-weight: 600;
-    font-size: 0.9375rem;
-    letter-spacing: 0.08em;
-    margin-block-end: 18px;
-  }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 28px 64px;
-    margin-block-start: clamp(22px, 2.6vw, 38px);
-  }
-  .display {
-    max-width: 13.5ch;
+  h1 {
+    max-width: 10.5em;
+    font-stretch: 116%;
+    font-size: clamp(2.25rem, min(4.1vw, 7.2vh), 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: pretty;
   }
   .lead {
-    max-width: 50ch;
+    max-width: min(46ch, 34vw);
+    margin-block: clamp(14px, 2vh, 24px) clamp(18px, 2.8vh, 32px);
     color: var(--ivory);
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
   }
-  .credit {
+  .actions .btn-line {
+    background: rgb(16 17 19 / 0.55);
+  }
+  .corner {
     position: absolute;
-    inset-block-start: 92px;
-    inset-inline-end: var(--gutter);
-    color: var(--ivory);
-    opacity: 0.8;
+    inset-block-end: clamp(28px, 4.6vh, 64px);
+    inset-inline-end: var(--side);
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+  }
+  .corner b {
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+  .corner .note {
+    color: var(--soft);
   }
 
-  /* The club before opening: dusk through the windows, then the lights come on, line by line. */
-  .lights-off {
-    display: none;
-  }
-  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-    .lights-off {
-      display: block;
-      background: url('/images/hero-eteint-800.webp') 50% 40% / cover var(--ink);
-      animation: switch-on 1.9s 0.25s both;
-      pointer-events: none;
+  /* Wide and low (most laptops): the letters keep their size, the text takes two lines, the button stays on screen. */
+  @media (min-aspect-ratio: 15/8) {
+    .hero {
+      min-height: max(100svh, calc(23vw + 316px));
     }
-    :global(.lights-seen) .lights-off {
-      display: none;
+    h1 {
+      max-width: 12.6em;
+      font-size: clamp(2rem, min(3.3vw, 6.4vh), 4.5rem);
     }
-  }
-  @keyframes switch-on {
-    0%,
-    18% {
-      opacity: 1;
-      animation-timing-function: steps(1, end);
+    .lead {
+      max-width: 44vw;
+      font-size: clamp(1.0625rem, 1.2vw, 1.3125rem);
     }
-    19% {
-      opacity: 0.55;
-    }
-    23% {
-      opacity: 0.95;
-    }
-    40% {
-      opacity: 0.45;
-      animation-timing-function: steps(1, end);
-    }
-    44% {
-      opacity: 0.7;
-      animation-timing-function: ease-out;
-    }
-    100% {
-      opacity: 0;
-      visibility: hidden;
+    .hero :global(.figure img) {
+      inset-inline-start: 71%;
     }
   }
-  @media (max-width: 760px) {
-    .shade {
-      background:
-        linear-gradient(to top, rgb(16 17 19 / 0.96) 22%, rgb(16 17 19 / 0.72) 62%, transparent 86%),
-        linear-gradient(to bottom, rgb(16 17 19 / 0.6), transparent 20%);
+  @media (min-aspect-ratio: 2/1) {
+    .hero {
+      --edge: 3vw;
+      min-height: max(100svh, calc(21.8vw + 340px));
     }
     .content {
-      padding-block-end: 40px;
+      padding-block: calc(var(--header) + 21.8vw + 14px) 24px;
     }
-    .actions,
     .actions .btn {
-      width: 100%;
+      min-height: 52px;
     }
-    .credit {
-      inset-block-start: 80px;
+  }
+  @media (min-aspect-ratio: 1/1) and (max-width: 1180px) {
+    .lead {
+      max-width: 36vw;
     }
+  }
+
+  /* Upright screens: the figure fills the width and the text moves below the chest. */
+  @media (max-aspect-ratio: 1/1) {
+    .hero {
+      min-height: max(min(100svh, 1240px), 640px);
+    }
+    .wide {
+      display: none;
+    }
+    .tall {
+      display: block;
+    }
+    .hero :global(.figure img) {
+      inset-block: calc(var(--header) + 17vw) auto;
+      inset-inline-start: 56%;
+      height: 62%;
+    }
+    .shade {
+      height: 66%;
+      background: linear-gradient(to top, var(--ink) 48%, rgb(16 17 19 / 0.72) 70%, transparent);
+    }
+    .content {
+      padding-block-start: calc(var(--header) + 48vw);
+    }
+    h1 {
+      font-size: clamp(2.25rem, 9.4vw, 5rem);
+    }
+    .lead {
+      max-width: 44ch;
+    }
+    .corner {
+      position: relative;
+      inset: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 0 var(--gutter) 22px;
+    }
+    .content {
+      padding-block-end: 20px;
+    }
+  }
+  @media (max-width: 560px) {
+    .actions {
+      display: grid;
+    }
+  }
+
+  .custom :global(.figure img) {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    translate: none;
+  }
+  .custom .shade {
+    height: 100%;
+    background: linear-gradient(to top, rgb(16 17 19 / 0.94) 8%, rgb(16 17 19 / 0.5) 50%, rgb(16 17 19 / 0.35));
+  }
+  .custom .content {
+    padding-block-start: 160px;
   }
 </style>

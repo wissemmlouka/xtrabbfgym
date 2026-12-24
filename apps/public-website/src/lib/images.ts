@@ -1,13 +1,25 @@
-/** Files bundled with the site: name → [width, height] of the largest version. */
+/** Files bundled with the site (scripts/photos.json): name → [width, height]. */
 const BUNDLED: Record<string, [number, number]> = {
-  hero: [2000, 1125],
-  'hero-portrait': [1080, 1620],
-  halteres: [1200, 1500],
-  barre: [1800, 1125],
-  racks: [1800, 1125],
-  kettlebells: [1400, 1400],
-  studio: [1200, 1500],
-  final: [2000, 1000],
+  athlete: [2102, 1711],
+  final: [2800, 1867],
+  'espace-force': [2800, 1680],
+  'espace-halteres': [2800, 1867],
+  'espace-cardio': [2800, 1869],
+  'espace-libre': [2800, 1867],
+  'espace-cours': [2800, 1867],
+  musculation: [1200, 1602],
+  cardio: [1200, 1600],
+  circuit: [1200, 1600],
+  trx: [1200, 1581],
+  'cardio-mix': [1200, 1600],
+  caf: [1200, 1600],
+  abdos: [1200, 1600],
+  stretching: [1200, 1600],
+  'objectif-muscle': [1200, 1440],
+  'objectif-poids': [1200, 1440],
+  'objectif-endurance': [1200, 1440],
+  'objectif-forme': [1200, 1484],
+  'objectif-mobilite': [1200, 1334],
 };
 const WIDTHS = [480, 800, 1200, 1600, 2000];
 
