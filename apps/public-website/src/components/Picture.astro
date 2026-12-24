@@ -3,18 +3,24 @@ import { imageSources } from '../lib/images';
 
 interface Props {
   src: string;
+  /** Another framing for upright screens. */
+  portrait?: string;
   alt: string;
   sizes: string;
   priority?: boolean;
   class?: string;
 }
-const { src, alt, sizes, priority = false, class: className } = Astro.props;
+const { src, portrait, alt, sizes, priority = false, class: className } = Astro.props;
 const s = imageSources(src);
+const p = portrait ? imageSources(portrait) : null;
+const upright = '(max-aspect-ratio: 1/1)';
 ---
 
 {
   s && (
     <picture class={className}>
+      {p && <source media={upright} type="image/avif" srcset={p.avif} sizes={sizes} width={p.width} height={p.height} />}
+      {p && <source media={upright} type="image/webp" srcset={p.webp} sizes={sizes} width={p.width} height={p.height} />}
       {s.avif && <source type="image/avif" srcset={s.avif} sizes={sizes} />}
       <source type="image/webp" srcset={s.webp} sizes={sizes} />
       <img
@@ -22,9 +28,10 @@ const s = imageSources(src);
         alt={alt}
         width={s.width}
         height={s.height}
+        style={!priority && s.preview ? `background: url(${s.preview}) center / cover` : undefined}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : undefined}
-        decoding={priority ? undefined : 'async'}
+        decoding="async"
       />
     </picture>
   )

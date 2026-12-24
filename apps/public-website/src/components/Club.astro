@@ -19,16 +19,8 @@ const firstPlace = site.get('first_club_place');
     <h2 class="title">{site.get('club_title') ?? 'Une nouvelle vision du fitness.'}</h2>
     <div class="text">{text.map((p) => <p class="lead">{p}</p>)}</div>
     <figure>
-      {
-        custom ? (
-          <Picture src={custom} alt="" sizes="(max-width: 860px) 100vw, 40vw" />
-        ) : (
-          <>
-            <img src="/brand/projet-plateau.webp" alt={t.club.projectAlt} width="567" height="404" loading="lazy" decoding="async" />
-            <figcaption class="note">{t.club.project}</figcaption>
-          </>
-        )
-      }
+      <Picture src={custom ?? '/images/club'} alt="" sizes="(max-width: 860px) 100vw, 40vw" />
+      {!custom && <figcaption class="note">{t.common.illustration}</figcaption>}
     </figure>
     {
       since && firstPlace && (
@@ -81,6 +73,8 @@ const firstPlace = site.get('first_club_place');
   }
   figure :global(img) {
     width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
   figcaption {
     margin-block-start: 10px;

@@ -20,16 +20,33 @@ test('activities can be filtered', async ({ page }) => {
   await expect(page.locator('[data-filter-status]')).toHaveText('1 activité affichée');
 });
 
-test('the club’s films load on request, one at a time', async ({ page }) => {
+test('the club’s films are fetched near the screen, and stay stopped once stopped', async ({ page }) => {
   const requested: string[] = [];
   page.on('request', (r) => r.url().endsWith('.mp4') && requested.push(r.url()));
-  await page.locator('#communaute').scrollIntoViewIfNeeded();
+  await page.waitForLoadState('networkidle');
   expect(requested).toEqual([]);
+
+  const films = page.locator('#communaute ul');
+  await films.scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Mettre la vidéo en pause : L’ambiance' }).click();
+  await expect(page.getByRole('button', { name: 'Lire la vidéo : L’ambiance' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Mettre la vidéo en pause : Le cardio' })).toBeVisible();
+
+  await page.locator('#accueil').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('button', { name: 'Lire la vidéo : Le cardio' })).toHaveCount(1);
+  await films.scrollIntoViewIfNeeded();
+  await expect(page.getByRole('button', { name: 'Mettre la vidéo en pause : Le cardio' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Lire la vidéo : L’ambiance' })).toBeVisible();
+});
+
+test('with reduced motion, the club’s films wait for a press', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await page.locator('#communaute ul').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await expect(page.locator('#communaute video')).toHaveCount(0);
   await page.getByRole('button', { name: 'Lire la vidéo : L’ambiance' }).click();
   await expect(page.getByRole('button', { name: 'Mettre la vidéo en pause : L’ambiance' })).toBeVisible();
-  await page.getByRole('button', { name: 'Lire la vidéo : Le cardio' }).click();
-  await expect(page.getByRole('button', { name: 'Lire la vidéo : L’ambiance' })).toBeVisible();
-  await expect(page.locator('#communaute video')).toHaveCount(2);
 });
 
 test('the gallery opens, moves with the arrow keys and closes', async ({ page }) => {

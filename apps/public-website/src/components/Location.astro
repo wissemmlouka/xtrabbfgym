@@ -33,10 +33,6 @@ function dayLabel(days: number[]) {
           <button type="button" class="btn btn-line" data-show-map>{t.location.showMap}</button>
         </div>
         <p class="note" data-map-notice>{t.location.mapNotice}</p>
-        <figure>
-          <img src="/brand/projet-facade.webp" alt={t.club.facadeAlt} width="512" height="288" loading="lazy" decoding="async" />
-          <figcaption class="note">{t.club.project}</figcaption>
-        </figure>
       </div>
       <dl>
         <div>
@@ -142,12 +138,6 @@ function dayLabel(days: number[]) {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-  }
-  figure {
-    display: grid;
-    gap: 10px;
-    justify-self: start;
-    margin-block-start: 8px;
   }
   .place .note {
     max-width: 44ch;

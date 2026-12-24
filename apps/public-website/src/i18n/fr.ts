@@ -39,9 +39,6 @@ export const fr = {
   },
   hero: { explore: 'Explorer le club' },
   club: {
-    project: 'Visuel du projet',
-    facadeAlt: 'Visuel du futur club : le logo XTRA BBF Premium éclairé sur la façade',
-    projectAlt: 'Visuel du futur club : le logo XTRA BBF sur un mur de béton, des haltères et des machines sous des lignes de lumière dorée',
     history: 'De la Cité El Khadhra à La Marsa',
     first: 'Le premier club XTRA BBF',
     soon: 'Bientôt',
@@ -70,7 +67,7 @@ export const fr = {
     text: (year: string, place: string) => `Depuis ${year}, la communauté XTRA BBF s’entraîne à la ${place}. Ces images viennent de là.`,
     play: 'Lire la vidéo',
     pause: 'Mettre la vidéo en pause',
-    videos: { ambiance: 'L’ambiance', 'coaching-cardio': 'Le cardio', equipe: 'L’équipe', 'seance-force': 'La force' },
+    videos: { coaching: 'Le coaching', force: 'La force', cardio: 'Le cardio', ambiance: 'L’ambiance' },
   },
   activities: {
     title: 'Trouvez votre entraînement.',

@@ -16,7 +16,7 @@ The website hides anything that is missing or unconfirmed. Values taken from the
 | Activities really offered in La Marsa | Eight unpublished drafts, from the brand's other club | Contenu, Activités |
 | Coaches, timetable, testimonials | None | Contenu |
 | Photographs of the club | Pictures are illustrations and say so ([photos.md](photos.md)) | Contenu, Galerie, and Réglages |
-| Agreement to reuse the club's logo, project visuals and films | They come from its current website | Ask the owner |
+| Agreement to reuse the club's logo and films | They come from its current website | Ask the owner |
 | Company name, legal identifier, host | Unknown, needed for the legal notice | Réglages |
 | Privacy notice wording and retention period (24 months for now) | To be approved by the business, with a lawyer. Check the duties set by Tunisian data protection law, including any declaration to the authority (INPDP) | Réglages, and `src/i18n/fr.ts` |
 | Vector logo | The header uses lettering | `src/components/Logo.astro` |

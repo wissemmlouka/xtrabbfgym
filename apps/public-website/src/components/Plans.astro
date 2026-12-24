@@ -225,7 +225,7 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
   }
   @media (max-width: 760px) {
     .durations {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .durations li + li:nth-child(3) {
       border-inline-start: 0;
@@ -234,7 +234,7 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
       border-block-start: 2px solid var(--ink);
     }
     .durations b {
-      font-size: 26vw;
+      font-size: 23vw;
     }
     .soon,
     .prices {

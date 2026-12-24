@@ -25,9 +25,10 @@ const videos = Object.entries(t.community.videos);
           {videos.map(([file, label]) => (
             <li>
               <button type="button" data-video={`/videos/${file}.mp4`} data-play={`${t.community.play} : ${label}`} data-pause={`${t.community.pause} : ${label}`} aria-label={`${t.community.play} : ${label}`}>
-                <img class={file} src={`/videos/${file}.webp`} alt="" width="480" height="854" loading="lazy" decoding="async" />
+                <img src={`/videos/${file}.webp`} alt="" width="480" height="854" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 4l14 8-14 8z" />
+                  <path class="start" d="M7 4l14 8-14 8z" />
+                  <path class="stop" d="M6 4h4v16H6zM14 4h4v16h-4z" />
                 </svg>
               </button>
               <p>{label}</p>
@@ -70,10 +71,6 @@ const videos = Object.entries(t.community.videos);
     height: 100%;
     object-fit: cover;
   }
-  /* This film was exported with a black frame around it. */
-  button :global(.ambiance) {
-    scale: 1.12;
-  }
   svg {
     position: absolute;
     z-index: 1;
@@ -89,8 +86,20 @@ const videos = Object.entries(t.community.videos);
   button:hover svg {
     background: var(--gold-light);
   }
-  button:global(.playing) svg {
+  .stop,
+  button:global(.playing) .start {
     display: none;
+  }
+  button:global(.playing) .stop {
+    display: inline;
+  }
+  /* While a film plays, its control is discreet but stays within reach. */
+  button:global(.playing) svg {
+    width: 40px;
+    height: 40px;
+    padding: 12px;
+    background: rgb(16 17 19 / 0.6);
+    fill: #fff;
   }
   li p {
     margin-block-start: 12px;

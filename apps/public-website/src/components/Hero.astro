@@ -8,28 +8,11 @@ interface Props {
   site: Site;
 }
 const { t, site } = Astro.props;
-/** A photo chosen in the dashboard has a background of its own: it fills the screen and replaces lettering and athlete. */
 const custom = site.get('hero_image');
 ---
 
-<section class:list={['hero', { custom }]} id="accueil" data-section>
-  {/* The club's name in Mona Sans Black, drawn as shapes: expanded on wide screens, condensed (so taller) on upright ones. */}
-  {!custom && <div class="lettering" aria-hidden="true">
-    <svg class="word wide" viewBox="0 0 3139 729">
-      <path style="--i:0" d="M0 729 297 351 19 0H305L390 124L442 203L451 204L505 124L590 0H869L597 344L885 729H599L494 584L443 510H434L381 584L272 729Z" />
-      <path style="--i:1" d="M1072 729V165H1300V729ZM851 181V0H1527V181Z" />
-      <path style="--i:2" d="M1549 729V0H2023Q2079 0 2122 10Q2166 19 2198 38Q2229 56 2250 82Q2270 107 2280 139Q2289 171 2289 209Q2289 280 2252 327Q2214 374 2155 391V397Q2191 403 2217 420Q2242 436 2256 463Q2270 490 2270 530V653Q2270 675 2272 692Q2273 709 2278 729H2046Q2042 713 2041 694Q2041 676 2041 656V565Q2041 536 2032 518Q2023 501 2003 494Q1983 486 1948 486H1762V324H1946Q2011 324 2034 302Q2057 280 2057 244Q2057 223 2049 208Q2041 194 2026 186Q2012 178 1992 174Q1971 171 1946 171H1778V729Z" />
-      <path style="--i:3" d="M2255 729 2547 0H2845L3139 729H2890L2728 253L2699 164H2692L2664 253L2502 729ZM2529 605 2590 436H2802L2862 605Z" />
-    </svg>
-    <svg class="word tall" viewBox="0 0 1763 729">
-      <path style="--i:0" d="M0 729 111 352 6 0H188L221 174L233 259H239L253 174L288 0H466L361 347L471 729H289L250 538L236 454H231L216 538L177 729Z" />
-      <path style="--i:1" d="M559 729V143H743V729ZM471 159V0H836V159Z" />
-      <path style="--i:2" d="M854 729V0H1055Q1096 0 1132 6Q1167 13 1196 28Q1224 42 1244 66Q1265 91 1276 127Q1286 163 1286 212Q1286 284 1260 328Q1234 371 1180 384V391Q1219 395 1240 416Q1260 438 1268 470Q1275 501 1275 538V655Q1275 678 1277 696Q1279 713 1282 729H1101Q1097 714 1095 695Q1093 676 1093 666V558Q1093 527 1090 510Q1087 494 1080 488Q1072 481 1058 481H1017V341H1046Q1083 341 1094 317Q1106 293 1106 249Q1106 223 1102 206Q1099 188 1092 178Q1084 167 1072 162Q1061 157 1045 157H1033V729Z" />
-      <path style="--i:3" d="M1286 729 1398 0H1649L1763 729H1588L1536 238L1527 146H1520L1512 238L1461 729ZM1459 609 1473 469H1574L1589 609Z" />
-    </svg>
-  </div>}
-  <Picture src={custom ?? '/images/athlete'} alt="" sizes={custom ? '100vw' : '(max-aspect-ratio: 1/1) 170vw, min(76vw, 118vh)'} priority class="figure" />
-  <div class="shade" aria-hidden="true"></div>
+<section class="hero" id="accueil" data-section>
+  <Picture src={custom ?? '/images/hero'} portrait={custom ? undefined : '/images/hero-portrait'} alt="" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" priority class="photo" />
   <div class="wrap content">
     <h1>{site.get('hero_title') ?? 'La performance a une nouvelle adresse.'}</h1>
     <p class="lead">{site.get('hero_text')}</p>
@@ -43,80 +26,48 @@ const custom = site.get('hero_image');
 
 <style>
   .hero {
-    --edge: clamp(10px, 1.5vw, 28px);
     position: relative;
+    isolation: isolate;
     display: grid;
     align-items: end;
-    min-height: max(min(100svh, 1240px), calc(23vw + 330px));
-    background: radial-gradient(58% 72% at 64% 42%, #3a3225, transparent), var(--ink);
+    min-height: clamp(560px, 100svh, 1240px);
+    background: var(--ink);
     overflow: clip;
   }
-  .lettering {
+  .hero :global(.photo img) {
     position: absolute;
-    inset: calc(var(--header) + 4px) var(--edge) auto;
-  }
-  .word {
-    display: block;
+    z-index: -2;
+    /* Below the menu, so that no link ever crosses the face. */
+    inset: var(--header) 0 0;
     width: 100%;
-    fill: var(--gold);
-    overflow: hidden;
+    height: calc(100% - var(--header));
+    object-fit: cover;
+    object-position: 60% 4%;
   }
-  .tall {
-    display: none;
-  }
-  .word path {
-    animation: rise 0.9s calc(var(--i) * 70ms) var(--ease) backwards;
-  }
-  @keyframes rise {
-    from {
-      transform: translateY(102%);
-    }
-  }
-  /* The letters sink behind the athlete as the page scrolls. */
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .lettering {
-        animation: sink linear both;
-        animation-timeline: scroll();
-        animation-range: 0 90vh;
-      }
-    }
-  }
-  @keyframes sink {
-    to {
-      translate: 0 32%;
-    }
-  }
-  .hero :global(.figure img) {
+  /* Light enough to leave the photo as it is, dark enough where the menu and the text sit. */
+  .hero::before {
+    content: '';
     position: absolute;
-    inset-block-end: 0;
-    inset-inline-start: 69%;
-    height: calc(100% - var(--header) - 5.5vw);
-    width: auto;
-    max-width: none;
-    translate: -38% 0;
-  }
-  .shade {
-    position: absolute;
-    inset: auto 0 0;
-    height: 34%;
-    background: linear-gradient(to top, var(--ink), transparent);
+    z-index: -1;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(16 17 19 / 0.72), transparent 40%),
+      linear-gradient(to right, rgb(16 17 19 / 0.72), rgb(16 17 19 / 0.4) 38%, transparent 62%);
   }
   .content {
-    position: relative;
-    padding-block: calc(var(--header) + 23vw + 16px) clamp(28px, 4.6vh, 64px);
+    padding-block: calc(var(--header) + 24px) clamp(32px, 7vh, 88px);
   }
   h1 {
-    max-width: 10.5em;
-    font-stretch: 116%;
-    font-size: clamp(2.25rem, min(4.1vw, 7.2vh), 5rem);
-    line-height: 0.98;
-    letter-spacing: -0.04em;
-    text-wrap: pretty;
+    max-width: 8.6em;
+    font-stretch: 118%;
+    font-size: clamp(2.5rem, min(5.3vw, 11.4vh), 5.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
   .lead {
-    max-width: min(46ch, 34vw);
-    margin-block: clamp(14px, 2vh, 24px) clamp(18px, 2.8vh, 32px);
+    max-width: min(46ch, 42vw);
+    margin-block: clamp(16px, 2.6vh, 28px) clamp(20px, 3.4vh, 36px);
     color: var(--ivory);
   }
   .actions {
@@ -129,7 +80,7 @@ const custom = site.get('hero_image');
   }
   .corner {
     position: absolute;
-    inset-block-end: clamp(28px, 4.6vh, 64px);
+    inset-block-end: clamp(32px, 7vh, 88px);
     inset-inline-end: var(--side);
     display: grid;
     justify-items: end;
@@ -140,69 +91,29 @@ const custom = site.get('hero_image');
     font-size: 0.9375rem;
   }
   .corner .note {
-    color: var(--soft);
+    color: var(--ivory);
   }
 
-  /* Wide and low (most laptops): the letters keep their size, the text takes two lines, the button stays on screen. */
-  @media (min-aspect-ratio: 15/8) {
-    .hero {
-      min-height: max(100svh, calc(23vw + 316px));
-    }
-    h1 {
-      max-width: 12.6em;
-      font-size: clamp(2rem, min(3.3vw, 6.4vh), 4.5rem);
-    }
-    .lead {
-      max-width: 44vw;
-      font-size: clamp(1.0625rem, 1.2vw, 1.3125rem);
-    }
-    .hero :global(.figure img) {
-      inset-inline-start: 71%;
-    }
-  }
-  @media (min-aspect-ratio: 2/1) {
-    .hero {
-      --edge: 3vw;
-      min-height: max(100svh, calc(21.8vw + 340px));
-    }
-    .content {
-      padding-block: calc(var(--header) + 21.8vw + 14px) 24px;
-    }
-    .actions .btn {
-      min-height: 52px;
-    }
-  }
-  @media (min-aspect-ratio: 1/1) and (max-width: 1180px) {
-    .lead {
-      max-width: 36vw;
-    }
-  }
-
-  /* Upright screens: the figure fills the width and the text moves below the chest. */
   @media (max-aspect-ratio: 1/1) {
     .hero {
-      min-height: max(min(100svh, 1240px), 640px);
+      grid-template-rows: 1fr auto;
     }
-    .wide {
-      display: none;
+    .hero :global(.photo img) {
+      inset-block-start: 0;
+      height: 100%;
+      object-position: 60% 0;
     }
-    .tall {
-      display: block;
-    }
-    .hero :global(.figure img) {
-      inset-block: calc(var(--header) + 17vw) auto;
-      inset-inline-start: 56%;
-      height: 62%;
-    }
-    .shade {
-      height: 66%;
-      background: linear-gradient(to top, var(--ink) 48%, rgb(16 17 19 / 0.72) 70%, transparent);
+    .hero::before {
+      background:
+        linear-gradient(to bottom, rgb(16 17 19 / 0.7), transparent 150px),
+        linear-gradient(to top, rgb(16 17 19 / 0.96) 22%, rgb(16 17 19 / 0.62) 48%, transparent 68%);
     }
     .content {
-      padding-block-start: calc(var(--header) + 48vw);
+      padding-block: calc(var(--header) + 36svh) 20px;
+      align-self: end;
     }
     h1 {
-      font-size: clamp(2.25rem, 9.4vw, 5rem);
+      font-size: clamp(2.375rem, 10.4vw, 5.5rem);
     }
     .lead {
       max-width: 44ch;
@@ -215,28 +126,10 @@ const custom = site.get('hero_image');
       justify-content: space-between;
       padding: 0 var(--gutter) 22px;
     }
-    .content {
-      padding-block-end: 20px;
-    }
   }
   @media (max-width: 560px) {
     .actions {
       display: grid;
     }
-  }
-
-  .custom :global(.figure img) {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    translate: none;
-  }
-  .custom .shade {
-    height: 100%;
-    background: linear-gradient(to top, rgb(16 17 19 / 0.94) 8%, rgb(16 17 19 / 0.5) 50%, rgb(16 17 19 / 0.35));
-  }
-  .custom .content {
-    padding-block-start: 160px;
   }
 </style>

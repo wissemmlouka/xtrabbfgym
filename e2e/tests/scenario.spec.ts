@@ -106,7 +106,7 @@ test('lead data is out of reach without signing in', async ({ request }) => {
 test('content appears on the site only while it is published', async ({ browser, page }) => {
   const team = await (await browser.newContext({ storageState: SESSION, viewport: { width: 1440, height: 900 } })).newPage();
   const question = `Question d’essai ${id} ?`;
-  const onSite = async () => (await (await page.request.get(PUBLIC_URL)).text()).includes(question);
+  const onSite = async () => (await (await page.request.get(PUBLIC_URL)).text()).replaceAll('\u00a0', ' ').includes(question);
 
   await team.goto(`${ADMIN_URL}/contenu/abonnements`);
   const plan = team.getByRole('switch', { name: 'En ligne : Formule 1 mois' });

@@ -90,32 +90,50 @@ if (activities) {
   updateArrows();
 }
 
-/* The club's films: nothing is downloaded before the first press, and only one plays at a time */
+/* The club's films: short silent loops, fetched when they come near the screen and stopped when they leave it */
 const films = $$<HTMLButtonElement>('button[data-video]');
+const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+const onRequest = matchMedia('(prefers-reduced-motion: reduce)').matches || connection?.saveData === true;
 const setPlaying = (button: HTMLButtonElement, playing: boolean) => {
   button.classList.toggle('playing', playing);
   button.setAttribute('aria-label', (playing ? button.dataset.pause : button.dataset.play)!);
 };
-films.forEach((button) =>
-  button.addEventListener('click', () => {
-    let video = $<HTMLVideoElement>('video', button);
-    if (!video) {
-      const poster = $<HTMLImageElement>('img', button)!;
-      video = document.createElement('video');
-      video.className = poster.className;
-      Object.assign(video, { src: button.dataset.video!, poster: poster.currentSrc, muted: true, loop: true, playsInline: true });
-      video.addEventListener('play', () => setPlaying(button, true));
-      video.addEventListener('pause', () => setPlaying(button, false));
-      poster.after(video);
+function filmOf(button: HTMLButtonElement) {
+  const existing = $<HTMLVideoElement>('video', button);
+  if (existing) return existing;
+  const poster = $<HTMLImageElement>('img', button)!;
+  const video = document.createElement('video');
+  Object.assign(video, { src: button.dataset.video!, poster: poster.src, muted: true, loop: true, playsInline: true });
+  video.addEventListener('playing', () => setPlaying(button, true));
+  video.addEventListener('pause', () => setPlaying(button, false));
+  poster.after(video);
+  return video;
+}
+const play = (button: HTMLButtonElement) => filmOf(button).play().catch(() => setPlaying(button, false));
+const near = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const button = target as HTMLButtonElement;
+      if (!isIntersecting) $<HTMLVideoElement>('video', button)?.pause();
+      else if (!onRequest && !button.dataset.stopped) play(button);
     }
-    if (!video.paused) {
-      video.pause();
-      return;
-    }
-    films.forEach((other) => other !== button && $<HTMLVideoElement>('video', other)?.pause());
-    video.play().catch(() => setPlaying(button, false));
-  }),
+  },
+  { rootMargin: '250px 0px' },
 );
+films.forEach((button) => {
+  near.observe(button);
+  button.addEventListener('click', () => {
+    const video = filmOf(button);
+    // A film stopped by hand stays stopped when it comes back on screen.
+    if (video.paused) {
+      delete button.dataset.stopped;
+      play(button);
+    } else {
+      button.dataset.stopped = 'true';
+      video.pause();
+    }
+  });
+});
 
 /* Gallery */
 const viewer = $<HTMLDialogElement>('#lightbox');

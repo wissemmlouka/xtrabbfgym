@@ -1,6 +1,6 @@
 /** Licensed photographs that ship with the site, offered until the club provides its own. */
 export const ILLUSTRATIONS = [
-  'espace-force', 'espace-halteres', 'espace-cardio', 'espace-libre', 'espace-cours', 'final',
+  'hero', 'club', 'espace-force', 'espace-halteres', 'espace-cardio', 'espace-libre', 'espace-cours', 'final',
   'musculation', 'cardio', 'circuit', 'trx', 'cardio-mix', 'caf', 'abdos', 'stretching',
   'objectif-muscle', 'objectif-poids', 'objectif-endurance', 'objectif-forme', 'objectif-mobilite',
 ].map((n) => `/images/${n}`);

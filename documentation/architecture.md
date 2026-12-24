@@ -87,9 +87,11 @@ The browser and the server send Meta the same event identifier, so that a lead c
 
 ### Pictures
 
-`scripts/photos.json` lists the licensed photographs: name, Unsplash identifier and crop. `npm run images` downloads them, gives them one common look and writes the AVIF and WebP sizes to `public/images`, plus thumbnails for the dashboard. The cut-out athlete is already final and lives in `scripts/masters`. Sources, licence and what still needs the club's agreement: [photos.md](photos.md).
+`scripts/photos.json` lists the licensed photographs: name, Pexels number and crop. `npm run images` downloads them and writes the AVIF and WebP sizes to `public/images`, thumbnails for the dashboard, and `src/lib/pictures.json`: sizes available, dimensions, and a blurred preview of about a hundred bytes that is shown until the file arrives. Photographs are never retouched. Sources, licence and what still needs the club's agreement: [photos.md](photos.md).
 
-The lettering behind the athlete is drawn as SVG shapes inside `Hero.astro`: one wide version, one condensed version for upright screens. A photograph chosen in the dashboard (`hero_image`) replaces both the lettering and the athlete.
+The home screen shows `hero`, or `hero-portrait` on upright screens. A photograph chosen in the dashboard (`hero_image`) replaces both.
+
+The club's films are silent loops. They are fetched when they come near the screen and stop when they leave it. With "reduce motion" or data saving turned on, they wait for a press.
 
 ### Adding Arabic
 

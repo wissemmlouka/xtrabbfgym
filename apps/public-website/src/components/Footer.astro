@@ -31,7 +31,7 @@ const email = site.get('email');
       </nav>
       <ul>
         {site.phone && <li><a href={`tel:${site.phone}`} data-track="phone_click">{formatPhone(site.phone)}</a></li>}
-        {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
+        {email && <li><a href={`mailto:${email}`}>{email.split('@')[0]}<wbr />@{email.split('@')[1]}</a></li>}
         {site.whatsappUrl && <li><a href={site.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp</a></li>}
         {instagram && <li><a href={instagram} target="_blank" rel="noopener">Instagram</a></li>}
         {facebook && <li><a href={facebook} target="_blank" rel="noopener">Facebook</a></li>}
@@ -113,7 +113,7 @@ const email = site.get('email');
       padding-block-end: 108px;
     }
     .top {
-      grid-template-columns: 2fr 3fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 32px 24px;
     }
     .brand {
