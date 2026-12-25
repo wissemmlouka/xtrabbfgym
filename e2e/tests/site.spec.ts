@@ -50,6 +50,26 @@ test('the club’s films are fetched near the screen, and stay stopped once stop
   await expect(page.getByRole('button', { name: 'Lire la vidéo : La force' })).toBeVisible();
 });
 
+test('the opening film moves from one photograph to the next, and stops on request', async ({ page }) => {
+  const shown = () => page.locator('[data-reel] .shot').evaluateAll((shots) => shots.findIndex((s) => s.classList.contains('on')));
+  const control = page.locator('[data-reel-control]');
+  await expect(control).toHaveAccessibleName('Mettre le film d’ouverture en pause');
+  await expect(page.locator('[data-reel] .shot')).toHaveCount(5);
+  await expect.poll(shown, { timeout: 12_000 }).toBe(1);
+
+  await control.click();
+  await expect(control).toHaveAccessibleName('Lire le film d’ouverture');
+  await page.waitForTimeout(6000);
+  expect(await shown()).toBe(1);
+});
+
+test('with reduced motion, the opening film waits for a press', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Lire le film d’ouverture' })).toBeVisible();
+  await expect(page.locator('[data-reel] .shot')).toHaveCount(1);
+});
+
 test('with reduced motion, the club’s films wait for a press', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
@@ -65,7 +85,7 @@ test('the gallery opens, moves with the arrow keys and closes', async ({ page })
   const viewer = page.getByRole('dialog', { name: 'Galerie des espaces' });
   await expect(viewer.getByText('Le plateau', { exact: true })).toBeVisible();
   await page.keyboard.press('ArrowRight');
-  await expect(viewer.getByText('L’accueil', { exact: true })).toBeVisible();
+  await expect(viewer.getByText('Les vestiaires', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
 });

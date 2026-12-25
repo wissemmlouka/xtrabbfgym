@@ -5,10 +5,11 @@
  * The label under a picture follows "kind" in photos.json; a photograph of the finished club has the kind "club" and
  * carries no label. Activities and gallery pictures can also be changed from the dashboard, without touching the code.
  */
-export const heroImage = { src: '/images/hero', portrait: '/images/hero-portrait' };
+/** The shots of the opening film, in order. The first is the one shown alone to visitors who prefer less motion. */
+export const heroImages = ['hero', 'hero-souleve', 'hero-rameur', 'hero-squat', 'hero-cordes'].map((name) => ({ src: `/images/${name}`, portrait: `/images/${name}-portrait` }));
 
 export const clubStoryImage = {
-  origin: { src: '/images/club-origine', alt: 'Des membres s’entraînent sur les machines du club de Cité El Khadhra' },
+  origin: { src: '/images/club-debuts', alt: 'Une barre chargée posée sur le sol usé d’une salle sombre' },
   premium: { src: '/images/projet-facade', alt: 'Façade sombre du projet de La Marsa, avec son enseigne éclairée' },
 };
 
@@ -21,12 +22,12 @@ export const equipmentImages = {
   functional: { src: '/images/materiel-fonctionnel', alt: 'Kettlebells noires vues de près' },
 };
 
-/** Default pictures of the gallery and of the activities, set in the database by V5__premium_v0_content.sql. The dashboard has the last word. */
+/** Default pictures of the gallery and of the activities, set in the database by the migrations V5 and V6. The dashboard has the last word. */
 export const facilitiesImages = {
-  floor: '/images/projet-plateau',
-  reception: '/images/projet-accueil',
-  lockers: '/images/projet-vestiaires',
-  washrooms: '/images/projet-sanitaires',
+  floor: '/images/espace-plateau',
+  lockers: '/images/espace-vestiaires',
+  showers: '/images/espace-douches',
+  basins: '/images/espace-vasques',
 };
 export const activityImages = {
   musculation: '/images/musculation',

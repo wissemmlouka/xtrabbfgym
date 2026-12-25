@@ -48,7 +48,7 @@ export const fr = {
     origin: 'Images du club d’origine, Cité El Khadhra',
     club: '',
   },
-  hero: { explore: 'Découvrir le projet' },
+  hero: { explore: 'Découvrir le projet', play: 'Lire le film d’ouverture', pause: 'Mettre le film d’ouverture en pause' },
   club: {
     first: 'Le club d’origine, là où la communauté s’est formée.',
     premium: 'Le club Premium, à l’Espace Perle Bleue, route de Gammarth.',
@@ -86,8 +86,10 @@ export const fr = {
     next: 'La date d’ouverture sera annoncée ici dès qu’elle sera fixée.',
   },
   spaces: {
-    title: 'Les premiers visuels du projet.',
+    title: 'Du plateau au vestiaire.',
     project: 'Le club est en préparation. Ces visuels ont été publiés par XTRA BBF, et l’aménagement final pourra évoluer.',
+    illustration: 'Ces photos illustrent une salle, en attendant celles de La\u00a0Marsa.',
+    official: 'Voir les visuels officiels du projet',
     empty: 'Les photos du club arrivent. Laissez-nous vos coordonnées pour le découvrir parmi les premiers.',
     enlarge: 'Agrandir',
     previous: 'Photo précédente',

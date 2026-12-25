@@ -4,6 +4,7 @@
 // "origin" for a photograph of Cité El Khadhra, nothing for a stock photograph.
 // Sources and licences: documentation/assets-sources.md
 // Usage: npm run images [name…]
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
@@ -40,7 +41,7 @@ for (const [name, photo] of Object.entries(photos)) {
   if (widths.length < wanted.length && widths.at(-1) !== crop.width) widths.push(crop.width);
   for (const width of widths) {
     // The largest files are meant for dense screens, where compression shows least.
-    const quality = photo.file ? 68 : width > 900 ? 44 : 50;
+    const quality = photo.quality ?? (photo.file ? 68 : width > 900 ? 44 : 50);
     await image.clone().resize(width).avif({ quality, effort: 4 }).toFile(`${OUT}${name}-${width}.avif`);
     await image.clone().resize(width).webp({ quality: quality + 22, effort: 5 }).toFile(`${OUT}${name}-${width}.webp`);
   }
@@ -49,7 +50,8 @@ for (const [name, photo] of Object.entries(photos)) {
 }
 
 // What the pages need to know: the sizes available, and a blurred preview of about a hundred bytes, inlined so that a
-// picture still on its way is never an empty box.
+// picture still on its way is never an empty box. "v" changes with the picture and ends up in its address: without it,
+// a browser that has seen an older picture of the same name keeps showing it.
 const files = await readdir(OUT);
 const pictures = {};
 for (const [name, photo] of Object.entries(photos)) {
@@ -62,6 +64,7 @@ for (const [name, photo] of Object.entries(photos)) {
   const largest = `${OUT}${name}-${widths.at(-1)}.webp`;
   const { width, height } = await sharp(largest).metadata();
   const preview = await sharp(largest).resize(20).webp({ quality: 30 }).toBuffer();
-  pictures[name] = { ...(photo.kind && { kind: photo.kind }), widths, width, height, preview: preview.toString('base64') };
+  const v = createHash('sha256').update(await readFile(largest)).digest('hex').slice(0, 8);
+  pictures[name] = { v, ...(photo.kind && { kind: photo.kind }), widths, width, height, preview: preview.toString('base64') };
 }
 await writeFile(at('../src/lib/pictures.json'), `${JSON.stringify(pictures, null, 2)}\n`);

@@ -1,5 +1,5 @@
 ---
-import { heroImage } from '../content/assets';
+import { heroImages } from '../content/assets';
 import type { Dictionary } from '../i18n';
 import { imageKind } from '../lib/images';
 import type { Site } from '../lib/site';
@@ -12,11 +12,27 @@ interface Props {
 }
 const { t, site } = Astro.props;
 const custom = site.get('hero_image');
-const src = custom ?? heroImage.src;
+/** A picture chosen in the dashboard stands alone. Otherwise the shots follow one another, like a film. */
+const [first, ...others] = custom ? [{ src: custom, portrait: undefined }] : heroImages;
+const sizes = '(max-aspect-ratio: 1/1) 100vw, 90vw';
 ---
 
 <section class="hero" id="accueil" data-section>
-  <Picture src={src} portrait={custom ? undefined : heroImage.portrait} alt="" sizes="(max-aspect-ratio: 1/1) 100vw, 90vw" priority class="photo" />
+  <div class="reel" data-reel>
+    <div class="shot on"><Picture src={first!.src} portrait={first!.portrait} alt="" sizes={sizes} priority /></div>
+    {/* The other shots are fetched once the page has arrived. */}
+    {
+      others.length > 0 && (
+        <template>
+          {others.map((shot) => (
+            <div class="shot">
+              <Picture src={shot.src} portrait={shot.portrait} alt="" sizes={sizes} />
+            </div>
+          ))}
+        </template>
+      )
+    }
+  </div>
   <div class="wrap content">
     <p class="place"><span class="sr">XTRA BBF Premium, </span>{site.get('hero_label') ?? 'LA MARSA · TUNISIE'}</p>
     <h1>{site.get('hero_title') ?? 'La performance a une nouvelle adresse.'}</h1>
@@ -28,7 +44,17 @@ const src = custom ?? heroImage.src;
       </div>
     </div>
   </div>
-  <p class="corner"><ImageLabel t={t} kind={imageKind(src)} /></p>
+  <p class="corner"><ImageLabel t={t} kind={imageKind(first!.src)} /></p>
+  {
+    others.length > 0 && (
+      <button type="button" class="control" data-reel-control data-play={t.hero.play} data-pause={t.hero.pause} aria-label={t.hero.play} hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="start" d="M8 5l11 7-11 7z" />
+          <path class="stop" d="M7 5h3v14H7zM14 5h3v14h-3z" />
+        </svg>
+      </button>
+    )
+  }
 </section>
 
 <style>
@@ -41,15 +67,84 @@ const src = custom ?? heroImage.src;
     background: var(--ink);
     overflow: clip;
   }
-  /* The photo keeps to the right and dissolves into the page, so the headline has the dark to itself. */
-  .hero :global(.photo img) {
+  /* The pictures keep to the right and dissolve into the page, so the headline has the dark to itself. */
+  .reel {
     position: absolute;
     z-index: -2;
     inset: 0 0 0 auto;
     width: 84%;
+    overflow: hidden;
+  }
+  .shot {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.4s ease-in-out;
+  }
+  .shot.on {
+    opacity: 1;
+  }
+  .shot :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: 60% 22%;
+  }
+  /* Each shot is a slow camera move. It goes on while the shot fades out: "was" is the shot that is leaving. */
+  .moving .shot:is(.on, .was) {
+    animation: push 8s linear both;
+  }
+  .moving .shot:nth-child(even):is(.on, .was) {
+    animation-name: pan;
+  }
+  .paused .shot {
+    animation-play-state: paused !important;
+  }
+  @keyframes push {
+    from {
+      scale: 1;
+    }
+    to {
+      scale: 1.13;
+    }
+  }
+  @keyframes pan {
+    from {
+      scale: 1.14;
+      translate: 2.6% 0;
+    }
+    to {
+      scale: 1.08;
+      translate: -2.6% 0;
+    }
+  }
+  .control {
+    position: absolute;
+    inset-block-end: clamp(36px, 6.5vh, 72px);
+    inset-inline-end: var(--side);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgb(241 238 231 / 0.45);
+    background: rgb(16 17 19 / 0.45);
+    color: var(--ivory);
+  }
+  .control[hidden] {
+    display: none;
+  }
+  .control:hover {
+    border-color: var(--ivory);
+  }
+  .control svg {
+    width: 20px;
+    fill: currentColor;
+  }
+  .control:not(.playing) .stop,
+  .control.playing .start {
+    display: none;
   }
   .hero::before {
     content: '';
@@ -109,10 +204,19 @@ const src = custom ?? heroImage.src;
     .hero {
       min-height: min(100svh, 860px);
     }
-    .hero :global(.photo img) {
+    .reel {
       width: 100%;
       height: 74%;
+      inset-block-end: auto;
+    }
+    .shot :global(img) {
       object-position: 50% 0;
+    }
+    .control {
+      inset-block: auto auto;
+      inset-block-start: calc(var(--header) + 40px);
+      width: 44px;
+      height: 44px;
     }
     .hero::before {
       background:

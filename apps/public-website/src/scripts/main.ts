@@ -112,6 +112,57 @@ durations?.addEventListener('change', (e) => {
 });
 durations?.addEventListener('submit', (e) => e.preventDefault());
 
+/* The opening film: full photographs, each with a slow camera move, dissolving into the next */
+const reel = $('[data-reel]');
+const reelControl = $<HTMLButtonElement>('[data-reel-control]');
+if (reel && reelControl) {
+  const SHOT = 5200;
+  let timer = 0;
+  let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  let visible = true;
+  const next = async () => {
+    const shots = $$('.shot', reel);
+    const current = shots.findIndex((s) => s.classList.contains('on'));
+    const coming = shots[(current + 1) % shots.length]!;
+    // A shot that has not arrived yet is waited for: the film never fades to an empty frame.
+    await $<HTMLImageElement>('img', coming)!.decode().catch(() => {});
+    if (!wanted || !visible) return;
+    shots.forEach((s, i) => s.classList.toggle('was', i === current));
+    shots[current]!.classList.remove('on');
+    coming.classList.add('on');
+    timer = window.setTimeout(next, SHOT);
+  };
+  const apply = () => {
+    clearTimeout(timer);
+    const running = wanted && visible && !document.hidden;
+    reel.classList.toggle('paused', !running);
+    reelControl.classList.toggle('playing', wanted);
+    reelControl.setAttribute('aria-label', (wanted ? reelControl.dataset.pause : reelControl.dataset.play)!);
+    if (!running) return;
+    const rest = $<HTMLTemplateElement>('template', reel);
+    if (rest) {
+      rest.replaceWith(rest.content);
+      $$<HTMLImageElement>('img', reel).forEach((img) => (img.loading = 'eager'));
+    }
+    reel.classList.add('moving');
+    timer = window.setTimeout(next, SHOT);
+  };
+  reelControl.addEventListener('click', () => {
+    wanted = !wanted;
+    apply();
+  });
+  document.addEventListener('visibilitychange', apply);
+  const start = () => {
+    reelControl.hidden = false;
+    new IntersectionObserver(([entry]) => {
+      visible = entry!.isIntersecting;
+      apply();
+    }).observe(reel);
+  };
+  if (document.readyState === 'complete') start();
+  else addEventListener('load', start, { once: true });
+}
+
 /* The club's films: short silent loops, fetched when they come near the screen and stopped when they leave it */
 const films = $$<HTMLButtonElement>('button[data-video]');
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
