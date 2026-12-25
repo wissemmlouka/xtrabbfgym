@@ -1,5 +1,8 @@
-// Downloads the licensed photographs listed in photos.json, crops them, and writes the AVIF and WebP files served by
-// the site. Nothing is retouched: no colour grading, no cut-out. Sources and licence: documentation/photos.md
+// Reads the pictures listed in photos.json (a Pexels number, or a file in scripts/sources), crops them, and writes the
+// AVIF and WebP files served by the site. Nothing is retouched: no colour grading, no cut-out.
+// "kind" says what a picture shows, and so which label the site puts on it: "project" for a rendering of La Marsa,
+// "origin" for a photograph of Cité El Khadhra, nothing for a stock photograph.
+// Sources and licences: documentation/assets-sources.md
 // Usage: npm run images [name…]
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -18,21 +21,30 @@ const photos = JSON.parse(await readFile(at('photos.json'), 'utf8'));
 
 for (const [name, photo] of Object.entries(photos)) {
   if (only.length && !only.includes(name)) continue;
-  const response = await fetch(`https://images.pexels.com/photos/${photo.pexels}/pexels-photo-${photo.pexels}.jpeg?auto=compress&w=2400`);
-  if (!response.ok) throw new Error(`${name}: ${response.status}`);
-  const source = sharp(Buffer.from(await response.arrayBuffer()));
+  let input;
+  if (photo.file) input = await readFile(at(`sources/${photo.file}`));
+  else {
+    const response = await fetch(`https://images.pexels.com/photos/${photo.pexels}/pexels-photo-${photo.pexels}.jpeg?auto=compress&w=2400`);
+    if (!response.ok) throw new Error(`${name}: ${response.status}`);
+    input = Buffer.from(await response.arrayBuffer());
+  }
+  const source = sharp(input);
   const { width: W, height: H } = await source.metadata();
   const [x, y, w, h] = photo.crop;
   const crop = { left: Math.round(x * W), top: Math.round(y * H), width: Math.floor(w * W), height: Math.floor(h * H) };
   const image = sharp(await source.extract(crop).png({ compressionLevel: 1 }).toBuffer());
 
-  for (const width of [...(crop.height > crop.width ? UPRIGHT : WIDE), ...(photo.extra ?? [])]) {
+  // Never enlarged: a small original is served at its own size.
+  const wanted = [...(crop.height > crop.width ? UPRIGHT : WIDE), ...(photo.extra ?? [])];
+  const widths = wanted.filter((width) => width <= crop.width);
+  if (widths.length < wanted.length && widths.at(-1) !== crop.width) widths.push(crop.width);
+  for (const width of widths) {
     // The largest files are meant for dense screens, where compression shows least.
-    const quality = width > 900 ? 44 : 50;
+    const quality = photo.file ? 68 : width > 900 ? 44 : 50;
     await image.clone().resize(width).avif({ quality, effort: 4 }).toFile(`${OUT}${name}-${width}.avif`);
     await image.clone().resize(width).webp({ quality: quality + 22, effort: 5 }).toFile(`${OUT}${name}-${width}.webp`);
   }
-  await image.clone().resize(name === 'objectif-muscle' ? 1080 : 480).webp({ quality: 74 }).toFile(`${ADMIN}${name}.webp`);
+  await image.clone().resize(name === 'objectif-muscle' ? 1080 : Math.min(480, crop.width)).webp({ quality: 74 }).toFile(`${ADMIN}${name}.webp`);
   console.log(name, crop.width, crop.height);
 }
 
@@ -40,7 +52,7 @@ for (const [name, photo] of Object.entries(photos)) {
 // picture still on its way is never an empty box.
 const files = await readdir(OUT);
 const pictures = {};
-for (const name of Object.keys(photos)) {
+for (const [name, photo] of Object.entries(photos)) {
   const widths = files
     .map((file) => new RegExp(`^${name}-(\\d+)\\.avif$`).exec(file)?.[1])
     .filter(Boolean)
@@ -50,6 +62,6 @@ for (const name of Object.keys(photos)) {
   const largest = `${OUT}${name}-${widths.at(-1)}.webp`;
   const { width, height } = await sharp(largest).metadata();
   const preview = await sharp(largest).resize(20).webp({ quality: 30 }).toBuffer();
-  pictures[name] = { widths, width, height, preview: preview.toString('base64') };
+  pictures[name] = { ...(photo.kind && { kind: photo.kind }), widths, width, height, preview: preview.toString('base64') };
 }
 await writeFile(at('../src/lib/pictures.json'), `${JSON.stringify(pictures, null, 2)}\n`);

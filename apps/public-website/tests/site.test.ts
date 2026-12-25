@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import photos from '../scripts/photos.json';
-import { imageSources } from '../src/lib/images';
+import { imageKind, imageSources } from '../src/lib/images';
 import { businessJsonLd } from '../src/lib/jsonld';
 import { buildSite, formatPhone, formatPrice } from '../src/lib/site';
 
@@ -69,6 +69,14 @@ describe('images', () => {
         expect(existsSync(`public${file}`), file).toBe(true);
       }
     }
+  });
+
+  it('knows which kind of picture it shows, and takes an upload for the club unless it is marked', () => {
+    expect(imageKind('/images/hero')).toBe('illustration');
+    expect(imageKind('/images/projet-plateau')).toBe('project');
+    expect(imageKind('/images/club-origine')).toBe('origin');
+    expect(imageKind('/media/0b8f8a1e-1111-4222-8333-444455556666')).toBe('club');
+    expect(imageKind('/media/0b8f8a1e-1111-4222-8333-444455556666', true)).toBe('illustration');
   });
 
   it('refuses anything else', () => {

@@ -1,0 +1,132 @@
+---
+import { equipment } from '../content/equipment';
+import type { Dictionary } from '../i18n';
+import { imageKind } from '../lib/images';
+import ImageLabel from './ImageLabel.astro';
+import Picture from './Picture.astro';
+
+interface Props {
+  t: Dictionary;
+}
+const { t } = Astro.props;
+---
+
+<section class="section light" id="equipement" data-section>
+  <div class="wrap">
+    <header>
+      <h2 class="title">{t.equipment.title}</h2>
+      <p class="lead">{t.equipment.intro}</p>
+    </header>
+    <ul data-scroller aria-label={t.equipment.list}>
+      {
+        equipment.map((e) => (
+          <li class:list={{ upright: e.upright }}>
+            <figure>
+              <Picture src={e.image.src} alt={e.image.alt} sizes="(max-width: 860px) 78vw, 60vw" />
+            </figure>
+            <div>
+              <h3>{e.name}</h3>
+              <p>{e.text}</p>
+              <p class="purpose">
+                <b>{t.equipment.purpose}</b> {e.purpose}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="label"><ImageLabel t={t} kind={imageKind(equipment[0]!.image.src)} plural /></p>
+  </div>
+</section>
+
+<style>
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 18px clamp(32px, 6vw, 104px);
+    margin-block-end: clamp(36px, 4.5vw, 72px);
+  }
+  .title {
+    max-width: 12ch;
+  }
+  /* Two pictures of one height per row, the wide one changing side. */
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(40px, 5vw, 80px) clamp(16px, 2vw, 32px);
+  }
+  li {
+    flex: 1.5 1 50%;
+    min-width: 0;
+  }
+  .upright {
+    flex: 0.8 1 24%;
+  }
+  figure {
+    height: clamp(320px, 37vw, 560px);
+    overflow: hidden;
+  }
+  figure :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  li > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 6px 32px;
+    margin-block-start: 20px;
+  }
+  .upright > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  h3 {
+    grid-row: span 2;
+    font-size: clamp(1.75rem, 2.7vw, 2.625rem);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+  li p {
+    max-width: 46ch;
+    color: var(--soft);
+  }
+  b {
+    display: block;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .label {
+    margin-block-start: 36px;
+  }
+  @media (max-width: 860px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    ul {
+      flex-wrap: nowrap;
+      gap: 14px;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      padding-block-end: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: thin;
+      scrollbar-color: var(--grey) transparent;
+    }
+    li:nth-child(n) {
+      flex: 0 0 min(78vw, 420px);
+      scroll-snap-align: start;
+    }
+    figure {
+      height: min(92vw, 480px);
+    }
+    li > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .label {
+      margin-block-start: 14px;
+    }
+  }
+</style>

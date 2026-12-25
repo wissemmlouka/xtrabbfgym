@@ -1,0 +1,122 @@
+---
+import { firstVisitImage } from '../content/assets';
+import type { Dictionary } from '../i18n';
+import { imageKind } from '../lib/images';
+import type { Site } from '../lib/site';
+import ImageLabel from './ImageLabel.astro';
+import Picture from './Picture.astro';
+
+interface Props {
+  t: Dictionary;
+  site: Site;
+}
+const { t, site } = Astro.props;
+---
+
+<section class="light first" id="premiere-fois" data-section>
+  <figure>
+    <Picture src={firstVisitImage.src} alt={firstVisitImage.alt} sizes="(max-width: 860px) 100vw, 44vw" />
+    <figcaption><ImageLabel t={t} kind={imageKind(firstVisitImage.src)} /></figcaption>
+  </figure>
+  <div class="copy">
+    <h2 class="title">{t.first.title}</h2>
+    <p class="lead">{t.first.intro}</p>
+    <ol>
+      {
+        t.first.steps.map(([title, text]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <a class="btn btn-gold" href="#demande" data-open-lead="first-visit">{site.cta}</a>
+  </div>
+</section>
+
+<style>
+  .first {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  figure {
+    position: relative;
+    min-height: 100%;
+  }
+  figure :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  figcaption {
+    position: absolute;
+    inset-block-end: 18px;
+    inset-inline-start: var(--side);
+    --muted: var(--ivory);
+  }
+  .copy {
+    padding: var(--section) var(--side) var(--section) clamp(28px, 6vw, 104px);
+  }
+  .title {
+    max-width: 11ch;
+  }
+  .lead {
+    max-width: 48ch;
+    margin-block-start: 22px;
+  }
+  ol {
+    counter-reset: step;
+    margin-block: clamp(32px, 4vw, 60px);
+  }
+  li {
+    counter-increment: step;
+    position: relative;
+    padding-block: 22px;
+    padding-inline-start: clamp(72px, 7vw, 108px);
+    border-block-start: 1px solid var(--line);
+  }
+  li:last-child {
+    border-block-end: 1px solid var(--line);
+  }
+  li::before {
+    content: '0' counter(step);
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 18px;
+    font-family: var(--display);
+    font-variation-settings: var(--display-cut);
+    font-size: clamp(2.25rem, 3.3vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  h3 {
+    font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+    line-height: 1.2;
+  }
+  li p {
+    max-width: 46ch;
+    margin-block-start: 4px;
+    color: var(--soft);
+  }
+  @media (max-width: 860px) {
+    .first {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    figure {
+      min-height: 0;
+      height: min(104vw, 640px);
+    }
+    .copy {
+      padding: 48px var(--gutter) var(--section);
+    }
+    .btn {
+      width: 100%;
+    }
+  }
+</style>

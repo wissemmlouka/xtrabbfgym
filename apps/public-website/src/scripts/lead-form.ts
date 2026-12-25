@@ -48,6 +48,7 @@ export function initLeadForm(root: HTMLElement, origin: Origin) {
     }
     // The exported preview has no API behind it: the last screen says that nothing was sent.
     if (form.dataset.preview) {
+      fillSample(data);
       finish(form.dataset.preview);
       return;
     }
@@ -98,6 +99,38 @@ export function initLeadForm(root: HTMLElement, origin: Origin) {
       button.textContent = label;
     }
   });
+
+  root.querySelector('[data-restart]')?.addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    form.querySelector<HTMLInputElement>('[name=fullName]')?.focus();
+  });
+
+  /** Shows what the confirmation will look like, from what is on screen. Nothing leaves the page. */
+  function fillSample(data: FormData) {
+    const title = done.querySelector<HTMLElement>('[data-sample-title]');
+    const list = done.querySelector<HTMLElement>('[data-sample]');
+    if (!title || !list) return;
+    title.textContent = title.dataset.sampleTitle!.replace('{name}', String(data.get('fullName')).trim().split(/\s+/)[0]!);
+    const option = (name: string) => form.querySelector<HTMLSelectElement>(`select[name=${name}]`)?.selectedOptions[0];
+    const rows: [string, string | undefined][] = [
+      [list.dataset.phone!, String(data.get('phoneNumber')).trim()],
+      [list.dataset.objective!, option('fitnessObjective')?.value && option('fitnessObjective')!.text],
+      [list.dataset.duration!, option('preferredMembershipDuration')?.value && option('preferredMembershipDuration')!.text],
+    ];
+    list.replaceChildren(
+      ...rows.flatMap(([term, value]) => {
+        if (!value) return [];
+        const row = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = `${term} : `;
+        dd.textContent = value;
+        row.append(dt, dd);
+        return [row];
+      }),
+    );
+  }
 
   function finish(heading: string) {
     done.querySelector<HTMLElement>('[data-title]')!.textContent = heading;

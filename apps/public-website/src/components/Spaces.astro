@@ -1,8 +1,9 @@
 ---
 import type { Dictionary } from '../i18n';
-import { imageSources } from '../lib/images';
+import { imageKind, imageSources } from '../lib/images';
 import type { Site } from '../lib/site';
 import type { GalleryImage } from '../lib/types';
+import ImageLabel from './ImageLabel.astro';
 import Picture from './Picture.astro';
 
 interface Props {
@@ -11,13 +12,14 @@ interface Props {
   images: GalleryImage[];
 }
 const { t, site, images } = Astro.props;
+const kinds = images.map((g) => imageKind(g.imageUrl, g.illustrative));
 ---
 
 <section class="spaces" id="espaces" data-section>
   <header class="wrap">
     <h2 class="title">{t.spaces.title}</h2>
     {images.length === 0 && <p class="lead">{t.spaces.empty}</p>}
-    {images.some((g) => g.illustrative) && <p class="note">{t.spaces.intro}</p>}
+    {kinds.includes('project') && <p class="lead">{t.spaces.project}</p>}
     {images.length === 0 && <a class="btn btn-gold" href="#demande" data-open-lead="spaces">{site.cta}</a>}
   </header>
   {
@@ -27,9 +29,11 @@ const { t, site, images } = Astro.props;
           <li>
             <button type="button" data-lightbox={i}>
               <span class="sr">{t.spaces.enlarge} : </span>
-              <Picture src={g.imageUrl} alt="" sizes={i % 5 === 0 ? '100vw' : '(max-width: 760px) 100vw, 58vw'} />
+              <Picture src={g.imageUrl} alt="" sizes="(max-width: 760px) 100vw, 50vw" />
               <span class="name">{g.title}</span>
             </button>
+            {g.caption && <p>{g.caption}</p>}
+            <ImageLabel t={t} kind={kinds[i]!} />
           </li>
         ))}
       </ul>
@@ -47,10 +51,10 @@ const { t, site, images } = Astro.props;
             <figure data-slide={i} hidden>
               <picture>
                 {s.avif && <source type="image/avif" srcset={s.avif} sizes="100vw" />}
-                <img loading="lazy" srcset={s.webp} sizes="100vw" src={s.fallback} alt={g.altText} />
+                <img loading="lazy" srcset={s.webp} sizes="100vw" src={s.fallback} alt={g.altText} style={s.width ? `max-width:${Math.round(s.width * 1.7)}px` : undefined} />
               </picture>
               <figcaption>
-                <b>{g.title}</b> {g.caption} {g.illustrative && <span class="note">{t.common.illustration}</span>}
+                <b>{g.title}</b> {g.caption} <ImageLabel t={t} kind={kinds[i]!} />
               </figcaption>
             </figure>
           )
@@ -71,93 +75,84 @@ const { t, site, images } = Astro.props;
 
 <style>
   .spaces {
-    padding-block-start: var(--section);
+    padding-block: var(--section);
   }
   header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: end;
-    gap: 18px 40px;
-    margin-block-end: clamp(32px, 4vw, 64px);
+    gap: 18px clamp(32px, 6vw, 104px);
+    margin-block-end: clamp(36px, 4.5vw, 72px);
   }
-  h2 {
-    max-width: 12ch;
+  header .btn {
+    justify-self: start;
   }
-  header .lead {
-    flex-basis: 100%;
-    max-width: 56ch;
-  }
-  /* One picture across, then a wide and a narrow one, then the reverse. */
+  /* Hung like prints: the floor large, the desk lower, two details in the space left. Same rhythm every four. */
   ul {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(36px, 4.5vw, 72px) clamp(16px, 2vw, 32px);
+    width: 100%;
+    max-width: calc(var(--max) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
   li {
-    grid-column: span 7;
-    height: clamp(300px, 38vw, 640px);
+    grid-column: 1 / span 6;
   }
-  li:nth-child(5n + 1) {
-    grid-column: 1 / -1;
-    height: clamp(320px, 50vw, 860px);
+  li:nth-child(4n + 2) {
+    grid-column: 8 / span 5;
+    align-self: end;
   }
-  li:nth-child(5n + 3),
-  li:nth-child(5n + 4) {
-    grid-column: span 5;
+  li:nth-child(4n + 3) {
+    grid-column: 4 / span 3;
   }
-  li:last-child:nth-child(5n + 2),
-  li:last-child:nth-child(5n + 4) {
-    grid-column: 1 / -1;
+  li:nth-child(4n + 4) {
+    grid-column: 8 / span 3;
   }
   li button {
-    position: relative;
     display: block;
     width: 100%;
-    height: 100%;
-    overflow: hidden;
     text-align: start;
     cursor: zoom-in;
   }
-  li button:focus-visible {
-    outline-offset: -4px;
+  li :global(picture) {
+    display: block;
+    overflow: hidden;
   }
   li :global(img) {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
     transition: scale 0.9s var(--ease);
   }
   li button:hover :global(img) {
     scale: 1.03;
   }
-  li button::after {
-    content: '';
-    position: absolute;
-    inset: 50% 0 0;
-    background: linear-gradient(to top, rgb(16 17 19 / 0.86), transparent);
-  }
   .name {
-    position: absolute;
-    z-index: 1;
-    inset-block-end: clamp(16px, 2vw, 32px);
-    inset-inline: clamp(20px, 2.4vw, 40px);
-    font-size: clamp(1.25rem, 2.1vw, 2.125rem);
-    font-weight: 780;
-    font-stretch: 114%;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
+    display: block;
+    margin-block-start: 18px;
+    font-family: var(--display);
+    font-variation-settings: var(--display-cut);
+    font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
   }
-  li:first-child .name {
-    inset-inline: var(--side);
+  li p {
+    max-width: 40ch;
+    margin-block: 4px 10px;
+    color: var(--soft);
   }
   @media (max-width: 760px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
     li:nth-child(n) {
       grid-column: 1 / -1;
-      height: 62vw;
     }
-    .name {
-      inset-inline: var(--gutter);
+    li:nth-child(4n + 3) {
+      grid-column: 1 / span 10;
+    }
+    li:nth-child(4n + 4) {
+      grid-column: 3 / span 10;
     }
   }
 
@@ -184,13 +179,14 @@ const { t, site, images } = Astro.props;
   .viewer img {
     width: 100%;
     height: 100%;
+    margin-inline: auto;
     object-fit: contain;
   }
   .viewer figcaption {
     padding: 16px var(--gutter) 0;
     text-align: center;
   }
-  .viewer figcaption .note {
+  .viewer figcaption :global(.image-label) {
     margin-inline-start: 8px;
   }
   .controls {

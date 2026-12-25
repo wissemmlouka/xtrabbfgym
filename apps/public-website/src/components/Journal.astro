@@ -1,0 +1,157 @@
+---
+import { journal } from '../content/journal';
+import type { Dictionary } from '../i18n';
+import { imageKind } from '../lib/images';
+import type { Site } from '../lib/site';
+import ImageLabel from './ImageLabel.astro';
+import Picture from './Picture.astro';
+
+interface Props {
+  t: Dictionary;
+  site: Site;
+}
+const { t, site } = Astro.props;
+const instagram = site.get('instagram_url');
+const day = (date: string) => new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+---
+
+<section class="section journal" id="projet" data-section>
+  <div class="wrap">
+    <header>
+      <h2 class="title">{t.journal.title}</h2>
+      <div>
+        <p class="lead">{t.journal.intro}</p>
+        {instagram && <a class="link" href={instagram} target="_blank" rel="noopener">{t.journal.follow}<span class="sr"> {t.common.newTab}</span></a>}
+      </div>
+    </header>
+    <ol>
+      {
+        journal.map((entry, i) => (
+          <li>
+            <a href={entry.url} target="_blank" rel="noopener">
+              <Picture src={entry.image} alt={entry.alt} sizes={i === 0 ? '(max-width: 860px) 100vw, 44vw' : '(max-width: 860px) 34vw, 14vw'} />
+              <div>
+                <time datetime={entry.date}>{day(entry.date)}</time>
+                <h3>{entry.title}</h3>
+                <p>{entry.text}</p>
+                <span class="source">
+                  {t.journal.see} <span>{entry.account}</span>
+                  <span class="sr">{t.common.newTab}</span>
+                </span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <footer>
+      <ImageLabel t={t} kind={imageKind(journal[0]!.image)} plural />
+      <p>{t.journal.next}</p>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .journal {
+    background: var(--graphite);
+  }
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 18px clamp(32px, 6vw, 104px);
+    margin-block-end: clamp(36px, 4.5vw, 72px);
+  }
+  header .link {
+    margin-block-start: 10px;
+  }
+  /* The latest publication large, the earlier ones going back in time beside it. */
+  ol {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: repeat(3, 1fr);
+    column-gap: clamp(32px, 6vw, 104px);
+  }
+  li:first-child {
+    grid-row: 1 / -1;
+  }
+  li > a {
+    text-decoration: none;
+    display: grid;
+    gap: 20px;
+  }
+  li :global(img) {
+    width: 100%;
+    aspect-ratio: 567 / 640;
+    object-fit: cover;
+  }
+  li:not(:first-child) {
+    border-block-start: 1px solid var(--line);
+  }
+  li:last-child {
+    border-block-end: 1px solid var(--line);
+  }
+  li:not(:first-child) > a {
+    grid-template-columns: clamp(104px, 13vw, 184px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 40px);
+    height: 100%;
+    padding-block: 22px;
+  }
+  time {
+    color: var(--gold);
+  }
+  h3 {
+    margin-block: 4px 8px;
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  li:first-child h3 {
+    font-size: clamp(1.875rem, 3vw, 3rem);
+  }
+  li p {
+    max-width: 46ch;
+    color: var(--soft);
+    line-height: 1.5;
+  }
+  .source {
+    display: inline-block;
+    margin-block-start: 10px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 5px;
+  }
+  li > a:hover .source {
+    color: var(--gold);
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 40px;
+    margin-block-start: 28px;
+  }
+  footer p {
+    color: var(--soft);
+  }
+  @media (max-width: 860px) {
+    header,
+    ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    ol {
+      grid-template-rows: none;
+    }
+    li:first-child {
+      grid-row: auto;
+      margin-block-end: 28px;
+    }
+    li:not(:first-child) > a {
+      grid-template-columns: 34% minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+</style>

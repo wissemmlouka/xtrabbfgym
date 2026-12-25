@@ -11,6 +11,7 @@ export const STATUS_LABELS: Record<LeadStatus, string> = {
 };
 export const OBJECTIVE_LABELS: Record<FitnessObjective, string> = {
   MUSCLE_GAIN: 'Prise de muscle',
+  STRENGTH: 'Force',
   WEIGHT_LOSS: 'Perte de poids',
   ENDURANCE: 'Cardio et endurance',
   FITNESS: 'Remise en forme',
@@ -25,7 +26,7 @@ export const DURATION_LABELS: Record<MembershipDuration, string> = {
   UNDECIDED: 'Pas encore décidé',
 };
 export const REQUEST_LABELS: Record<RequestType, string> = {
-  LAUNCH_OFFER: 'Offre de lancement',
+  LAUNCH_OFFER: 'Informations d’ouverture',
   VISIT: 'Visite du club',
   MEMBERSHIP: 'Abonnement',
 };

@@ -25,7 +25,7 @@ export function buildSite(s: PublicSettings): Site {
   const phase = PHASES.includes(v.business_phase as Phase) ? (v.business_phase as Phase) : 'PRE_LAUNCH';
   const cta =
     { PRE_LAUNCH: v.cta_pre_launch, OPENING: v.cta_opening, OPERATIONAL: v.cta_operational }[phase] ||
-    'Recevoir l’offre de lancement';
+    'Recevoir les informations d’ouverture';
   const address = [v.address_street || 'Espace Perle Bleue, Route de Gammarth', v.address_city || 'La Marsa'].join(', ');
   const place = encodeURIComponent(`${v.club_name || 'XTRA BBF GYM PREMIUM'}, ${address}, Tunisie`);
   return {

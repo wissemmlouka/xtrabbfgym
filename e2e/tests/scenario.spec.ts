@@ -23,8 +23,8 @@ test('a visitor becomes a lead that the team works on', async ({ page, browser }
 
   const dialog = page.getByRole('dialog');
   await test.step('2. an incomplete form is explained and not sent', async () => {
-    await page.locator('.hero').getByRole('link', { name: 'Recevoir l’offre de lancement' }).click();
-    await dialog.getByRole('button', { name: 'Recevoir l’offre de lancement' }).click();
+    await page.locator('.hero').getByRole('link', { name: 'Recevoir les informations d’ouverture' }).click();
+    await dialog.getByRole('button', { name: 'Recevoir les informations d’ouverture' }).click();
     await expect(dialog.getByLabel('Nom complet')).toHaveAttribute('aria-invalid', 'true');
     await expect(dialog.getByLabel('Nom complet')).toBeFocused();
   });
@@ -32,11 +32,11 @@ test('a visitor becomes a lead that the team works on', async ({ page, browser }
   await test.step('3. the request is saved, then confirmed', async () => {
     await dialog.getByLabel('Nom complet').fill(visitor.name);
     await dialog.getByLabel('Téléphone').fill(visitor.phone);
-    await dialog.getByLabel(/objectif principal/).selectOption('MUSCLE_GAIN');
+    await dialog.getByLabel(/Objectif sportif/).selectOption('MUSCLE_GAIN');
     await dialog.getByLabel(/Durée souhaitée/).selectOption('SIX_MONTHS');
     await dialog.getByRole('checkbox').check();
     const saved = page.waitForResponse((r) => r.url().endsWith('/api/public/leads'));
-    await dialog.getByRole('button', { name: 'Recevoir l’offre de lancement' }).click();
+    await dialog.getByRole('button', { name: 'Recevoir les informations d’ouverture' }).click();
     expect((await saved).status()).toBe(201);
     await expect(dialog.getByText(/Essai/)).toBeVisible();
   });

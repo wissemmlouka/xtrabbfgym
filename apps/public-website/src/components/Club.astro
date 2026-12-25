@@ -1,6 +1,9 @@
 ---
+import { clubStoryImage } from '../content/assets';
 import type { Dictionary } from '../i18n';
+import { imageKind } from '../lib/images';
 import { paragraphs, type Site } from '../lib/site';
+import ImageLabel from './ImageLabel.astro';
 import Picture from './Picture.astro';
 
 interface Props {
@@ -8,147 +11,154 @@ interface Props {
   site: Site;
 }
 const { t, site } = Astro.props;
+const { premium } = clubStoryImage;
 const custom = site.get('club_image');
-const text = paragraphs(site.get('club_text'));
+const origin = custom ? { src: custom, alt: '' } : clubStoryImage.origin;
 const since = site.get('club_since');
 const firstPlace = site.get('first_club_place');
+/** The history rests on two facts: without them, only the text and the project remain. */
+const history = Boolean(since && firstPlace);
 ---
 
 <section class="section light" id="le-club" data-section>
-  <div class="wrap grid">
-    <h2 class="title">{site.get('club_title') ?? 'Une nouvelle vision du fitness.'}</h2>
-    <div class="text">{text.map((p) => <p class="lead">{p}</p>)}</div>
-    <figure>
-      <Picture src={custom ?? '/images/club'} alt="" sizes="(max-width: 860px) 100vw, 40vw" />
-      {!custom && <figcaption class="note">{t.common.illustration}</figcaption>}
-    </figure>
+  <div class:list={['wrap', 'story', { history }]}>
+    <h2 class="title">{site.get('club_title') ?? 'De Cité El Khadhra à La Marsa.'}</h2>
     {
-      since && firstPlace && (
-        <ol aria-label={t.club.history}>
-          <li>
-            <b>{since}</b>
-            <p>
-              <strong>{firstPlace}</strong>
-              {t.club.first}
-            </p>
-          </li>
-          <li>
-            <b>{site.phase === 'PRE_LAUNCH' ? t.club.soon : t.club.now}</b>
-            <p>
-              <strong>{site.get('address_city') ?? 'La Marsa'}</strong>
-              {site.get('address_street') ?? 'Espace Perle Bleue, Route de Gammarth'}
-            </p>
-          </li>
-        </ol>
+      history && (
+        <article class="origin">
+          <figure>
+            <Picture src={origin.src} alt={origin.alt} sizes="(max-width: 860px) 62vw, 30vw" />
+            <figcaption>
+              <ImageLabel t={t} kind={imageKind(origin.src)} />
+            </figcaption>
+          </figure>
+          <p class="year">{since}</p>
+          <h3>{firstPlace}</h3>
+          <p>{t.club.first}</p>
+        </article>
       )
     }
+    <div class="text">{paragraphs(site.get('club_text')).map((p) => <p>{p}</p>)}</div>
+    <article class="premium">
+      <p class="year">{site.phase === 'PRE_LAUNCH' ? t.club.soon : t.club.now}</p>
+      <h3>{site.get('address_city') ?? 'La Marsa'}</h3>
+      <p>{t.club.premium}</p>
+      <figure>
+        <Picture src={premium.src} alt={premium.alt} sizes="(max-width: 860px) 100vw, 40vw" />
+        <figcaption><ImageLabel t={t} kind={imageKind(premium.src)} /></figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
 <style>
-  .grid {
+  /* Read left to right: the first club, the passage, the new one, set lower. */
+  .story {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(32px, 7vw, 128px);
-    row-gap: clamp(28px, 3vw, 48px);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 32px);
   }
-  h2 {
-    max-width: 11ch;
-    font-size: clamp(2.5rem, 6.4vw, 6.75rem);
-    text-wrap: pretty;
+  .title {
+    grid-column: 1 / -1;
+    max-width: 17ch;
+    font-size: clamp(2.75rem, 7vw, 6.75rem);
+    margin-block-end: clamp(40px, 5vw, 80px);
+  }
+  .origin {
+    grid-column: 1 / span 4;
   }
   .text {
-    grid-area: 2 / 1;
+    grid-column: 1 / span 6;
     display: grid;
     align-content: start;
-    gap: 18px;
-    max-width: 56ch;
+    gap: 1.1em;
+    font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+    color: var(--soft);
   }
-  figure {
-    grid-area: 1 / 2 / 3 / 3;
-    align-self: end;
-    width: 100%;
-    max-width: 620px;
-    justify-self: end;
+  .history .text {
+    grid-column: 5 / span 3;
+  }
+  .history .text p:first-child {
+    color: var(--fg);
+  }
+  .premium {
+    grid-column: 8 / -1;
+    padding-inline-start: clamp(0px, 2vw, 32px);
+  }
+  .history .premium {
+    margin-block-start: clamp(60px, 11vw, 176px);
   }
   figure :global(img) {
     width: 100%;
-    aspect-ratio: 4 / 3;
     object-fit: cover;
+  }
+  .origin :global(img) {
+    aspect-ratio: 4 / 5;
+  }
+  .premium :global(img) {
+    aspect-ratio: 512 / 280;
   }
   figcaption {
     margin-block-start: 10px;
   }
-  ol {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(32px, 7vw, 128px);
-    margin-block-start: clamp(20px, 4vw, 64px);
-    border-block-start: 2px solid var(--ink);
-  }
-  li {
-    position: relative;
-    padding-block-start: 26px;
-  }
-  li::before {
-    content: '';
-    position: absolute;
-    inset: -9px auto auto 0;
-    width: 16px;
-    height: 16px;
-    background: var(--ink);
-  }
-  li:last-child::before {
-    background: #b98a24;
-  }
-  b {
-    display: block;
-    font-weight: 850;
-    font-stretch: 122%;
-    font-size: clamp(2.25rem, 4.6vw, 4.5rem);
-    letter-spacing: -0.045em;
+  .year {
+    font-family: var(--display);
+    font-variation-settings: var(--display-cut);
+    font-size: clamp(3.5rem, 7.4vw, 7rem);
     line-height: 1;
+    letter-spacing: -0.03em;
   }
-  li p {
-    margin-block-start: 14px;
+  .origin .year {
+    margin-block-start: 20px;
+  }
+  .premium .year {
+    color: var(--accent);
+  }
+  h3 {
+    margin-block: 14px 4px;
+    font-family: var(--sans);
+    font-variation-settings: normal;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  h3 + p {
+    max-width: 34ch;
     color: var(--soft);
   }
-  strong {
-    display: block;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--fg);
+  .premium figure {
+    margin-block-start: 28px;
+  }
+  @media (max-width: 1080px) {
+    .history .text {
+      grid-column: 5 / -1;
+      padding-inline-start: 24px;
+    }
+    .premium,
+    .history .premium {
+      grid-column: 5 / -1;
+      margin-block-start: 56px;
+      padding-inline-start: 24px;
+    }
   }
   @media (max-width: 860px) {
-    .grid {
-      grid-template-columns: minmax(0, 1fr);
+    .story > :is(.origin, .text, .premium) {
+      grid-column: 1 / -1;
+      padding-inline: 0;
     }
-    .text,
-    figure {
-      grid-area: auto;
+    .origin figure {
+      width: 68%;
     }
-    figure {
-      width: auto;
-      max-width: none;
-      justify-self: stretch;
+    .text {
+      margin-block: 40px;
+    }
+    .history .premium {
+      margin-block-start: 0;
+    }
+    .premium figure {
       margin-inline: calc(-1 * var(--gutter));
     }
-    figcaption {
+    .premium figcaption {
       padding-inline: var(--gutter);
-    }
-    ol {
-      grid-template-columns: 1fr;
-      row-gap: 32px;
-      margin-block-start: 16px;
-      border-block-start: 0;
-      border-inline-start: 2px solid var(--ink);
-    }
-    li {
-      padding: 0 0 0 26px;
-    }
-    li::before {
-      inset: 10px auto auto -9px;
     }
   }
 </style>

@@ -1,6 +1,8 @@
 ---
+import { goalImages } from '../content/assets';
 import type { Dictionary } from '../i18n';
 import type { Activity } from '../lib/types';
+import ImageLabel from './ImageLabel.astro';
 import Picture from './Picture.astro';
 
 interface Props {
@@ -8,165 +10,212 @@ interface Props {
   activities: Activity[];
 }
 const { t, activities } = Astro.props;
-const goals = (
-  [
-    ['MUSCLE_GAIN', 'muscle', '50%'],
-    ['WEIGHT_LOSS', 'poids', '58%'],
-    ['ENDURANCE', 'endurance', '50%'],
-    ['FITNESS', 'forme', '62%'],
-    ['WELLBEING', 'mobilite', '45%'],
-  ] as const
-).map(([key, image, focus]) => ({ key, image, focus, names: activities.filter((a) => a.objectives.includes(key)).map((a) => a.name) }));
+const goals = (Object.keys(goalImages) as (keyof typeof goalImages)[]).map((key) => ({
+  key,
+  image: goalImages[key],
+  names: activities.filter((a) => a.objectives.includes(key)).map((a) => a.name),
+  ...t.goals.items[key],
+}));
 ---
 
-<section class="goals" aria-labelledby="goals-title">
-  <header class="wrap">
-    <h2 class="title" id="goals-title">{t.goals.title}</h2>
-    <p class="note">{t.common.illustrations}</p>
-  </header>
-  <div class="strips" data-strips>
-    {
-      goals.map((g, i) => (
-        <article class:list={{ open: i === 0 }} style={`--focus:${g.focus}`}>
-          <Picture src={`/images/objectif-${g.image}`} alt="" sizes="(max-width: 860px) 100vw, 46vw" />
-          <div>
-            <h3>{t.goals[g.key]}</h3>
-            <div class="more">
+<section class="section goals" id="objectifs" data-section>
+  <div class="wrap">
+    <h2 class="title">{t.goals.title}</h2>
+    <p class="lead">{t.goals.intro}</p>
+    {/* One goal is always open. On a wide screen its picture takes the right half; on a phone it opens under its name. */}
+    <div class="list" data-goals>
+      {
+        goals.map((g, i) => (
+          <article class:list={{ open: i === 0 }}>
+            <h3>
+              <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`goal-${g.key}`}>
+                {g.name}
+              </button>
+            </h3>
+            <div class="photo">
+              <Picture src={g.image} alt="" sizes="(max-width: 860px) 100vw, 46vw" />
+            </div>
+            <div class="more" id={`goal-${g.key}`}>
               <div>
-                {g.names.length > 0 && <p>{g.names.join(', ')}</p>}
-                <a class="link" href="#demande" data-open-lead="goals" data-objective={g.key}>
-                  {t.goals.cta}
-                  <span class="sr"> : {t.goals[g.key]}</span>
-                </a>
+                <p>{g.text}</p>
+                {g.names.length > 0 && (
+                  <>
+                    <p class="with">{t.goals.with}</p>
+                    <ul>
+                      {g.names.map((n) => (
+                        <li>{n}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <div class="actions">
+                  <a class="btn btn-gold" href="#demande" data-open-lead="goals" data-objective={g.key}>
+                    {t.goals.cta}
+                    <span class="sr">: {g.name}</span>
+                  </a>
+                  {g.names.length > 0 && (
+                    <a class="link" href="#activites" data-show-goal={g.key} data-goal-name={g.name}>
+                      {t.goals.see(g.names.length)}
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        </article>
-      ))
-    }
+          </article>
+        ))
+      }
+    </div>
+    <p class="label"><ImageLabel t={t} kind="illustration" plural /></p>
   </div>
 </section>
 
 <style>
   .goals {
-    padding-block-start: var(--section);
+    background: var(--ink);
   }
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: 12px 40px;
-    margin-block-end: clamp(32px, 4vw, 64px);
+  .lead {
+    max-width: 48ch;
+    margin-block: 18px clamp(32px, 4vw, 60px);
   }
-  .strips {
-    display: flex;
-    gap: 6px;
-    height: clamp(520px, 52vw, 760px);
+  .list {
+    position: relative;
+    min-height: clamp(640px, 50vw, 720px);
+    padding-inline-end: calc(50% + clamp(16px, 3vw, 48px));
   }
   article {
+    border-block-start: 1px solid var(--line);
+  }
+  article:last-child {
+    border-block-end: 1px solid var(--line);
+  }
+  button {
     position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    overflow: hidden;
-    transition: flex-grow 0.6s var(--ease);
-  }
-  .open {
-    flex-grow: 3.4;
-  }
-  article :global(img) {
-    position: absolute;
-    inset: 0;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: var(--focus) 30%;
+    min-height: clamp(64px, 5.4vw, 80px);
+    padding-block: 12px;
+    font-family: var(--display);
+    font-variation-settings: var(--display-cut);
+    font-size: clamp(1.625rem, 2.7vw, 2.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    text-align: start;
+    color: var(--muted);
+    transition:
+      color 0.3s,
+      padding 0.45s var(--ease);
   }
-  article::before {
+  button:hover {
+    color: var(--ivory);
+  }
+  button::before {
     content: '';
     position: absolute;
-    z-index: 1;
-    inset: 0;
-    background: rgb(16 17 19 / 0.38);
-    transition: opacity 0.4s;
+    inset-block: 0;
+    inset-inline-start: 0;
+    height: 1px;
+    margin-block: auto;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.45s var(--ease);
   }
-  .open::before {
-    opacity: 0;
+  .open button {
+    padding-inline-start: 52px;
+    color: var(--ivory);
   }
-  article::after {
-    content: '';
-    position: absolute;
-    inset: 42% 0 0;
-    background: linear-gradient(to top, rgb(16 17 19 / 0.95), rgb(16 17 19 / 0.55) 45%, transparent);
-  }
-  article > div {
-    position: absolute;
-    z-index: 1;
-    inset: auto clamp(16px, 1.8vw, 32px) clamp(20px, 2vw, 34px);
-  }
-  h3 {
-    max-width: 9ch;
-    font-size: clamp(1.0625rem, 1.72vw, 2rem);
-    font-stretch: 112%;
-    letter-spacing: -0.035em;
-    line-height: 1;
-    /* Same line breaks whether the strip is narrow or wide. */
-    text-wrap: wrap;
+  .open button::before {
+    width: 36px;
   }
   .more {
     display: grid;
     grid-template-rows: 0fr;
+    visibility: hidden;
     opacity: 0;
     transition:
-      grid-template-rows 0.5s var(--ease),
-      opacity 0.3s;
-  }
-  .more > div {
-    overflow: hidden;
-    min-width: min(30vw, 420px);
-  }
-  .more p {
-    padding-block-start: 14px;
-    max-width: 38ch;
-  }
-  .more .link {
-    margin-block: 10px 4px;
+      grid-template-rows 0.45s var(--ease),
+      opacity 0.3s,
+      visibility 0.45s;
   }
   .open .more {
     grid-template-rows: 1fr;
+    visibility: visible;
     opacity: 1;
   }
+  .more > div {
+    overflow: hidden;
+    /* Room for the focus ring, which the clipping would cut. */
+    margin: 0 -6px;
+    padding-inline: 58px 6px;
+  }
+  .more p {
+    max-width: 44ch;
+    color: var(--soft);
+  }
+  .more .with {
+    margin-block: 16px 2px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .more li {
+    display: inline;
+    font-weight: 600;
+  }
+  .more li:not(:last-child)::after {
+    content: ', ';
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    padding-block: 20px 28px;
+  }
+  .photo {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 50% 0;
+    overflow: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0s 0.7s;
+  }
+  .open .photo {
+    z-index: 1;
+    clip-path: inset(0);
+    transition: clip-path 0.7s var(--ease);
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .label {
+    margin-block-start: 14px;
+    text-align: end;
+  }
   @media (max-width: 860px) {
-    .strips {
-      flex-direction: column;
-      height: auto;
+    .list {
+      min-height: 0;
+      padding: 0;
     }
-    article {
-      flex: none;
-      height: clamp(320px, 94vw, 620px);
+    .photo {
+      position: static;
+      height: 0;
+      clip-path: none;
+      transition: height 0.45s var(--ease);
     }
-    article::before {
-      content: none;
-    }
-    article :global(img) {
-      object-position: var(--focus) 0;
-    }
-    article > div {
-      inset: auto var(--gutter) 24px;
-    }
-    h3 {
-      max-width: none;
-      font-size: clamp(1.75rem, 7.4vw, 2.5rem);
-    }
-    .more {
-      grid-template-rows: 1fr;
-      opacity: 1;
+    .open .photo {
+      height: min(96vw, 520px);
+      clip-path: none;
+      transition: height 0.45s var(--ease);
     }
     .more > div {
-      min-width: 0;
+      padding-inline: 6px;
     }
-    .more p {
-      padding-block-start: 8px;
+    .more p:first-child {
+      padding-block-start: 18px;
+    }
+    .label {
+      text-align: start;
     }
   }
 </style>

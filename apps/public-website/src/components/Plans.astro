@@ -28,17 +28,26 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
             <Title class="title">{t.plans.empty}</Title>
             <p class="lead">{t.plans.emptyText}</p>
           </div>
-          <ul class="durations">
-            {durations.map(([key, n]) => (
-              <li>
-                <a href="#demande" data-open-lead="plans" data-duration={key}>
+          <form data-durations>
+            <fieldset>
+              <legend class="sr">{t.plans.choice}</legend>
+              {durations.map(([key, n]) => (
+                <label>
+                  <input type="radio" name="duration" value={key} data-label={t.duration[key]} />
                   <b>{n}</b>
                   <span>{t.plans.month}</span>
-                  <small>{t.plans.emptyNote}</small>
-                </a>
-              </li>
-            ))}
-          </ul>
+                  <small>{t.plans.hints[key]}</small>
+                </label>
+              ))}
+            </fieldset>
+            <div class="next">
+              <p>
+                <b>{t.plans.emptyNote}</b>
+                <span role="status" data-duration-status data-chosen={t.plans.chosen('{duration}')}>{t.plans.none}</span>
+              </p>
+              <a class="btn btn-gold" href="#demande" data-open-lead="plans">{t.plans.inform}</a>
+            </div>
+          </form>
         </>
       ) : (
         <>
@@ -83,58 +92,90 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
   .soon .title {
     max-width: 14ch;
   }
-  /* The number itself is the button. */
-  .durations {
+  /* The number itself is the choice. */
+  fieldset {
     display: grid;
-    grid-template-columns: 0.7fr 1fr 1fr 1.5fr;
-    margin-block-start: clamp(36px, 4vw, 72px);
-    border-block: 2px solid var(--ink);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-width: 0;
+    margin: clamp(36px, 4vw, 72px) 0 0;
+    padding: 0;
+    border: 0;
+    border-block-start: 1px solid var(--ink);
   }
-  .durations li + li {
-    border-inline-start: 2px solid var(--ink);
-  }
-  .durations a {
+  label {
+    position: relative;
     display: grid;
     grid-template-columns: auto 1fr;
-    align-items: end;
+    align-items: baseline;
+    align-content: start;
     column-gap: 12px;
-    height: 100%;
-    padding: clamp(18px, 2vw, 32px) clamp(14px, 1.8vw, 30px) clamp(16px, 1.6vw, 26px);
-    text-decoration: none;
+    padding: clamp(18px, 2vw, 32px) clamp(14px, 1.8vw, 30px) clamp(22px, 2vw, 34px);
+    cursor: pointer;
     transition:
-      background-color 0.2s,
-      color 0.2s;
+      background-color 0.25s,
+      color 0.25s;
   }
-  .durations a:hover {
-    background: var(--ink);
-    color: var(--gold);
+  label + label {
+    border-inline-start: 1px solid var(--line);
   }
-  .durations a:focus-visible {
-    outline-offset: -6px;
+  input {
+    position: absolute;
+    inset-block-start: 22px;
+    inset-inline-end: 20px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--gold);
   }
-  .durations b {
-    font-size: clamp(5rem, 15vw, 15rem);
-    font-weight: 900;
-    font-stretch: 116%;
-    letter-spacing: -0.045em;
-    line-height: 0.76;
-    padding-block: 0.06em 0.02em;
-    margin-inline-end: 0.05em;
+  label b {
+    font-family: var(--display);
+    font-variation-settings: var(--display-cut);
+    font-size: clamp(5rem, 11.5vw, 11rem);
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
   }
-  .durations span {
-    font-size: clamp(1.125rem, 1.6vw, 1.625rem);
-    font-weight: 750;
-    line-height: 1;
+  label span {
+    font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
   }
-  .durations small {
+  label small {
     grid-column: 1 / -1;
-    margin-block-start: 20px;
-    font-size: 0.9375rem;
+    margin-block-start: 12px;
+    font-size: 1rem;
+    line-height: 1.45;
     color: var(--muted);
   }
-  .durations a:hover small {
+  label:hover {
+    background: #e7e2d6;
+  }
+  label:has(:checked) {
+    background: var(--ink);
     color: var(--ivory);
   }
+  label:has(:checked) small {
+    color: #c9c7c0;
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: -6px;
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px 40px;
+    padding-block-start: 28px;
+    border-block-start: 1px solid var(--ink);
+  }
+  .next b,
+  .next span {
+    display: block;
+  }
+  .next span {
+    color: var(--soft);
+  }
+
   .prices {
     display: grid;
     grid-template-columns: repeat(var(--n), 1fr);
@@ -162,9 +203,10 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
   .price {
     margin-block-start: 26px;
     font-size: clamp(2.5rem, 3.9vw, 3.75rem);
-    font-weight: 850;
-    font-stretch: 114%;
-    letter-spacing: -0.035em;
+    font-family: var(--display);
+    font-variation-settings: var(--display-cut);
+    font-weight: 500;
+    letter-spacing: -0.03em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -172,7 +214,6 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
   .price span {
     font-size: 1.125rem;
     letter-spacing: 0;
-    font-stretch: 100%;
   }
   .monthly {
     min-height: 1.6em;
@@ -224,17 +265,20 @@ const months: Record<string, number> = { THREE_MONTHS: 3, SIX_MONTHS: 6, TWELVE_
     }
   }
   @media (max-width: 760px) {
-    .durations {
+    fieldset {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .durations li + li:nth-child(3) {
+    label:nth-of-type(odd) {
       border-inline-start: 0;
     }
-    .durations li:nth-child(n + 3) {
-      border-block-start: 2px solid var(--ink);
+    label:nth-of-type(n + 3) {
+      border-block-start: 1px solid var(--line);
     }
-    .durations b {
-      font-size: 23vw;
+    label b {
+      font-size: 24vw;
+    }
+    .next .btn {
+      width: 100%;
     }
     .soon,
     .prices {

@@ -4,9 +4,13 @@ import Closing from '../components/Closing.astro';
 import Club from '../components/Club.astro';
 import Community from '../components/Community.astro';
 import Coaches from '../components/Coaches.astro';
+import Equipment from '../components/Equipment.astro';
+import Experience from '../components/Experience.astro';
 import FaqSection from '../components/Faq.astro';
+import FirstVisit from '../components/FirstVisit.astro';
 import Goals from '../components/Goals.astro';
 import Hero from '../components/Hero.astro';
+import Journal from '../components/Journal.astro';
 import Location from '../components/Location.astro';
 import Plans from '../components/Plans.astro';
 import Spaces from '../components/Spaces.astro';
@@ -35,12 +39,16 @@ const [site, activities, plans, coaches, gallery, testimonials, faqs] = await Pr
 <Layout t={t} site={site} locale={locale} title={t.meta.homeTitle} description={t.meta.homeDescription} overlay>
   <Hero t={t} site={site} />
   <Club t={t} site={site} />
+  <Experience t={t} />
   <Spaces t={t} site={site} images={gallery} />
+  <Equipment t={t} />
   <Goals t={t} activities={activities} />
   <Activities t={t} site={site} activities={activities} />
-  <Community t={t} site={site} />
   {coaches.length > 0 && <Coaches t={t} coaches={coaches} />}
+  <FirstVisit t={t} site={site} />
+  {site.phase === 'PRE_LAUNCH' && <Journal t={t} site={site} />}
   <Plans t={t} plans={plans} />
+  <Community t={t} site={site} />
   {testimonials.length > 0 && <Testimonials t={t} items={testimonials} />}
   <Location t={t} site={site} />
   {faqs.length > 0 && <FaqSection t={t} items={faqs} />}

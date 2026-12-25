@@ -1,7 +1,7 @@
 ---
 import type { Dictionary } from '../i18n';
 import { formatPhone, type Site } from '../lib/site';
-import Logo from './Logo.astro';
+import Wordmark from './Wordmark.astro';
 
 interface Props {
   t: Dictionary;
@@ -19,13 +19,14 @@ const email = site.get('email');
   <div class="wrap">
     <div class="top">
       <div class="brand">
-        <Logo height={132} />
+        <Wordmark size={14} />
         <address>{site.address}, {t.location.country}</address>
       </div>
       <nav aria-label={t.footer.navigation}>
         <a href="/#le-club">{t.nav.club}</a>
         <a href="/#espaces">{t.nav.spaces}</a>
         <a href="/activites">{t.nav.activities}</a>
+        {site.phase === 'PRE_LAUNCH' && <a href="/#projet">{t.nav.journal}</a>}
         <a href="/abonnements">{t.nav.plans}</a>
         <a href="/contact">{t.nav.contact}</a>
       </nav>
@@ -60,7 +61,7 @@ const email = site.get('email');
     gap: 40px;
   }
   address {
-    margin-block-start: 18px;
+    margin-block-start: 28px;
     font-style: normal;
     color: var(--soft);
     max-width: 32ch;

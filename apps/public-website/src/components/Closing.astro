@@ -1,6 +1,9 @@
 ---
+import { closingImage } from '../content/assets';
 import type { Dictionary } from '../i18n';
+import { imageKind } from '../lib/images';
 import type { Site } from '../lib/site';
+import ImageLabel from './ImageLabel.astro';
 import LeadForm from './LeadForm.astro';
 import Picture from './Picture.astro';
 
@@ -10,16 +13,18 @@ interface Props {
 }
 const { t, site } = Astro.props;
 const custom = site.get('closing_image');
+const src = custom ?? closingImage.src;
 ---
 
 <section class="closing" id="demande" data-section>
   <div class="copy">
-    <Picture src={custom ?? '/images/final'} alt="" sizes="(max-width: 960px) 150vw, 64vw" class="bg" />
+    <Picture src={src} alt={custom ? '' : closingImage.alt} sizes="(max-width: 960px) 150vw, 64vw" class="bg" />
     <h2 class="title">{site.get('closing_title') ?? 'Votre prochain niveau commence ici.'}</h2>
     <p class="lead">{site.get('closing_text')}</p>
-    {!custom && <p class="note">{t.common.illustration}</p>}
+    <ImageLabel t={t} kind={imageKind(src)} />
   </div>
   <div class="panel">
+    <h3>{t.form.title[site.phase]}</h3>
     <p class="intro">{t.form.intro[site.phase]}</p>
     <LeadForm t={t} site={site} id="c" submitLabel={site.closingCta} />
   </div>
@@ -49,7 +54,7 @@ const custom = site.get('closing_image');
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 48% 0;
+    object-position: 46% 0;
   }
   .copy::after {
     content: '';
@@ -60,24 +65,29 @@ const custom = site.get('closing_image');
   }
   .title {
     max-width: 13ch;
-    font-size: clamp(2.5rem, 4.2vw, 5rem);
+    font-size: clamp(2.5rem, 4.4vw, 4.75rem);
   }
   .copy .lead {
     max-width: 42ch;
     color: var(--ivory);
   }
-  .copy .note {
+  .copy :global(.image-label) {
     color: var(--ivory);
   }
   .panel {
     align-content: center;
     padding: clamp(40px, 4.4vw, 80px) var(--side) clamp(40px, 4.4vw, 80px) clamp(28px, 3.4vw, 56px);
   }
+  .panel h3 {
+    font-size: clamp(1.625rem, 2.2vw, 2.125rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
   .intro {
-    margin-block-end: 24px;
+    margin-block: 10px 24px;
     color: var(--soft);
   }
-  .panel:has([data-lead-done]:not([hidden])) .intro {
+  .panel:has([data-lead-done]:not([hidden])) :is(h3, .intro) {
     display: none;
   }
   @media (max-width: 960px) {

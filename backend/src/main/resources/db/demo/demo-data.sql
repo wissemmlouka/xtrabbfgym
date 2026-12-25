@@ -50,3 +50,4 @@ from leads where is_demo and status in ('CONTACTED', 'INTERESTED', 'VISIT_BOOKED
 -- Published for the presentation only; the site says "Maquette" in demo mode.
 update activities set published = true;
 update gallery_images set published = true;
+update faqs set published = true where answer is not null;

@@ -1,0 +1,46 @@
+---
+/**
+ * Provisional wordmark, set in type. This is the only place that draws the brand: when the club supplies its logo,
+ * replace the two lines below with an <img>, and the header, menu, footer and forms follow.
+ */
+interface Props {
+  /** Width of the mark, in rem. */
+  size?: number;
+}
+const { size = 7.5 } = Astro.props;
+---
+
+<span class="wordmark" style={`--w:${size}rem`} role="img" aria-label="XTRA BBF Premium">
+  <span aria-hidden="true">XTRA BBF</span>
+  <span aria-hidden="true">{[...'PREMIUM'].map((letter) => <i>{letter}</i>)}</span>
+</span>
+
+<style>
+  .wordmark {
+    display: inline-grid;
+    width: var(--w);
+    font-family: var(--sans);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .wordmark span:first-child {
+    font-size: calc(var(--w) * 0.179);
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.01em;
+  }
+  .wordmark span:last-child {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: calc(var(--w) * 0.055);
+    padding-block-start: calc(var(--w) * 0.055);
+    border-block-start: 1px solid var(--gold);
+    font-size: calc(var(--w) * 0.083);
+    font-weight: 500;
+    font-stretch: 110%;
+    color: var(--gold);
+  }
+  i {
+    font-style: normal;
+  }
+</style>

@@ -21,7 +21,9 @@ const email = site.get('email');
     <h2>Hébergement</h2>
     <p>{site.get('legal_host') ?? soon}</p>
     <h2>Images</h2>
-    <p>Les images signalées « {t.common.illustration} » sont des créations en trois dimensions. Elles ne représentent pas le club.</p>
+    <p>Les images signalées « {t.imageKind.illustration} » viennent d’une banque d’images. Elles ne montrent ni le club, ni ses membres.</p>
+    <p>Les images signalées « {t.imageKind.project} » sont des projections du club de La Marsa publiées par XTRA BBF. L’aménagement final pourra évoluer.</p>
+    <p>Les images signalées « {t.imageKind.origin} » ont été prises au club de Cité El Khadhra.</p>
     <h2>Données personnelles</h2>
     <p>Consultez notre <a href="/confidentialite">politique de confidentialité</a>.</p>
   </Prose>

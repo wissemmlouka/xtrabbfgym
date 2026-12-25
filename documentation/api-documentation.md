@@ -23,7 +23,7 @@ POST /api/public/leads
   "consentVersion": "2026-12",        required
   "marketingConsent": false,
   "requestType": "LAUNCH_OFFER",      or VISIT, MEMBERSHIP
-  "fitnessObjective": "MUSCLE_GAIN",  or WEIGHT_LOSS, ENDURANCE, FITNESS, WELLBEING, OTHER
+  "fitnessObjective": "MUSCLE_GAIN",  or STRENGTH, WEIGHT_LOSS, ENDURANCE, FITNESS, WELLBEING, OTHER
   "preferredMembershipDuration": "TWELVE_MONTHS",
   "message": "…",
   "website": "",                      honeypot, must stay empty

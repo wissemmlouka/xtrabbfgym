@@ -1,7 +1,16 @@
 import pictures from './pictures.json';
 
 /** Files bundled with the site, written by scripts/optimize-images.mjs. */
-const BUNDLED: Record<string, { widths: number[]; width: number; height: number; preview: string }> = pictures;
+const BUNDLED: Record<string, { kind?: string; widths: number[]; width: number; height: number; preview: string }> = pictures as never;
+/** What a picture shows. Each kind has its own label, and a photograph of the finished club ("club") has none. */
+export type ImageKind = 'illustration' | 'project' | 'origin' | 'club';
+
+/** A bundled picture is a stock photograph unless photos.json says otherwise. An upload shows the club, unless marked. */
+export function imageKind(ref: string, illustrative = false): ImageKind {
+  const bundled = /^\/images\/([a-z0-9-]+)$/.exec(ref);
+  if (bundled) return (BUNDLED[bundled[1]!]?.kind as ImageKind | undefined) ?? 'illustration';
+  return illustrative ? 'illustration' : 'club';
+}
 /** Sizes the backend makes of a photo uploaded from the dashboard. */
 export const MEDIA_WIDTHS = [480, 800, 1200, 1600, 2000];
 
