@@ -87,7 +87,7 @@ The browser and the server send Meta the same event identifier, so that a lead c
 
 ### Pictures
 
-`scripts/photos.json` lists the licensed photographs: name, Pexels number and crop. `npm run images` downloads them and writes the AVIF and WebP sizes to `public/images`, thumbnails for the dashboard, and `src/lib/pictures.json`: sizes available, dimensions, and a blurred preview of about a hundred bytes that is shown until the file arrives. Photographs are never retouched. Sources, licence and what still needs the club's agreement: [photos.md](photos.md).
+`scripts/photos.json` lists the licensed photographs: name, Pexels number and crop. `npm run images` downloads them and writes the AVIF and WebP sizes to `public/images`, thumbnails for the dashboard, and `src/lib/pictures.json`: sizes available, dimensions, and a blurred preview of about a hundred bytes that is shown until the file arrives. Photographs are never retouched. Sources, licence and what still needs the club's agreement: [assets-sources.md](assets-sources.md).
 
 The home screen shows `hero`, or `hero-portrait` on upright screens. A photograph chosen in the dashboard (`hero_image`) replaces both.
 

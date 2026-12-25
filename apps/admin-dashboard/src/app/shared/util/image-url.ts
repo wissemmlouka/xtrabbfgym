@@ -1,8 +1,10 @@
-/** Licensed photographs that ship with the site, offered until the club provides its own. */
+/** Pictures that ship with the site, offered until the club provides its own. */
 export const ILLUSTRATIONS = [
-  'hero', 'club', 'espace-force', 'espace-halteres', 'espace-cardio', 'espace-libre', 'espace-cours', 'final',
+  'hero', 'club-origine', 'premiere-fois', 'final',
+  'projet-facade', 'projet-plateau', 'projet-accueil', 'projet-vestiaires', 'projet-sanitaires',
+  'materiel-halteres', 'materiel-barres', 'materiel-bancs', 'materiel-machines', 'materiel-cardio', 'materiel-fonctionnel',
   'musculation', 'cardio', 'circuit', 'trx', 'cardio-mix', 'caf', 'abdos', 'stretching',
-  'objectif-muscle', 'objectif-poids', 'objectif-endurance', 'objectif-forme', 'objectif-mobilite',
+  'objectif-muscle', 'objectif-force', 'objectif-poids', 'objectif-endurance', 'objectif-forme', 'objectif-mobilite',
 ].map((n) => `/images/${n}`);
 
 /** Address of the preview for a stored reference: "/images/name" or "/media/uuid". */

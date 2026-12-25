@@ -6,18 +6,29 @@ test.beforeEach(({ page }) => page.goto(PUBLIC_URL).then(() => undefined));
 
 test('a goal and a duration are carried into the form', async ({ page }) => {
   const dialog = page.getByRole('dialog');
-  await page.getByRole('heading', { name: 'Gagner en endurance' }).hover();
+  await page.getByRole('button', { name: 'Gagner en endurance' }).click();
+  await expect(page.locator('#objectifs [aria-expanded=true]')).toHaveText('Gagner en endurance');
   await page.getByRole('link', { name: 'C’est mon objectif : Gagner en endurance' }).click();
-  await expect(dialog.getByLabel(/objectif principal/)).toHaveValue('ENDURANCE');
+  await expect(dialog.getByLabel(/Objectif sportif/)).toHaveValue('ENDURANCE');
   await page.keyboard.press('Escape');
-  await page.locator('#abonnements a[data-duration=SIX_MONTHS]').click();
+  await page.locator('#abonnements').getByRole('radio', { name: /6\s*mois/ }).check();
+  await page.getByRole('link', { name: 'Être informé des tarifs' }).click();
   await expect(dialog.getByLabel(/Durée souhaitée/)).toHaveValue('SIX_MONTHS');
 });
 
-test('activities can be filtered', async ({ page }) => {
-  await page.getByRole('button', { name: 'Mobilité' }).click();
-  await expect(page.locator('[data-activity]:visible')).toHaveCount(1);
-  await expect(page.locator('[data-filter-status]')).toHaveText('1 activité affichée');
+test('activities can be filtered by family, and by goal', async ({ page }) => {
+  const filters = page.getByRole('group', { name: 'Filtrer les activités' });
+  const shown = page.locator('[data-activity]:visible');
+  for (const [name, count] of [['Force', 2], ['Cardio', 1], ['Cours collectifs', 2], ['Ciblé', 2], ['Mobilité', 1], ['Toutes', 8]] as const) {
+    await filters.getByRole('button', { name }).click();
+    await expect(shown, name).toHaveCount(count);
+    await expect(page.locator('[data-filter-status]')).toHaveText(count > 1 ? `${count} activités affichées` : '1 activité affichée');
+  }
+  await page.getByRole('button', { name: 'Bouger mieux' }).click();
+  await page.locator('#objectifs .open [data-show-goal]').click();
+  await expect(shown).toHaveCount(1);
+  await page.getByRole('button', { name: 'Tout afficher' }).click();
+  await expect(shown).toHaveCount(8);
 });
 
 test('the club’s films are fetched near the screen, and stay stopped once stopped', async ({ page }) => {
@@ -28,15 +39,15 @@ test('the club’s films are fetched near the screen, and stay stopped once stop
 
   const films = page.locator('#communaute ul');
   await films.scrollIntoViewIfNeeded();
-  await page.getByRole('button', { name: 'Mettre la vidéo en pause : L’ambiance' }).click();
-  await expect(page.getByRole('button', { name: 'Lire la vidéo : L’ambiance' })).toBeVisible();
+  await page.getByRole('button', { name: 'Mettre la vidéo en pause : La force' }).click();
+  await expect(page.getByRole('button', { name: 'Lire la vidéo : La force' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Mettre la vidéo en pause : Le cardio' })).toBeVisible();
 
   await page.locator('#accueil').scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: 'Lire la vidéo : Le cardio' })).toHaveCount(1);
   await films.scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: 'Mettre la vidéo en pause : Le cardio' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Lire la vidéo : L’ambiance' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Lire la vidéo : La force' })).toBeVisible();
 });
 
 test('with reduced motion, the club’s films wait for a press', async ({ page }) => {
@@ -45,16 +56,16 @@ test('with reduced motion, the club’s films wait for a press', async ({ page }
   await page.locator('#communaute ul').scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   await expect(page.locator('#communaute video')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Lire la vidéo : L’ambiance' }).click();
-  await expect(page.getByRole('button', { name: 'Mettre la vidéo en pause : L’ambiance' })).toBeVisible();
+  await page.getByRole('button', { name: 'Lire la vidéo : La force' }).click();
+  await expect(page.getByRole('button', { name: 'Mettre la vidéo en pause : La force' })).toBeVisible();
 });
 
 test('the gallery opens, moves with the arrow keys and closes', async ({ page }) => {
-  await page.getByRole('button', { name: /Agrandir : Espace poids libres/ }).click();
+  await page.getByRole('button', { name: /Agrandir : Le plateau/ }).click();
   const viewer = page.getByRole('dialog', { name: 'Galerie des espaces' });
-  await expect(viewer.getByText('Haltères alignés')).toBeVisible();
+  await expect(viewer.getByText('Le plateau', { exact: true })).toBeVisible();
   await page.keyboard.press('ArrowRight');
-  await expect(viewer.getByText('Tapis de course')).toBeVisible();
+  await expect(viewer.getByText('L’accueil', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
 });

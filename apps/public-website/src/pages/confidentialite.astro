@@ -8,6 +8,7 @@ const t = dictionary('fr');
 const site = await loadSite();
 const email = site.get('email');
 const months = site.get('lead_retention_months');
+const preview = process.env.STATIC_PREVIEW === 'true';
 const tracking = Boolean(site.get('ga4_measurement_id') || site.get('meta_pixel_id'));
 ---
 
@@ -15,6 +16,8 @@ const tracking = Boolean(site.get('ga4_measurement_id') || site.get('meta_pixel_
   <Prose>
     <h1 class="title">{t.footer.privacy}</h1>
     <p class="lead">Ce que nous enregistrons quand vous nous écrivez, pourquoi, et comment garder la main.</p>
+
+    {preview && <p><strong>Ce site est un prototype : son formulaire ne transmet et n’enregistre rien.</strong> Cette page présente la politique du futur site.</p>}
 
     <h2>Qui est responsable de vos données</h2>
     <p>{site.get('legal_company_name') ?? 'XTRA BBF GYM PREMIUM'}, {site.address}, {t.location.country}.</p>
@@ -24,7 +27,7 @@ const tracking = Boolean(site.get('ga4_measurement_id') || site.get('meta_pixel_
     <p>Nous notons aussi la date de votre accord, la version de cette notice, la page d’arrivée et le site ou la campagne qui vous a mené jusqu’ici.</p>
 
     <h2>Pourquoi</h2>
-    <p>Pour répondre à votre demande et vous parler des offres du club, avec votre accord. Vos données ne sont ni vendues ni louées.</p>
+    <p>Pour répondre à votre demande et vous parler de l’actualité du club, avec votre accord. Vos données ne sont ni vendues ni louées.</p>
 
     <h2>Qui y a accès</h2>
     <p>Les membres de l’équipe chargés de vous répondre, et les prestataires techniques qui hébergent le site et envoient nos alertes internes.</p>

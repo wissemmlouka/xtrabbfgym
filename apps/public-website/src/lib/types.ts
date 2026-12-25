@@ -1,7 +1,7 @@
 export type Phase = 'PRE_LAUNCH' | 'OPENING' | 'OPERATIONAL';
-export type Objective = 'MUSCLE_GAIN' | 'WEIGHT_LOSS' | 'ENDURANCE' | 'FITNESS' | 'WELLBEING' | 'OTHER';
+export type Objective = 'MUSCLE_GAIN' | 'STRENGTH' | 'WEIGHT_LOSS' | 'ENDURANCE' | 'FITNESS' | 'WELLBEING' | 'OTHER';
 export type Duration = 'ONE_MONTH' | 'THREE_MONTHS' | 'SIX_MONTHS' | 'TWELVE_MONTHS' | 'UNDECIDED';
-export type ActivityCategory = 'STRENGTH' | 'CARDIO' | 'GROUP' | 'MOBILITY';
+export type ActivityCategory = 'STRENGTH' | 'CARDIO' | 'GROUP' | 'TARGETED' | 'MOBILITY';
 
 export interface PublicSettings {
   demo: boolean;

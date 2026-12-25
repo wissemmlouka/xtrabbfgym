@@ -28,6 +28,7 @@ const preview = process.env.STATIC_PREVIEW === 'true';
     data-errors={JSON.stringify(f.errors)}
     data-preview={preview ? f.previewTitle : undefined}
   >
+    {preview && <p class="demo">{f.previewHint}</p>}
     <div class="field">
       <label for={`${id}-name`}>{f.name}</label>
       <input id={`${id}-name`} name="fullName" type="text" autocomplete="name" autocapitalize="words" maxlength="120" required aria-describedby={`${id}-name-e`} />
@@ -74,7 +75,6 @@ const preview = process.env.STATIC_PREVIEW === 'true';
     </div>
     <p class="error summary" role="alert" data-error="form"></p>
     <button class="btn btn-gold submit" type="submit">{submitLabel}</button>
-    {preview && <p class="hint">{f.previewHint}</p>}
     <noscript>
       <p class="hint">{f.noscript} {site.phone && formatPhone(site.phone)}</p>
     </noscript>
@@ -82,7 +82,18 @@ const preview = process.env.STATIC_PREVIEW === 'true';
   <div class="done" data-lead-done tabindex="-1" hidden>
     <p class="heading" data-title={f.successTitle('{name}')}></p>
     <p>{preview ? f.previewText : f.successText}</p>
-    {site.whatsappUrl && <a class="btn btn-line" href={site.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp_click">{f.successWhatsapp}</a>}
+    {
+      preview && (
+        <div class="sample" role="group" aria-label={f.sampleLabel}>
+          <p class="tag">{f.sampleLabel}</p>
+          <p class="sample-title" data-sample-title={f.successTitle('{name}')} />
+          <p>{f.sampleText}</p>
+          <dl data-sample data-phone={f.phone} data-objective={f.objectiveShort} data-duration={f.duration} />
+        </div>
+      )
+    }
+    {site.whatsappUrl && <a class="btn btn-line" href={site.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp_click">{preview ? f.previewWhatsapp : f.successWhatsapp}</a>}
+    {preview && <button type="button" class="link" data-restart>{f.restart}</button>}
   </div>
 </div>
 
@@ -198,6 +209,41 @@ const preview = process.env.STATIC_PREVIEW === 'true';
     font-size: 0.9688rem;
     text-underline-offset: 4px;
   }
+  .demo {
+    padding: 12px 16px;
+    border: 1px solid var(--gold);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  /* A picture of the screen to come, framed so that it is not taken for a real confirmation. */
+  .sample {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    width: 100%;
+    padding: 22px;
+    border: 1px dashed #7d7c74;
+    color: var(--soft);
+  }
+  .sample-title {
+    font-family: var(--display);
+    font-variation-settings: var(--display-cut);
+    font-size: 1.75rem;
+    line-height: 1.15;
+    color: var(--ivory);
+    overflow-wrap: anywhere;
+  }
+  .sample :global(dl) {
+    display: grid;
+    gap: 2px;
+  }
+  .sample :global(dt),
+  .sample :global(dd) {
+    display: inline;
+  }
+  .sample :global(dt) {
+    color: var(--muted);
+  }
   .submit {
     width: 100%;
   }
@@ -213,10 +259,10 @@ const preview = process.env.STATIC_PREVIEW === 'true';
   }
   .heading {
     font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-    font-weight: 800;
-    font-stretch: 116%;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
+    font-family: var(--display);
+    font-variation-settings: var(--display-cut);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     overflow-wrap: anywhere;
   }
   @media (max-width: 460px) {

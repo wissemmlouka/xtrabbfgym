@@ -1,0 +1,61 @@
+---
+import type { Dictionary } from '../i18n';
+
+interface Props {
+  t: Dictionary;
+}
+const { t } = Astro.props;
+---
+
+<section class="experience" id="experience">
+  <div class="wrap">
+    <h2>{t.experience.title}</h2>
+    <dl>
+      {
+        t.experience.points.map(([name, text]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .experience {
+    padding-block-start: var(--section);
+  }
+  h2 {
+    max-width: 21ch;
+    font-size: clamp(2.25rem, 5.2vw, 5rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 72px);
+    margin-block-start: clamp(40px, 5vw, 80px);
+  }
+  dt {
+    font-family: var(--display);
+    font-variation-settings: var(--display-cut);
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    line-height: 1.2;
+    color: var(--gold);
+  }
+  dd {
+    max-width: 34ch;
+    margin-block-start: 8px;
+    color: var(--soft);
+  }
+  @media (max-width: 760px) {
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+  }
+</style>

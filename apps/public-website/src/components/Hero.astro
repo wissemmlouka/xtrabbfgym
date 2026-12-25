@@ -1,6 +1,9 @@
 ---
+import { heroImage } from '../content/assets';
 import type { Dictionary } from '../i18n';
+import { imageKind } from '../lib/images';
 import type { Site } from '../lib/site';
+import ImageLabel from './ImageLabel.astro';
 import Picture from './Picture.astro';
 
 interface Props {
@@ -9,19 +12,23 @@ interface Props {
 }
 const { t, site } = Astro.props;
 const custom = site.get('hero_image');
+const src = custom ?? heroImage.src;
 ---
 
 <section class="hero" id="accueil" data-section>
-  <Picture src={custom ?? '/images/hero'} portrait={custom ? undefined : '/images/hero-portrait'} alt="" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" priority class="photo" />
+  <Picture src={src} portrait={custom ? undefined : heroImage.portrait} alt="" sizes="(max-aspect-ratio: 1/1) 100vw, 90vw" priority class="photo" />
   <div class="wrap content">
+    <p class="place"><span class="sr">XTRA BBF Premium, </span>{site.get('hero_label') ?? 'LA MARSA · TUNISIE'}</p>
     <h1>{site.get('hero_title') ?? 'La performance a une nouvelle adresse.'}</h1>
-    <p class="lead">{site.get('hero_text')}</p>
-    <div class="actions">
-      <a class="btn btn-gold" href="#demande" data-open-lead="hero">{site.cta}</a>
-      <a class="btn btn-line" href="#le-club">{t.hero.explore}</a>
+    <div class="foot">
+      <p class="lead">{site.get('hero_text')}</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#demande" data-open-lead="hero">{site.cta}</a>
+        <a class="btn btn-line" href="#le-club">{t.hero.explore}</a>
+      </div>
     </div>
   </div>
-  <p class="corner"><b>{site.get('hero_label') ?? 'LA MARSA · TUNISIE'}</b>{!custom && <span class="note">{t.common.illustration}</span>}</p>
+  <p class="corner"><ImageLabel t={t} kind={imageKind(src)} /></p>
 </section>
 
 <style>
@@ -30,44 +37,55 @@ const custom = site.get('hero_image');
     isolation: isolate;
     display: grid;
     align-items: end;
-    min-height: clamp(560px, 100svh, 1240px);
+    min-height: clamp(600px, 100svh, 1080px);
     background: var(--ink);
     overflow: clip;
   }
+  /* The photo keeps to the right and dissolves into the page, so the headline has the dark to itself. */
   .hero :global(.photo img) {
     position: absolute;
     z-index: -2;
-    /* Below the menu, so that no link ever crosses the face. */
-    inset: var(--header) 0 0;
-    width: 100%;
-    height: calc(100% - var(--header));
+    inset: 0 0 0 auto;
+    width: 84%;
+    height: 100%;
     object-fit: cover;
-    object-position: 60% 4%;
+    object-position: 60% 22%;
   }
-  /* Light enough to leave the photo as it is, dark enough where the menu and the text sit. */
   .hero::before {
     content: '';
     position: absolute;
     z-index: -1;
     inset: 0;
     background:
-      linear-gradient(to top, rgb(16 17 19 / 0.72), transparent 40%),
-      linear-gradient(to right, rgb(16 17 19 / 0.72), rgb(16 17 19 / 0.4) 38%, transparent 62%);
+      linear-gradient(to bottom, rgb(16 17 19 / 0.7), transparent 18%),
+      linear-gradient(to top, rgb(16 17 19 / 0.94), rgb(16 17 19 / 0.5) 26%, transparent 56%),
+      linear-gradient(to right, var(--ink) 16%, rgb(16 17 19 / 0.72) 36%, transparent 62%);
   }
   .content {
-    padding-block: calc(var(--header) + 24px) clamp(32px, 7vh, 88px);
+    padding-block: calc(var(--header) + 32px) clamp(36px, 6.5vh, 72px);
+  }
+  .place {
+    margin-block-end: clamp(14px, 2.4vh, 26px);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--gold);
   }
   h1 {
-    max-width: 8.6em;
-    font-stretch: 118%;
-    font-size: clamp(2.5rem, min(5.3vw, 11.4vh), 5.75rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
+    max-width: 9.4em;
+    font-size: clamp(2.75rem, min(7.2vw, 13.5vh), 7.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.028em;
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: minmax(0, 40ch) auto;
+    justify-content: start;
+    align-items: end;
+    gap: 24px clamp(32px, 5vw, 88px);
+    margin-block-start: clamp(24px, 4.4vh, 48px);
   }
   .lead {
-    max-width: min(46ch, 42vw);
-    margin-block: clamp(16px, 2.6vh, 28px) clamp(20px, 3.4vh, 36px);
     color: var(--ivory);
   }
   .actions {
@@ -75,61 +93,46 @@ const custom = site.get('hero_image');
     flex-wrap: wrap;
     gap: 12px;
   }
-  .actions .btn-line {
-    background: rgb(16 17 19 / 0.55);
-  }
   .corner {
     position: absolute;
-    inset-block-end: clamp(32px, 7vh, 88px);
+    inset-block-start: calc(var(--header) + 12px);
     inset-inline-end: var(--side);
-    display: grid;
-    justify-items: end;
-    gap: 2px;
-  }
-  .corner b {
-    font-weight: 700;
-    font-size: 0.9375rem;
-  }
-  .corner .note {
-    color: var(--ivory);
+    --muted: var(--ivory);
   }
 
+  @media (max-width: 1080px) {
+    .foot {
+      grid-template-columns: minmax(0, 46ch);
+    }
+  }
   @media (max-aspect-ratio: 1/1) {
     .hero {
-      grid-template-rows: 1fr auto;
+      min-height: min(100svh, 860px);
     }
     .hero :global(.photo img) {
-      inset-block-start: 0;
-      height: 100%;
-      object-position: 60% 0;
+      width: 100%;
+      height: 74%;
+      object-position: 50% 0;
     }
     .hero::before {
       background:
-        linear-gradient(to bottom, rgb(16 17 19 / 0.7), transparent 150px),
-        linear-gradient(to top, rgb(16 17 19 / 0.96) 22%, rgb(16 17 19 / 0.62) 48%, transparent 68%);
+        linear-gradient(to bottom, rgb(16 17 19 / 0.72), transparent 130px),
+        linear-gradient(to top, var(--ink) 30%, rgb(16 17 19 / 0.78) 48%, transparent 72%);
     }
     .content {
-      padding-block: calc(var(--header) + 36svh) 20px;
-      align-self: end;
+      padding-block: calc(var(--header) + 27svh) 28px;
     }
     h1 {
-      font-size: clamp(2.375rem, 10.4vw, 5.5rem);
-    }
-    .lead {
-      max-width: 44ch;
-    }
-    .corner {
-      position: relative;
-      inset: auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      padding: 0 var(--gutter) 22px;
+      font-size: clamp(2.625rem, 11.6vw, 6rem);
     }
   }
   @media (max-width: 560px) {
     .actions {
       display: grid;
+    }
+    .foot {
+      gap: 20px;
+      margin-block-start: 18px;
     }
   }
 </style>

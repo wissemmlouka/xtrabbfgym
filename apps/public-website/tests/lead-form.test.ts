@@ -14,7 +14,12 @@ const HTML = `
     <input name="consent" type="checkbox" /><p data-error="consent"></p>
     <p data-error="form"></p><button type="submit">Envoyer</button>
   </form>
-  <div data-lead-done tabindex="-1" hidden><p data-title="Merci {name}."></p></div>
+  <div data-lead-done tabindex="-1" hidden>
+    <p data-title="Merci {name}."></p>
+    <p data-sample-title="C’est noté, {name}."></p>
+    <dl data-sample data-phone="Téléphone" data-objective="Objectif" data-duration="Durée"></dl>
+    <button data-restart></button>
+  </div>
 </div>`;
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -56,7 +61,13 @@ describe('lead form', () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect($('[data-lead-done]').hidden).toBe(false);
     expect($('[data-title]').textContent).toBe('Rien n’a été envoyé');
+    expect($('[data-sample-title]').textContent).toBe('C’est noté, Amira.');
+    expect($('[data-sample]').textContent).toBe('Téléphone : 20 123 456');
     expect(track).not.toHaveBeenCalledWith('generate_lead', expect.anything(), expect.anything());
+
+    $('[data-restart]').click();
+    expect($('[data-lead-done]').hidden).toBe(true);
+    expect($<HTMLFormElement>('form').hidden).toBe(false);
   });
 
   it('thanks the visitor and records the conversion only once the API has saved the lead', async () => {

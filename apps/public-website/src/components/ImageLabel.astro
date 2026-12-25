@@ -1,0 +1,40 @@
+---
+import type { Dictionary } from '../i18n';
+import type { ImageKind } from '../lib/images';
+
+interface Props {
+  t: Dictionary;
+  kind: ImageKind;
+  /** Several pictures under one label. */
+  plural?: boolean;
+}
+const { t, kind, plural = false } = Astro.props;
+---
+
+{kind !== 'club' && <span class:list={['image-label', kind]}>{plural ? t.imageKinds[kind] : t.imageKind[kind]}</span>}
+
+<style>
+  .image-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* One mark per kind: an outline for stock photographs, gold for the project, plain for the first club. */
+  .image-label::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: 1px solid currentColor;
+  }
+  .project::before {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .origin::before {
+    background: currentColor;
+  }
+</style>

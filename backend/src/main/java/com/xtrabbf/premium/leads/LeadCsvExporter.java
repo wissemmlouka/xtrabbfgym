@@ -26,7 +26,7 @@ class LeadCsvExporter {
             "Contacté", LeadStatus.INTERESTED, "Intéressé", LeadStatus.VISIT_BOOKED, "Visite prévue",
             LeadStatus.CONVERTED, "Converti", LeadStatus.LOST, "Perdu");
     private static final Map<FitnessObjective, String> OBJECTIVE = Map.of(FitnessObjective.MUSCLE_GAIN,
-            "Prise de muscle", FitnessObjective.WEIGHT_LOSS, "Perte de poids", FitnessObjective.ENDURANCE,
+            "Prise de muscle", FitnessObjective.STRENGTH, "Force", FitnessObjective.WEIGHT_LOSS, "Perte de poids", FitnessObjective.ENDURANCE,
             "Cardio et endurance", FitnessObjective.FITNESS, "Remise en forme", FitnessObjective.WELLBEING,
             "Bien-être général", FitnessObjective.OTHER, "Autre");
     private static final Map<MembershipDuration, String> DURATION = Map.of(MembershipDuration.ONE_MONTH, "1 mois",

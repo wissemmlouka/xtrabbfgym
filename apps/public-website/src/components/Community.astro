@@ -1,6 +1,8 @@
 ---
+import { communityImages } from '../content/assets';
 import type { Dictionary } from '../i18n';
 import type { Site } from '../lib/site';
+import ImageLabel from './ImageLabel.astro';
 
 interface Props {
   t: Dictionary;
@@ -10,16 +12,19 @@ const { t, site } = Astro.props;
 /** The club's own films, taken from its current website. Shown only while the two facts they rest on may be shown. */
 const since = site.get('club_since');
 const place = site.get('first_club_place');
-const videos = Object.entries(t.community.videos);
+const videos = communityImages.map((file) => [file, t.community.videos[file]] as const);
 ---
 
 {
   since && place && (
     <section class="section community" id="communaute" data-section>
-      <div class="wrap">
+      <div class="wrap layout">
         <header>
           <h2 class="title">{t.community.title}</h2>
           <p class="lead">{t.community.text(since, place)}</p>
+          <p class="label">
+            <ImageLabel t={t} kind="origin" plural />
+          </p>
         </header>
         <ul>
           {videos.map(([file, label]) => (
@@ -42,19 +47,25 @@ const videos = Object.entries(t.community.videos);
 
 <style>
   .community {
-    background: var(--graphite);
+    background: var(--ink);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 40px clamp(32px, 5vw, 88px);
+  }
+  .title {
+    font-size: clamp(2.5rem, 5vw, 5.25rem);
   }
   header {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: 20px 6%;
-    align-items: end;
-    margin-block-end: clamp(32px, 4vw, 64px);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
   ul {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(10px, 1.4vw, 22px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 1.4vw, 22px);
   }
   button {
     position: relative;
@@ -105,13 +116,25 @@ const videos = Object.entries(t.community.videos);
     margin-block-start: 12px;
     font-weight: 600;
   }
-  @media (max-width: 860px) {
-    header {
+  @media (min-width: 1001px) {
+    .label {
+      margin-block-start: auto;
+      padding-block-end: 40px;
+    }
+  }
+  @media (max-width: 1000px) {
+    .layout {
       grid-template-columns: minmax(0, 1fr);
     }
-    ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 22px;
+  }
+  @media (max-width: 520px) {
+    svg,
+    button:global(.playing) svg {
+      inset-block-end: 6px;
+      inset-inline-start: 6px;
+      width: 44px;
+      height: 44px;
+      padding: 13px;
     }
   }
 </style>

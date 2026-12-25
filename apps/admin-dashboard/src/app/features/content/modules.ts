@@ -39,7 +39,7 @@ export interface ContentModule {
 }
 
 const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-const CATEGORIES: Record<string, string> = { STRENGTH: 'Force', CARDIO: 'Cardio', GROUP: 'Cours collectif', MOBILITY: 'Mobilité' };
+const CATEGORIES: Record<string, string> = { STRENGTH: 'Force', CARDIO: 'Cardio', GROUP: 'Cours collectif', TARGETED: 'Ciblé', MOBILITY: 'Mobilité' };
 const AVAILABILITY: Record<string, string> = { TO_CONFIRM: 'À confirmer', AVAILABLE: 'Disponible', COMING_SOON: 'Bientôt' };
 const SESSION: Record<string, string> = { OPEN: 'Places disponibles', FULL: 'Complet', CANCELLED: 'Annulé' };
 const join = (...parts: unknown[]) => parts.filter(Boolean).join(', ');

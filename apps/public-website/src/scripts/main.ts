@@ -47,48 +47,70 @@ $$('a[data-open-lead]').forEach((a) =>
   }),
 );
 
-/* Goals: the strip under the pointer, or holding the focus, opens */
-const strips = $$('[data-strips] > article');
-for (const strip of strips) {
-  const open = () => strips.forEach((s) => s.classList.toggle('open', s === strip));
-  strip.addEventListener('pointerenter', open);
-  strip.addEventListener('focusin', open);
+/* Goals: one is always open */
+const goals = $$('[data-goals] > article');
+for (const goal of goals) {
+  $('button', goal)!.addEventListener('click', () => {
+    for (const other of goals) {
+      other.classList.toggle('open', other === goal);
+      $('button', other)!.setAttribute('aria-expanded', String(other === goal));
+    }
+  });
 }
 
-/* Activities: filters, and arrows for the row of pictures */
+/* Activities: by family, or by the goal chosen above */
 const activities = $('[data-activities]');
 if (activities) {
   const rows = $$('[data-activity]', activities);
-  const rail = $('[data-rail]', activities);
   const status = $('[data-filter-status]', activities)!;
-  const arrows = $$<HTMLButtonElement>('[data-rail-step]', activities);
-  const updateArrows = () => {
-    if (!rail) return;
-    const [back, forward] = arrows;
-    const position = Math.abs(rail.scrollLeft);
-    back!.disabled = position < 8;
-    forward!.disabled = position > rail.scrollWidth - rail.clientWidth - 8;
-  };
   const filters = $$<HTMLButtonElement>('[data-filter]', activities);
-  filters.forEach((b) =>
-    b.addEventListener('click', () => {
-      filters.forEach((f) => f.setAttribute('aria-pressed', String(f === b)));
-      rows.forEach((r) => (r.hidden = Boolean(b.dataset.filter) && r.dataset.category !== b.dataset.filter));
+  const goalBar = $('[data-goal-filter]', activities);
+  const show = (keep: (row: HTMLElement) => boolean, pressed: string | null, goal = '') => {
+    const apply = () => {
+      filters.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.filter === pressed)));
+      rows.forEach((r) => (r.hidden = !keep(r)));
+      if (goalBar) {
+        goalBar.hidden = !goal;
+        $('[data-goal-name]', goalBar)!.textContent = goal;
+      }
       const visible = rows.filter((r) => !r.hidden).length;
       status.textContent = visible > 1 ? status.dataset.many!.replace('9', String(visible)) : status.dataset.one!;
-      rail?.scrollTo({ left: 0, behavior: 'instant' });
-      updateArrows();
-    }),
+      $('[data-rail]', activities)?.scrollTo({ left: 0, behavior: 'instant' });
+      updateScrollers();
+    };
+    apply();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      rows.filter((r) => !r.hidden).forEach((r, i) => r.animate({ opacity: [0, 1], translate: ['0 14px', '0 0'] }, { duration: 420, delay: i * 35, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards' }));
+    }
+  };
+  const showFamily = (family: string) => show((r) => !family || r.dataset.category === family, family);
+  filters.forEach((b) => b.addEventListener('click', () => showFamily(b.dataset.filter!)));
+  $('[data-goal-clear]', activities)?.addEventListener('click', () => {
+    showFamily('');
+    filters[0]?.focus();
+  });
+  $$('[data-show-goal]').forEach((a) =>
+    a.addEventListener('click', () => show((r) => r.dataset.objectives!.split(' ').includes(a.dataset.showGoal!), null, a.dataset.goalName)),
   );
-  arrows.forEach((b) =>
-    b.addEventListener('click', () => {
-      const direction = Number(b.dataset.railStep) * (document.documentElement.dir === 'rtl' ? -1 : 1);
-      rail!.scrollBy({ left: direction * rail!.clientWidth * 0.75, behavior: 'smooth' });
-    }),
-  );
-  rail?.addEventListener('scroll', updateArrows, { passive: true });
-  updateArrows();
 }
+
+/* Rows that slide on a small screen can be reached and moved with the keyboard, only while they do slide */
+function updateScrollers() {
+  $$('[data-scroller]').forEach((s) => (s.scrollWidth > s.clientWidth + 1 ? (s.tabIndex = 0) : s.removeAttribute('tabindex')));
+}
+addEventListener('resize', updateScrollers, { passive: true });
+updateScrollers();
+
+/* Membership length: the choice is repeated in words and carried into both forms */
+const durations = $<HTMLFormElement>('[data-durations]');
+durations?.addEventListener('change', (e) => {
+  const input = e.target as HTMLInputElement;
+  const status = $('[data-duration-status]', durations)!;
+  status.textContent = status.dataset.chosen!.replace('{duration}', input.dataset.label!);
+  $('[data-open-lead]', durations)!.dataset.duration = input.value;
+  $$<HTMLSelectElement>('select[name=preferredMembershipDuration]').forEach((s) => (s.value = input.value));
+});
+durations?.addEventListener('submit', (e) => e.preventDefault());
 
 /* The club's films: short silent loops, fetched when they come near the screen and stopped when they leave it */
 const films = $$<HTMLButtonElement>('button[data-video]');

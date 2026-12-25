@@ -28,7 +28,7 @@ export interface Page<T> {
 }
 
 export type LeadStatus = 'NEW' | 'CONTACTED' | 'INTERESTED' | 'VISIT_BOOKED' | 'CONVERTED' | 'LOST';
-export type FitnessObjective = 'MUSCLE_GAIN' | 'WEIGHT_LOSS' | 'ENDURANCE' | 'FITNESS' | 'WELLBEING' | 'OTHER';
+export type FitnessObjective = 'MUSCLE_GAIN' | 'STRENGTH' | 'WEIGHT_LOSS' | 'ENDURANCE' | 'FITNESS' | 'WELLBEING' | 'OTHER';
 export type MembershipDuration = 'ONE_MONTH' | 'THREE_MONTHS' | 'SIX_MONTHS' | 'TWELVE_MONTHS' | 'UNDECIDED';
 export type RequestType = 'LAUNCH_OFFER' | 'VISIT' | 'MEMBERSHIP';
 export type ActivityType =

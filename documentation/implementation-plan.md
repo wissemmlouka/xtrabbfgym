@@ -14,7 +14,7 @@ Written after inspecting the repository and https://xtrabbfpremium.com/, then ke
 - **Lead handling rules**: French messages, Tunisian phone formats, honeypot, consent, no confirmation before the lead is stored.
 - **The first version itself**, moved unchanged to `legacy/preinscription-demo`.
 
-The club's logo and the images of its first club come from its current website. See [photos.md](photos.md).
+The club's logo and the images of its first club come from its current website. See [assets-sources.md](assets-sources.md).
 
 ## What was created
 

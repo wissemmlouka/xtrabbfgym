@@ -14,25 +14,40 @@
   descent-override: 23%;
 }
 
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/bodoni-moda.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 98%;
+}
+
 :root {
   --ink: #101113;
   --graphite: #191a1c;
   --card: #222321;
-  --gold: #d9ae4e; /* sampled from the club's logo */
-  --gold-light: #ecc468;
-  --gold-deep: #765406; /* gold for text on ivory: 5.9:1 */
+  --gold: #c4a36b;
+  --gold-light: #d6ba88;
+  --gold-deep: #75592a; /* gold for text on ivory: 5.7:1 */
   --ivory: #f1eee7;
   --grey: #9a9a95;
   --grey-deep: #5b5a55; /* grey for text on ivory */
 
+  /* A high-contrast serif speaks for the club, a wide grotesque does the work. */
+  --display: 'Bodoni Moda', 'Bodoni Fallback', serif;
+  --display-cut: 'opsz' 26; /* the finest cut has hairlines that vanish on ordinary screens */
   --sans: 'Mona Sans', 'Mona Fallback', system-ui, sans-serif;
 
   --gutter: clamp(20px, 5vw, 88px);
-  --section: clamp(84px, 10vw, 168px);
-  --max: 1520px;
+  --section: clamp(80px, 9.5vw, 152px);
+  --max: 1400px;
   /* Distance from the edge of the screen to the text column, for what bleeds or sits outside .wrap. */
   --side: max(var(--gutter), calc((100vw - var(--max)) / 2));
-  --header: 84px;
+  --header: 80px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* Swapped by .light */
@@ -114,18 +129,19 @@ dl {
 h1,
 h2,
 h3 {
-  font-weight: 800;
+  font-family: var(--display);
+  font-variation-settings: var(--display-cut);
+  font-weight: 500;
   text-wrap: balance;
 }
 .title {
-  font-stretch: 118%;
-  font-size: clamp(2.25rem, 5vw, 5rem);
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.5rem, 5.4vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
 }
 .lead {
-  font-size: clamp(1.125rem, 1.35vw, 1.3125rem);
-  line-height: 1.5;
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.55;
   color: var(--soft);
   text-wrap: pretty;
 }
@@ -150,9 +166,8 @@ h3 {
   min-height: 56px;
   padding: 14px 28px;
   border: 1px solid transparent;
-  font-weight: 700;
-  font-stretch: 106%;
-  font-size: 1.0625rem;
+  font-weight: 600;
+  font-size: 1rem;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -166,6 +181,14 @@ h3 {
 }
 .btn-gold:hover {
   background: var(--gold-light);
+}
+/* On ivory the main action is dark: gold on ivory would not stand out. */
+.light .btn-gold {
+  background: var(--ink);
+  color: var(--ivory);
+}
+.light .btn-gold:hover {
+  background: #34352f;
 }
 .btn-line {
   border-color: color-mix(in srgb, var(--fg) 45%, transparent);
@@ -182,10 +205,10 @@ h3 {
 .link {
   display: inline-block;
   padding-block: 6px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 7px;
   transition: text-underline-offset 0.25s var(--ease);
 }
