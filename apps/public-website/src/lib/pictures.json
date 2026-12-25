@@ -1,5 +1,6 @@
 {
   "hero": {
+    "v": "9a9eecfb",
     "widths": [
       480,
       800,
@@ -9,9 +10,10 @@
     ],
     "width": 2000,
     "height": 1333,
-    "preview": "UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAA0APxFysFAsJqSisAgBgCIJZwAATvwV3FjzRP+rZpwA/sxiJ2hhNcGKHE2+sdFDkhJWKuMItovPIpBdPwQBeqPLifk8ZeAAAA=="
+    "preview": "UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAA0APxFysFAsJqSisAgBgCIJZwAATvwX91fhg/2v/cAA/sxiJ2pIIyzL4Fcyu0A7VkDGZxOolgshb8KPTBQmDgOnTQngMvAAAA=="
   },
   "hero-portrait": {
+    "v": "7b0ac2a8",
     "widths": [
       320,
       480,
@@ -20,9 +22,171 @@
     ],
     "width": 960,
     "height": 1391,
-    "preview": "UklGRpoAAABXRUJQVlA4II4AAABQBQCdASoUAB0APxF8slQsJ6QjKAqpgCIJYwC7AA2PnIxLTcSSJoEPDfiPebyuJHbfQoAA/qoCk+9WnMstaeSvXXUra9QcG1Pp5AnfgaYrlS59Am8C8uVF4xCF1FO4DDX1c9TSwtvE8qepwBniUJlhZbX/zcEKG2dBURDN12xWGVg5XhGh1O36FwHiAAAA"
+    "preview": "UklGRpoAAABXRUJQVlA4II4AAACQBQCdASoUAB0APxF6slQsJyQjKAqpgCIJYwC7ABBZNwa2dkaXmqyiHxM+4b6IiZpMEbV5gAD+qgKT71acXj3XfOqSq2vUHBtT6fZNCf4XxrI/LRLDm3uPpvjMar6RfumwSFRTPx/fOcTeiZY6aR4vYU2f3fT08wrKLwS9US4M1ygU3HkMkiTcYEcOYwAA"
+  },
+  "hero-squat": {
+    "v": "e5d9d4e2",
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "width": 2000,
+    "height": 1155,
+    "preview": "UklGRkgAAABXRUJQVlA4IDwAAAAwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJaQAAW+udYgTAAP7rzovOlhPhD7X4kfp8yg6I7X5Si7lDgAA="
+  },
+  "hero-squat-portrait": {
+    "v": "edf14f96",
+    "widths": [
+      320,
+      480,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1247,
+    "preview": "UklGRnwAAABXRUJQVlA4IHAAAACQBACdASoUABoAPwVwrVArpqQisAwBcCCJZwAAW+ll/RWmbB1pQvYx8/PVhgAA/uMwwco6MsXm9aVMWxSCsHrkuEHeK333maUvl6ESsXK1oXiTa2NjRYpHkGxy3drTYbIFB8lAvUKpZtmF3pseAAAA"
+  },
+  "hero-souleve": {
+    "v": "b5eb6846",
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "width": 2000,
+    "height": 1328,
+    "preview": "UklGRlQAAABXRUJQVlA4IEgAAABQAwCdASoUAA0APxFysFAsJqSisAgBgCIJZwAAg/k7rPuA4AD+7reJRwC5C6PH6vBQMfwprA60PG4l2/QJa54S8T/LKW/4AAA="
+  },
+  "hero-souleve-portrait": {
+    "v": "0014b39c",
+    "widths": [
+      320,
+      480,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1386,
+    "preview": "UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoUAB0APwFkqlArJSOit/qoAWAgCWUAyrQh39ZAij+LWQjFtzu1AAD+7nW6qst8B85vHv1m8DOTsjhzH1Qg4FR9sSq/d4dr84R4hGeVcTAGNbhDiPfwvwhTGfKymXDkZEYZsTYjet8Af4/GVh7SQZAA"
+  },
+  "hero-rameur": {
+    "v": "c8f09ec7",
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "width": 2000,
+    "height": 1333,
+    "preview": "UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoUAA0APxFysFAsJqSisAgBgCIJZ2R5AD3k7b0AAP7uhX8e42MvmBDaNb6uYwVmNoRmSgG6ktvQAA=="
+  },
+  "hero-rameur-portrait": {
+    "v": "0700d2b0",
+    "widths": [
+      320,
+      480,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1363,
+    "preview": "UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoUABwAPxF8tVOsJ6UiqAqpgCIJZ2QzWSaJ2Zlbcw2a4+FlEAD+7zJPzA6JOQ7+v7M8IMKiPm74KHcE98vH+KLK1G/vJ85nxP1WfQiMnhd2ei1gjUsgjlX6PHsGVrAMAAA="
+  },
+  "hero-cordes": {
+    "v": "f8c03392",
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "width": 2000,
+    "height": 1328,
+    "preview": "UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoUAA0APxFysVAsJqSisAgBgCIJZwDKACHcyba11rwmAAD+69hr4z4M7jAIPiYDZ9jEtuiFkXKvLXX1XwzwAxz/Fxqedo15IC2AAA=="
+  },
+  "hero-cordes-portrait": {
+    "v": "1962e389",
+    "widths": [
+      320,
+      480,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1396,
+    "preview": "UklGRoYAAABXRUJQVlA4IHoAAADQBACdASoUAB0APwluqFArpqOisAwBcCEJZwAAW+uG152bFPKowLAniPkADObbaAD+7nlQ9ArfO/neu8w+hE4W6v5HcIJPN3VQO8nsfoYDDg2r/wjm52oBwopcG2sSSWyqRHyB8Iy738VUQsue7YQB9LQ2T8FTQwAAAA=="
+  },
+  "club-debuts": {
+    "v": "6ab3c2ea",
+    "widths": [
+      320,
+      480,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1203,
+    "preview": "UklGRn4AAABXRUJQVlA4IHIAAABwBQCdASoUABkAPvluqVAqpyQit/qoAVAfCWcAy6Qh6XSZ9Qp+4dfSwSVQEu4rTHB8NywAAP7w0E1EA5DKV3J9CoOz4kiiFFthAr3Bja27CiwrghDgMTA/xbNSQWKH9VceudWgP0YqhzBxxkYD6U0dgAA="
+  },
+  "espace-plateau": {
+    "v": "d3ed5a56",
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "width": 2000,
+    "height": 1121,
+    "preview": "UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJYwCdABTEWwoTs0RpgwAA/rpUoSNdlDcZoXDkT9HgqnEQo9B39ocZlZae2U2hg9mozlAUqGfLa6lGNnWn6X5yT/nhRMwh+E6X3C0NbgAAAA=="
+  },
+  "espace-vestiaires": {
+    "v": "f69f0d73",
+    "widths": [
+      320,
+      480,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1201,
+    "preview": "UklGRqYAAABXRUJQVlA4IJoAAACwBQCdASoUABkAPxF8tFOsJ6SiqAqpgCIJZACdOUFSYAxQ7vayUn3HJWaLCrhz06zxnC/bMAAAyx7OebQgTEyuQmz7mfp4WP697gHOndh8rRJYTYKPu7x91nbe5wssAnWSFIxPFawlNCfdApTj4fbmShBaL7fVPwASItZdFGoKS82nMRH4jdZJmc4ZY584oPil7IcX+3KWt4AA"
+  },
+  "espace-douches": {
+    "v": "7b619482",
+    "widths": [
+      320,
+      480,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1200,
+    "preview": "UklGRqwAAABXRUJQVlA4IKAAAAAQBQCdASoUABkAPxF+s1QsKCQjKAqpgCIJYwC06BGaoX2cyT3y4oL7xKBHcUaQx60AAP7QXZbAhIO1p3VS2dwOzvo3SPfMfdPJeXVs3pxY0hDt7pOIhVKI/zxb2IvvT4VwY2LnBkNUO7J7AgV/AQSG9WC82gobRMqNDazJqNGL8HNgb+eg9MwU7T5aIGrhXdv/D+NgA0Eb4aCavH0Ep1AA"
+  },
+  "espace-vasques": {
+    "v": "d33e9a67",
+    "widths": [
+      320,
+      480,
+      720,
+      960
+    ],
+    "width": 960,
+    "height": 1167,
+    "preview": "UklGRogAAABXRUJQVlA4IHwAAADwBACdASoUABgAPxF6tlOsJ6UiqAqpgCIJZQC/7BEcysB9e84m7FzZQkM82jARBqAA/tuFGZ7AiUcf811fOWXwMnNgs5kiM+plViBMCqFQ1hbOAk1stl/kwcEsaAQg+FTtQiVeRBU3rYPAYnLbWqm1y0T6NA5QXgwkAAAA"
   },
   "premiere-fois": {
+    "v": "8ceb243b",
     "widths": [
       320,
       480,
@@ -34,6 +198,7 @@
     "preview": "UklGRqgAAABXRUJQVlA4IJwAAACwBACdASoUABoAPwlwqVArpqOisAwBcCEJQBcVBDeBeZMGecuxV48yNptODcQAAP7wxvh3CkISAGsHxPsYhfZrx9xDilB6BJVleDESrWxgpO9E7TJMOq31eFKOWZbnon4GKZCm9tKxHi/mvtYSHnmcYhYo333WtkhWAhgvyvl60HdAXgFNEgyuYibhgZc+X8Me5eJGIkwrU4neYAA="
   },
   "final": {
+    "v": "15355b5b",
     "widths": [
       480,
       800,
@@ -45,6 +210,7 @@
     "preview": "UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoUAA0APxFysFAsJqSisAgBgCIJZwAASoqZJB2QAP7o8RnGs+xWuJHYjwGtj/y2RQ51zFPA46P8AA=="
   },
   "materiel-halteres": {
+    "v": "1d453ab5",
     "widths": [
       320,
       480,
@@ -56,6 +222,7 @@
     "preview": "UklGRmIAAABXRUJQVlA4IFYAAABwAwCdASoUABkAPxF+tlWsJ6SjKAgBgCIJZwAAL5hYw5jTVwAA/u5/LUQco35jxeHpVw7tAfRiDwtXwymkOvf4u2GkW5Oo/+jeBWxRljqIhNsaoQAAAA=="
   },
   "materiel-barres": {
+    "v": "1a0ab098",
     "widths": [
       480,
       800,
@@ -67,6 +234,7 @@
     "preview": "UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoUAA0APxFysFAsJqSisAgBgCIJZwAARRKihTfVwAD+6dfE2OB0WXSvThiH5KjsKa/S1zzQyCollA3Rb8cL1icRwusAAA=="
   },
   "materiel-bancs": {
+    "v": "909216bc",
     "widths": [
       480,
       800,
@@ -78,6 +246,7 @@
     "preview": "UklGRloAAABXRUJQVlA4IE4AAABwAwCdASoUAA0APxFysFCsJqSisAgBgCIJZwAAUXyqgt6OiAAA/uv/Fw5V8gPgLWj5IYu2EEPB75YI+jlYdMHvdwCzFPkkf3+BhQlQKAA="
   },
   "materiel-machines": {
+    "v": "a9928a23",
     "widths": [
       320,
       480,
@@ -89,6 +258,7 @@
     "preview": "UklGRmoAAABXRUJQVlA4IF4AAAAQBQCdASoUABsAPwVqrlArpiQisAwBcCCJZwAAXBuCh8EfsaNBEQXpGhiuGs6fhsEAAP7r3atJwCb1dn8zwiniqSR9Guz2NYY1HakldmS2BV6c8yHB5iJctlJLZoAA"
   },
   "materiel-cardio": {
+    "v": "696f3140",
     "widths": [
       480,
       800,
@@ -100,6 +270,7 @@
     "preview": "UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAA0APxFysVAsJqSisAgBgCIJZwDA3BjZ5gxVFM1AAAD+40s+VyvJ0iDKvI75khj5qAL695up4WO5kianwz9IIjcvoQAA"
   },
   "materiel-fonctionnel": {
+    "v": "35ebd8ff",
     "widths": [
       320,
       480,
@@ -111,6 +282,7 @@
     "preview": "UklGRpgAAABXRUJQVlA4IIwAAADQBACdASoUABkAPxGAuFWsKCUjKAgBgCIJZwDL4BEy1DB9iK4x9P11ppE5qJR2gAD+7A+VSiLriQ5qg5sqNUgb6Os/gLVy5ZiOD/JJ3AdpgSS7OCyNk2buJdwzmhrythSO6z6WqUaWSGygxxckJ/yrAshOPmDDcy9TfPYqvxWAwvviQO/tRNQCYroAAA=="
   },
   "objectif-muscle": {
+    "v": "f8011c39",
     "widths": [
       320,
       480,
@@ -122,6 +294,7 @@
     "preview": "UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASoUABkAPxF+tlWsJ6SjKAgBgCIJZgDGfYyecFRC4zLe9IWZHkUu49amq9vfMAD+buJQXw8DDdp8LfzNkQUZ6hTOQoGabSc+1ZxOttFpcsP745kk+va8/1bjd2TdoQuCY6Ax9Zis/vODWKrp4hfGg5R3x38yqTl781lPrpUt2PRgN1AX5HQg4xrnieDEtY5oWqkH069X30egaBs4tNzjVdoh9dRQNAOJgwAAAA=="
   },
   "objectif-force": {
+    "v": "368a9139",
     "widths": [
       320,
       480,
@@ -133,6 +306,7 @@
     "preview": "UklGRpgAAABXRUJQVlA4IIwAAADwBACdASoUABgAPxF4sVKsJyQiqA1RgCIJZQDJEBEGrGdCDBPi5pTK84lRDP+WxMAA/uNmfZu8waKFUTXsrjCpVpSWhZF6R3CThSaPG6Qv+dv+A8avl3jrB11R3NDlxu1OZf3nCnrB23NOZyVPqiX8QcX6No6CiMGhbsO7wd5MZB2n+n9UMs5q1KYAAA=="
   },
   "objectif-poids": {
+    "v": "634a742d",
     "widths": [
       320,
       480,
@@ -144,6 +318,7 @@
     "preview": "UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoUABkAPxF6sVIsJ6SisBgIAYAiCWUAygAWiTVic9H0pypO2vDaQAD+7oV/OWjisZLNAz5xGUI9wFFLK5kqZ3atng7LBk1+AQvFQ5IXbhPC+EgYNkeaUQ9ytUaWEiYCnL7hV95byS00NoNODwAAAA=="
   },
   "objectif-endurance": {
+    "v": "6f129e27",
     "widths": [
       320,
       480,
@@ -155,6 +330,7 @@
     "preview": "UklGRnoAAABXRUJQVlA4IG4AAACwBACdASoUABkAPxFwsVAsJiSisBgMAYAiCWcAAC51TLF+AbwepLK1h0YxxMQ4AP7ukBL9xfby3eiPbS3GaNol1WjpuwQljZtMozKqyGx06hLCSUREVrMXr3Q2LfSi1mc1a9RTfX+wWBgd5eAAAA=="
   },
   "objectif-forme": {
+    "v": "a603d4eb",
     "widths": [
       320,
       480,
@@ -166,6 +342,7 @@
     "preview": "UklGRtoAAABXRUJQVlA4IM4AAAAwBQCdASoUABkAPxGAt1WsJ6UjKAgBgCIJZQC06YyeTl7UnY6smJOF/rW+63/QWOh8iAD+wAje2ByW8QN+nAyLeVs8pxFSnegAGEr0NZPwEZih56E177Rqa4F55Szdb59US4Hr8Li2LlocMIl1UNJCS3+U7BeM8EUdnX14syQE8+YiPJ4kMrSXJcvzfFy0OjGWKCa1Pgxdp50VoJvI8OJKW0JvX+zx8U0z2xOB6QGvrnJ46tt67Xvv1EmZPO66/FBQR5ayU2CpsRi5NgAAAA=="
   },
   "objectif-mobilite": {
+    "v": "08333497",
     "widths": [
       320,
       480,
@@ -177,6 +354,7 @@
     "preview": "UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoUABgAPwluqlArpqOisAwBcCEJZQDIICHf48uNJjjcTlaotuwQAAD+8LwtwFPaKHpcJjHx03O4KocPRWuQy3VZ50/u4yTUwjo8Wd5heQxBx9xBRNhlFF1s1YAaY5lVzorKpEvClovzwjLOS4AAAA=="
   },
   "musculation": {
+    "v": "c3dffed8",
     "widths": [
       320,
       480,
@@ -188,6 +366,7 @@
     "preview": "UklGRrgAAABXRUJQVlA4IKwAAAAwBQCdASoUABsAPxF0tFKsJiUisBgIAYAiCWUAAC+hc7aV21TsArb9Ad8MBu+Djt+AAAD+7pOvrS6EFr0XDId8MdRW9T5alYeEAoBAg9wOOU1FDA5sEgwfbLqCDHaLhqP1nKBz40octD/trmTRoLcPqYpzY3kNbCRiDlBlBj315rUR/VIuxyxWKofsyTJPqA4uFwHJmP7AM+7v1J2vvGaDd9www+N3encbYgAA"
   },
   "cardio": {
+    "v": "b8ed3a51",
     "widths": [
       320,
       480,
@@ -199,6 +378,7 @@
     "preview": "UklGRpAAAABXRUJQVlA4IIQAAADQBACdASoUABsAPxF2slGsJySiqA1RgCIJZwAAKdpM9JxaXRo/oipJYPYysxSHAAD7vJZXc+He0FaGoULRQ/agUqWPoioLXLiE5hQqdAW9MWjf1qSij8yygERqtEfpVR9QY4QNxHFJrUjJmqHWtTByRJBFPKHF/NGo/4GRQ61vzMAAAAA="
   },
   "circuit": {
+    "v": "49d240a0",
     "widths": [
       320,
       480,
@@ -210,6 +390,7 @@
     "preview": "UklGRrgAAABXRUJQVlA4IKwAAADwBACdASoUABsAPxGAuFWsKCUjKAgBgCIJQBfJAaEpaCsvxPcNQ4BRYy+WJQaBGAAA/tzyKnwz8wyCKnBhe9PjoJUuBgldPsBXT8J1ddrMdhwaDGF0++iKC3QMaJoFBOFVoZPM+lyQJMN8KaAEilCq1jtj1jvAz0S6kZD7OIyqWDwCHyoUE8eaQK6ek+00+fqBtNCr1BIez2b42ifLPyapWUimr16aNSpQ0oAA"
   },
   "trx": {
+    "v": "923bddf1",
     "widths": [
       320,
       480,
@@ -221,6 +402,7 @@
     "preview": "UklGRnwAAABXRUJQVlA4IHAAAADQBACdASoUABsAPxFusFEsJiSisBgMAYAiCWcAwoAMZqQa0/7+n//YjK3guFY0AAD+3HDnOs5w+BqsERa1Z97GPpH8E7N02OMfpUXSRPebwzbCCQAhH+UzZ5svWlvvcfIYtsjK+MVBhynDXgdg38AA"
   },
   "cardio-mix": {
+    "v": "576bde92",
     "widths": [
       320,
       480,
@@ -232,6 +414,7 @@
     "preview": "UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoUABsAPwFgq1ArJSOit/qoAWAgCWcAAFt4VxXUswAh4XTMqCZ0gAAA/vDDzpZJufstqAKVZGb7tTE8p26A9ba2s4popUrC9r462uas0QyrqjK2gK71gtOwrQnhFGv/QTZm1B9cRFGNyQN6wAAAAA=="
   },
   "caf": {
+    "v": "c1842f9a",
     "widths": [
       320,
       480,
@@ -243,6 +426,7 @@
     "preview": "UklGRmYAAABXRUJQVlA4IFoAAADQBACdASoUABsAPxF0tFKsJiUisBgIAYAiCWcAACrzTJwuDsG3it5BQnaffqFaAAD+gc7YRwAsajrjwId8I7SFoNAWI7e5P0stmkBmYaLZBNORS7RbmqXMAAA="
   },
   "abdos": {
+    "v": "1c1f1e0d",
     "widths": [
       320,
       480,
@@ -254,6 +438,7 @@
     "preview": "UklGRq4AAABXRUJQVlA4IKIAAAAQBQCdASoUABsAPxFyr1AsJqQisAgBgCIJZwDJECIB4KxULQQPBw2TdBwUc9Xz680AAP7kk0hGwF0xBtKPvO0EanpvVc+kdjuX3dqtnNQu5tIXRFvfe2bmq1WejjkaEylFZSbcgFB7UrZuIaoZ6vtziRmMioschPHs9rRZeq/fcgDoUXnD0t2l9sWq15x4g5HiONaJHjAqTBm9zI4udop2AAA="
   },
   "stretching": {
+    "v": "2cda588f",
     "widths": [
       320,
       480,
@@ -264,17 +449,8 @@
     "height": 1278,
     "preview": "UklGRo4AAABXRUJQVlA4IIIAAADwBACdASoUABsAPxF0sFAsJySisAgBgCIJZQDMWCB/WJs/EZMoNx6ehnQJPSDCoXAA9Dh+gIP0AnPmYbQ03eq/lXSUUTKdDrBwiffmquL5uB4tnPENWJ4p8cbeXXdHbYpLWsaA7iURmgzXvGRNRnzUIsjsndrw13sJus3OE3gLPgAA"
   },
-  "club-origine": {
-    "kind": "origin",
-    "widths": [
-      320,
-      480
-    ],
-    "width": 480,
-    "height": 683,
-    "preview": "UklGRvIAAABXRUJQVlA4IOYAAADwBQCdASoUABwAPxF0slKsJqSisBgIAYAiCWoAwOAIHaEGwS0qNhOzEGoD3HeVvphCmLWtHD3EQAD+ooJAy3wj0Z4vaxdIkc1pS/gc/7RZjorinzEHvpp8dmT6evHA8SY/JeX/Q7AMYTV/gwfY9vQEvpXRmhbWe8u6lCL8cxsGYXSd0sOUhGSBcuw8zsGj9oYvLyp4yIta2YsPFiapCcB3TbuG5i8hJT+P6bGAjJaPpvBcHNeJPLNe2j5SC0eU9ViBrSnRX4gyIfP2N5RvOrpxNU46iHOyeQskN8yjpFztEF2brDAwAA=="
-  },
   "projet-facade": {
+    "v": "65687b5b",
     "kind": "project",
     "widths": [
       480,
@@ -284,45 +460,8 @@
     "height": 280,
     "preview": "UklGRmgAAABXRUJQVlA4IFwAAABQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJZQAAHANn0ayiAAD+7qBnODeGbZhMuHsmMJiTSMP/Dauaf8lbkCTY7Atc87J56OXdj/ZSSHElUhgDHSBYM8w0gJAAAA=="
   },
-  "projet-plateau": {
-    "kind": "project",
-    "widths": [
-      480,
-      567
-    ],
-    "width": 567,
-    "height": 404,
-    "preview": "UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoUAA4APxFysFAsJqSisAgBgCIJYwCdB2gAPPV2l7TJ8j6gAP7AOZq/wi1KY3WFMbYGB8jNam6yBPqYPrFqCoZtXEr4uvWRxFFo4vArF0QDFjwrCtR3yKa83ob3e6MmkWRY8cE4Xq3443bEYt3rrfsgAAA="
-  },
-  "projet-accueil": {
-    "kind": "project",
-    "widths": [
-      480,
-      567
-    ],
-    "width": 567,
-    "height": 226,
-    "preview": "UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoUAAgAPxFysFAsJqSisAgBgCIJZQCdABt9dr916Wvw0gAA/uQ/nzlBzC7FSPHKfUwYr6GluIxI6LFG4TGjPLqTdOsUBZMzn0x44FSP52Agym94ERRuAAAA"
-  },
-  "projet-vestiaires": {
-    "kind": "project",
-    "widths": [
-      232
-    ],
-    "width": 232,
-    "height": 118,
-    "preview": "UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoUAAoAPxF2slEsJySisAgBgCIJYwCw7BrZD3vEHjmAAP6/x/Hz+bvClhYu77+khLcSYQfLG+1gBZ2N6IO5P+e5M1oVGs58uXBeS9R3gAA="
-  },
-  "projet-sanitaires": {
-    "kind": "project",
-    "widths": [
-      256
-    ],
-    "width": 256,
-    "height": 124,
-    "preview": "UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoUAAoAPxFysFAsJqSisAgBgCIJQBOmUABf5FHqaKCLjhFUhYAA/p8F4mgy9a1NKpSd0mxVmh0Oeoys45/bvvjCKpKiKL6OAroeDgkhFCT8HENZ5XjqURBUdIsRNAAA"
-  },
   "journal-2026-11-20": {
+    "v": "a22d9c85",
     "kind": "project",
     "widths": [
       320,
@@ -334,6 +473,7 @@
     "preview": "UklGRrgAAABXRUJQVlA4IKwAAADQBACdASoUABkAPxGCuVWsKKWjKAgBgCIJYwDBDy/Ag9saj5bd9t9Mdy1naN+UAAD+7qBqYr/ow4ruKXXvnJJEJkVBjLaOhvRFpExPGvk3uckBgy/XSyZVRDDRyg+Wovap0yrKX8ac0ocGBRl6qWAGO3uVfKA6b+Ie7KKznfJ33cioBPWYC4Gvyl0s1IyhU6hCHDpMNWozSPB6ZipfGIToUWt1EYaAZP8KRIgA"
   },
   "journal-2026-11-25": {
+    "v": "3de227ae",
     "kind": "project",
     "widths": [
       320,
@@ -345,6 +485,7 @@
     "preview": "UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASoUABcAPxF8slQsJ6QjKAqpgCIJQBerO4AIXTQS42hXPv9UNEdjBJc/vg/gAP7aFVW5lgHHLO9K9t+61/Doi9LWrGjQwFB6r4Eac2WTuecSCoswLDw3BDBjyhpEsLYXOIk9EcnUS4nv+lD8zB96+jE4OXY6/DLebjMAh1IwD9UeHSLnw6+mhGAC9OB7+rtVJYmBDuyVqJOd9R3pPnFPbyswAAA="
   },
   "journal-2026-11-26": {
+    "v": "25131631",
     "kind": "project",
     "widths": [
       320,
@@ -356,6 +497,7 @@
     "preview": "UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASoUABkAPxF8tlOsJ6UiqAqpgCIJYwDE2BEzj6VFb2cw0eEBJEF9eaelLPUAAP7o5CJ51i0W33sAXYNMSfET6uRa2/4jV8TWr3fwcypBYoBtdnpmH6EZTIcAL5XNh0NoeEFwR30kVwn+YEzjZ4tHf474Zk8HDkj+rZGJd47z0jcU+wndq9e3JUNfq39Au+8HRzFcXAHcpzTp3hL3ZAx8A0b4xAAAAA=="
   },
   "journal-2026-11-27": {
+    "v": "f8d1ea02",
     "kind": "project",
     "widths": [
       320,

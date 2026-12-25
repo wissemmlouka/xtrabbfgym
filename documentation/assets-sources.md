@@ -12,7 +12,7 @@ Every picture is stored in the repository and served by the site itself. The lis
 
 The label comes from the data, so a picture cannot be shown under another category. A photograph of the finished club will use the kind `club` and carries no label.
 
-Pictures are cropped, and nothing else: no cut-out, no colour grading, no retouching. They match because photographs with the same dark light were chosen.
+Pictures are cropped, and nothing else: no cut-out, no colour grading, no retouching. They match because photographs with the same dark, warm light were chosen. The opening film is made of five of these photographs: the page moves and dissolves them, the files are untouched.
 
 ## Photo d'illustration
 
@@ -20,8 +20,21 @@ Source: Pexels. Licence: [Pexels licence](https://www.pexels.com/license/), free
 
 | Name | Where | Source |
 | --- | --- | --- |
-| `hero` | Hero, wide screens | [5327467](https://www.pexels.com/photo/5327467/) |
-| `hero-portrait` | Hero, phones (same photograph, other crop) | [5327467](https://www.pexels.com/photo/5327467/) |
+| `hero` | Opening film, 1 | [5327467](https://www.pexels.com/photo/5327467/) |
+| `hero-portrait` | Opening film, 1, phones (same photograph) | [5327467](https://www.pexels.com/photo/5327467/) |
+| `hero-squat` | Opening film, 4 | [1552249](https://www.pexels.com/photo/1552249/) |
+| `hero-squat-portrait` | Opening film, 4, phones (same photograph) | [1552249](https://www.pexels.com/photo/1552249/) |
+| `hero-souleve` | Opening film, 2 | [1552103](https://www.pexels.com/photo/1552103/) |
+| `hero-souleve-portrait` | Opening film, 2, phones (same photograph) | [1552103](https://www.pexels.com/photo/1552103/) |
+| `hero-rameur` | Opening film, 3 | [7690207](https://www.pexels.com/photo/7690207/) |
+| `hero-rameur-portrait` | Opening film, 3, phones (same photograph) | [7690207](https://www.pexels.com/photo/7690207/) |
+| `hero-cordes` | Opening film, 5 | [1552242](https://www.pexels.com/photo/1552242/) |
+| `hero-cordes-portrait` | Opening film, 5, phones (same photograph) | [1552242](https://www.pexels.com/photo/1552242/) |
+| `club-debuts` | Club story | [1552252](https://www.pexels.com/photo/1552252/) |
+| `espace-plateau` | Spaces | [7031705](https://www.pexels.com/photo/7031705/) |
+| `espace-vestiaires` | Spaces | [3875514](https://www.pexels.com/photo/3875514/) |
+| `espace-douches` | Spaces | [6315801](https://www.pexels.com/photo/6315801/) |
+| `espace-vasques` | Spaces | [33599113](https://www.pexels.com/photo/33599113/) |
 | `premiere-fois` | First visit | [4753986](https://www.pexels.com/photo/4753986/) |
 | `final` | Closing section | [32695892](https://www.pexels.com/photo/32695892/) |
 | `materiel-halteres` | Equipment | [14289784](https://www.pexels.com/photo/14289784/) |
@@ -52,10 +65,6 @@ Copied from the public pages of the club's current website, https://xtrabbfpremi
 | Name | Source on xtrabbfpremium.com | Width |
 | --- | --- | --- |
 | `projet-facade` | `/media/premium/facade-512.webp` | 512 px |
-| `projet-plateau` | `/media/premium/plateau-567.webp` | 567 px |
-| `projet-accueil` | `/media/premium/accueil-567.webp` | 567 px |
-| `projet-vestiaires` | `/media/premium/vestiaires-232.webp` | 232 px |
-| `projet-sanitaires` | `/media/premium/sanitaires-256.webp` | 256 px |
 | `journal-2026-11-20` | `/media/journal/2026-11-20-512.webp` | 512 px |
 | `journal-2026-11-25` | `/media/journal/2026-11-25-567.webp` | 567 px |
 | `journal-2026-11-26` (Building Fit Pro) | `/media/journal/2026-11-26-512.webp` | 512 px |
@@ -69,7 +78,6 @@ That website's `robots.txt` asks automated visitors to stay away. It was opened 
 
 | File | What it is |
 | --- | --- |
-| `club-origine` | One frame of a film published by the club, shot at Cité El Khadhra |
 | `public/videos/coaching`, `force`, `cardio` | Three silent loops of 2 to 3 seconds from the club's films, with the captions written over them removed |
 
 **People can be recognised.** The club must have their agreement before the site goes online.

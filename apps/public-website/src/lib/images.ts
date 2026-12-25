@@ -1,7 +1,7 @@
 import pictures from './pictures.json';
 
 /** Files bundled with the site, written by scripts/optimize-images.mjs. */
-const BUNDLED: Record<string, { kind?: string; widths: number[]; width: number; height: number; preview: string }> = pictures as never;
+const BUNDLED: Record<string, { v: string; kind?: string; widths: number[]; width: number; height: number; preview: string }> = pictures as never;
 /** What a picture shows. Each kind has its own label, and a photograph of the finished club ("club") has none. */
 export type ImageKind = 'illustration' | 'project' | 'origin' | 'club';
 
@@ -33,9 +33,9 @@ export function imageSources(ref: string): ImageSources | null {
   if (bundled) {
     const picture = BUNDLED[bundled[1]!];
     if (!picture) return null;
-    const { widths, width, height, preview } = picture;
-    const set = (ext: string) => widths.map((w) => `${ref}-${w}.${ext} ${w}w`).join(', ');
-    return { avif: set('avif'), webp: set('webp'), fallback: `${ref}-${widths.at(-1)}.webp`, width, height, preview: `data:image/webp;base64,${preview}` };
+    const { v, widths, width, height, preview } = picture;
+    const set = (ext: string) => widths.map((w) => `${ref}-${w}.${ext}?v=${v} ${w}w`).join(', ');
+    return { avif: set('avif'), webp: set('webp'), fallback: `${ref}-${widths.at(-1)}.webp?v=${v}`, width, height, preview: `data:image/webp;base64,${preview}` };
   }
   if (/^\/media\/[0-9a-f-]{36}$/.test(ref)) {
     return { webp: MEDIA_WIDTHS.map((w) => `${ref}-${w}.webp ${w}w`).join(', '), fallback: `${ref}-1200.webp` };

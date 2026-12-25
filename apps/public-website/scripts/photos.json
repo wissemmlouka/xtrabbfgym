@@ -1,6 +1,21 @@
 {
-  "hero": { "pexels": 5327467, "crop": [0, 0, 1, 1], "extra": [2000] },
-  "hero-portrait": { "pexels": 5327467, "crop": [0.31, 0, 0.46, 1] },
+  "hero": { "pexels": 5327467, "crop": [0, 0, 1, 1], "quality": 60, "extra": [2000] },
+  "hero-portrait": { "pexels": 5327467, "crop": [0.31, 0, 0.46, 1], "quality": 60 },
+
+  "hero-squat": { "pexels": 1552249, "crop": [0, 0.2, 0.92, 0.8], "quality": 60, "extra": [2000] },
+  "hero-squat-portrait": { "pexels": 1552249, "crop": [0.26, 0.1, 0.46, 0.9], "quality": 60 },
+  "hero-souleve": { "pexels": 1552103, "crop": [0, 0, 1, 1], "quality": 60, "extra": [2000] },
+  "hero-souleve-portrait": { "pexels": 1552103, "crop": [0.25, 0, 0.46, 1], "quality": 60 },
+  "hero-rameur": { "pexels": 7690207, "crop": [0, 0, 1, 1], "quality": 60, "extra": [2000] },
+  "hero-rameur-portrait": { "pexels": 7690207, "crop": [0.28, 0.02, 0.46, 0.98], "quality": 60 },
+  "hero-cordes": { "pexels": 1552242, "crop": [0, 0, 1, 1], "quality": 60, "extra": [2000] },
+  "hero-cordes-portrait": { "pexels": 1552242, "crop": [0.52, 0.08, 0.42, 0.92], "quality": 60 },
+
+  "club-debuts": { "pexels": 1552252, "crop": [0.04, 0, 0.53, 1], "quality": 60 },
+  "espace-plateau": { "pexels": 7031705, "crop": [0, 0.08, 1, 0.84], "quality": 60, "extra": [2000] },
+  "espace-vestiaires": { "pexels": 3875514, "crop": [0, 0.1, 1, 0.834], "quality": 60 },
+  "espace-douches": { "pexels": 6315801, "crop": [0, 0.1, 1, 0.834], "quality": 60 },
+  "espace-vasques": { "pexels": 33599113, "crop": [0.02, 0, 0.96, 1], "quality": 60 },
 
   "premiere-fois": { "pexels": 4753986, "crop": [0, 0.04, 1, 0.92] },
   "final": { "pexels": 32695892, "crop": [0, 0, 1, 1] },
@@ -28,13 +43,7 @@
   "abdos": { "pexels": 2294362, "crop": [0.27, 0, 0.5, 1] },
   "stretching": { "pexels": 4753983, "crop": [0, 0.1, 1, 0.889] },
 
-  "club-origine": { "file": "club-origine.jpg", "kind": "origin", "crop": [0, 0.06, 1, 0.8] },
-
   "projet-facade": { "file": "projet-facade.webp", "kind": "project", "crop": [0, 0, 1, 0.9] },
-  "projet-plateau": { "file": "projet-plateau.webp", "kind": "project", "crop": [0, 0, 1, 1] },
-  "projet-accueil": { "file": "projet-accueil.webp", "kind": "project", "crop": [0, 0, 1, 1] },
-  "projet-vestiaires": { "file": "projet-vestiaires.webp", "kind": "project", "crop": [0, 0, 1, 1] },
-  "projet-sanitaires": { "file": "projet-sanitaires.webp", "kind": "project", "crop": [0, 0, 1, 1] },
 
   "journal-2026-11-20": { "file": "journal-2026-11-20.webp", "kind": "project", "crop": [0, 0, 1, 1] },
   "journal-2026-11-25": { "file": "journal-2026-11-25.webp", "kind": "project", "crop": [0, 0, 1, 1] },

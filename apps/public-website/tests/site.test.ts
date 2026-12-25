@@ -58,7 +58,7 @@ describe('structured data', () => {
 
 describe('images', () => {
   it('resolves bundled and uploaded pictures', () => {
-    expect(imageSources('/images/hero')?.avif).toContain('/images/hero-2000.avif 2000w');
+    expect(imageSources('/images/hero')?.avif).toMatch(/\/images\/hero-2000\.avif\?v=[0-9a-f]{8} 2000w/);
     expect(imageSources('/media/0b8f8a1e-1111-4222-8333-444455556666')?.webp).toContain('-480.webp 480w');
   });
 
@@ -66,15 +66,14 @@ describe('images', () => {
     for (const name of Object.keys(photos)) {
       const s = imageSources(`/images/${name}`)!;
       for (const file of [s.fallback, ...[s.avif!, s.webp].flatMap((set) => set.split(', ').map((x) => x.split(' ')[0]!))]) {
-        expect(existsSync(`public${file}`), file).toBe(true);
+        expect(existsSync(`public${file.split('?')[0]}`), file).toBe(true);
       }
     }
   });
 
   it('knows which kind of picture it shows, and takes an upload for the club unless it is marked', () => {
     expect(imageKind('/images/hero')).toBe('illustration');
-    expect(imageKind('/images/projet-plateau')).toBe('project');
-    expect(imageKind('/images/club-origine')).toBe('origin');
+    expect(imageKind('/images/projet-facade')).toBe('project');
     expect(imageKind('/media/0b8f8a1e-1111-4222-8333-444455556666')).toBe('club');
     expect(imageKind('/media/0b8f8a1e-1111-4222-8333-444455556666', true)).toBe('illustration');
   });
