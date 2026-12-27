@@ -1,0 +1,305 @@
+{
+  "site-settings": {
+    "demo": true,
+    "values": {
+      "address_city": "La Marsa",
+      "address_street": "Espace Perle Bleue, Route de Gammarth",
+      "business_phase": "PRE_LAUNCH",
+      "closing_cta": "Recevoir les informations d’ouverture",
+      "closing_text": "Date d’ouverture, tarifs, programme : dites-nous ce qui vous intéresse.",
+      "closing_title": "La prochaine étape se prépare maintenant.",
+      "club_name": "XTRA BBF GYM PREMIUM",
+      "club_since": "2019",
+      "club_text": "XTRA BBF commence en 2019, à Cité El Khadhra. C’est là que la communauté s’est construite, une séance après l’autre.\n\nLa Marsa ouvre le deuxième chapitre. Le club Premium garde la même exigence à l’entraînement et prend sa propre identité : ses matières, sa lumière, ses volumes.\n\nDeux adresses, une seule maison. Cité El Khadhra est le club d’origine. La Marsa en sera la version Premium.",
+      "club_title": "De Cité El Khadhra à La Marsa.",
+      "consent_version": "2026-12-25",
+      "cta_opening": "Réserver une visite",
+      "cta_operational": "Devenir membre",
+      "cta_pre_launch": "Recevoir les informations d’ouverture",
+      "email": "xtrabbfgym@gmail.com",
+      "first_club_place": "Cité El Khadhra",
+      "hero_label": "LA MARSA · TUNISIE",
+      "hero_text": "Après Cité El Khadhra, XTRA BBF prépare son club Premium à La Marsa. Découvrez le projet et soyez prévenu de l’ouverture.",
+      "hero_title": "La performance a une nouvelle adresse.",
+      "instagram_url": "https://www.instagram.com/xtrabbfgympremium/",
+      "lead_retention_months": "24",
+      "opening_hours": "[{\"days\":[1,2,3,4,5],\"opens\":\"06:00\",\"closes\":\"23:00\"},{\"days\":[6,7],\"opens\":\"07:00\",\"closes\":\"18:00\"}]",
+      "phone": "+21655755093",
+      "whatsapp_message": "Bonjour, je souhaite obtenir des informations concernant XTRA BBF Premium à La Marsa.",
+      "whatsapp_number": "+21655755093"
+    },
+    "unverified": [
+      "club_since",
+      "email",
+      "first_club_place",
+      "instagram_url",
+      "opening_hours",
+      "phone",
+      "whatsapp_number"
+    ]
+  },
+  "activities": [
+    {
+      "id": "f684483e-f381-4112-bf8e-59f842bba27c",
+      "name": "Musculation",
+      "description": "Charges libres et machines guidées, pour construire du muscle et gagner en force à votre rythme.",
+      "category": "STRENGTH",
+      "objectives": [
+        "MUSCLE_GAIN",
+        "STRENGTH",
+        "FITNESS"
+      ],
+      "imageUrl": "/images/musculation",
+      "illustrative": true,
+      "availability": "TO_CONFIRM",
+      "scheduleNote": null,
+      "published": true,
+      "sortOrder": 10,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "3d1d1d62-1321-4958-b309-f210c6464198",
+      "name": "Cardio",
+      "description": "Un travail d’endurance à votre allure, avant, après ou à la place de votre séance de musculation.",
+      "category": "CARDIO",
+      "objectives": [
+        "ENDURANCE",
+        "WEIGHT_LOSS"
+      ],
+      "imageUrl": "/images/cardio",
+      "illustrative": true,
+      "availability": "TO_CONFIRM",
+      "scheduleNote": null,
+      "published": true,
+      "sortOrder": 20,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "f5580ce9-d4f4-4eeb-94c8-2e6d24b3080b",
+      "name": "Circuit Training",
+      "description": "Des ateliers enchaînés qui sollicitent tout le corps, avec peu de repos entre deux exercices.",
+      "category": "GROUP",
+      "objectives": [
+        "WEIGHT_LOSS",
+        "ENDURANCE",
+        "FITNESS"
+      ],
+      "imageUrl": "/images/circuit",
+      "illustrative": true,
+      "availability": "TO_CONFIRM",
+      "scheduleNote": null,
+      "published": true,
+      "sortOrder": 30,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "32902ba6-9032-48b3-a558-4e0f5dd9be56",
+      "name": "TRX",
+      "description": "Un entraînement en suspension qui utilise le poids du corps pour développer force et gainage.",
+      "category": "STRENGTH",
+      "objectives": [
+        "MUSCLE_GAIN",
+        "STRENGTH",
+        "FITNESS"
+      ],
+      "imageUrl": "/images/trx",
+      "illustrative": true,
+      "availability": "TO_CONFIRM",
+      "scheduleNote": null,
+      "published": true,
+      "sortOrder": 40,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "93de6793-5d63-4fdb-a220-85a5462c6f65",
+      "name": "Cardio Mix",
+      "description": "Un cours collectif rythmé qui alterne les intensités.",
+      "category": "GROUP",
+      "objectives": [
+        "ENDURANCE",
+        "WEIGHT_LOSS"
+      ],
+      "imageUrl": "/images/cardio-mix",
+      "illustrative": true,
+      "availability": "TO_CONFIRM",
+      "scheduleNote": null,
+      "published": true,
+      "sortOrder": 50,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "964a3e6a-8b7f-4b58-ae53-21be7aee3273",
+      "name": "C.A.F.",
+      "description": "Cuisses, abdominaux, fessiers : un cours ciblé sur le bas du corps et la sangle abdominale.",
+      "category": "TARGETED",
+      "objectives": [
+        "FITNESS",
+        "WEIGHT_LOSS"
+      ],
+      "imageUrl": "/images/caf",
+      "illustrative": true,
+      "availability": "TO_CONFIRM",
+      "scheduleNote": null,
+      "published": true,
+      "sortOrder": 60,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "832fb6fb-f8b4-4dac-b02f-6c7d072604d2",
+      "name": "100% Abdos",
+      "description": "Une séance courte consacrée au gainage et à la sangle abdominale.",
+      "category": "TARGETED",
+      "objectives": [
+        "FITNESS",
+        "STRENGTH"
+      ],
+      "imageUrl": "/images/abdos",
+      "illustrative": true,
+      "availability": "TO_CONFIRM",
+      "scheduleNote": null,
+      "published": true,
+      "sortOrder": 70,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "4eda7370-8191-4da6-b7d0-c31903605100",
+      "name": "Stretching",
+      "description": "Mobilité, souplesse et récupération entre deux séances plus intenses.",
+      "category": "MOBILITY",
+      "objectives": [
+        "WELLBEING"
+      ],
+      "imageUrl": "/images/stretching",
+      "illustrative": true,
+      "availability": "TO_CONFIRM",
+      "scheduleNote": null,
+      "published": true,
+      "sortOrder": 80,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    }
+  ],
+  "memberships": [],
+  "coaches": [],
+  "gallery": [
+    {
+      "id": "a81c954e-1432-4be6-84c0-0b16df2f1982",
+      "title": "Le plateau",
+      "caption": "Le cœur de la séance : charges, machines et cardio.",
+      "altText": "Salle de musculation au plafond de bois, traversée par la lumière du jour",
+      "imageUrl": "/images/espace-plateau",
+      "illustrative": true,
+      "published": true,
+      "sortOrder": 10,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "c3c31269-a7d4-495b-ba7d-0a5bde3a389f",
+      "title": "Les vestiaires",
+      "caption": "Se changer, souffler, repartir.",
+      "altText": "Vestiaire aux casiers noirs, avec un banc de bois sous une lumière chaude",
+      "imageUrl": "/images/espace-vestiaires",
+      "illustrative": true,
+      "published": true,
+      "sortOrder": 20,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "41dc9681-5e60-4723-9063-5fe8e5b18f39",
+      "title": "Les douches",
+      "caption": "Quelques minutes pour redescendre.",
+      "altText": "Douche en marbre sombre soulignée d’une ligne de lumière",
+      "imageUrl": "/images/espace-douches",
+      "illustrative": true,
+      "published": true,
+      "sortOrder": 30,
+      "updatedAt": "2026-12-25T13:23:00.488829Z"
+    },
+    {
+      "id": "360d87e3-3f47-491a-abba-9e53407df7d3",
+      "title": "Les vasques",
+      "caption": "Un miroir, un peu d’eau, et la journée reprend.",
+      "altText": "Deux vasques sur un plan de pierre sombre, éclairées par le haut",
+      "imageUrl": "/images/espace-vasques",
+      "illustrative": true,
+      "published": true,
+      "sortOrder": 40,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    }
+  ],
+  "testimonials": [],
+  "faqs": [
+    {
+      "id": "2699eeea-bfe3-480c-935b-0e2d4323f37c",
+      "question": "Où se situe XTRA BBF Premium ?",
+      "answer": "Le club se trouve à l’Espace Perle Bleue, route de Gammarth, à La Marsa.",
+      "published": true,
+      "sortOrder": 10,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "2a2ddacd-1fe3-47cf-a23b-e86f0588f9be",
+      "question": "Faut-il déjà être sportif pour commencer ?",
+      "answer": "Non. Reprendre en douceur est un objectif comme un autre, et aucun niveau n’est demandé pour nous écrire.",
+      "published": true,
+      "sortOrder": 15,
+      "updatedAt": "2026-12-25T13:23:00.506936Z"
+    },
+    {
+      "id": "44f97bad-52c0-4bef-ac12-c3f117bd99fe",
+      "question": "Quelle est la date d’ouverture ?",
+      "answer": "Elle n’est pas encore annoncée. Elle sera publiée ici et sur Instagram, @xtrabbfgympremium, dès qu’elle sera fixée.",
+      "published": true,
+      "sortOrder": 20,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "02d97d16-009f-4e3e-abdb-05176bb248d3",
+      "question": "Quels sont les horaires ?",
+      "answer": "Les horaires prévus sont du lundi au vendredi de 6 h à 23 h, le samedi et le dimanche de 7 h à 18 h. Le club les confirmera avant l’ouverture.",
+      "published": true,
+      "sortOrder": 30,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "007f7474-b8c2-40ef-b048-d44a1f973ed9",
+      "question": "Quels types d’abonnements seront disponibles ?",
+      "answer": "Quatre durées sont présentées : 1, 3, 6 et 12 mois. Les tarifs de La Marsa ne sont pas encore publiés.",
+      "published": true,
+      "sortOrder": 40,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "8dd4b2ec-5ace-4d63-8a72-8c9500e63095",
+      "question": "Comment recevoir les informations d’ouverture ?",
+      "answer": "Sur Instagram, @xtrabbfgympremium, ou auprès de l’équipe sur WhatsApp. C’est gratuit et sans engagement.",
+      "published": true,
+      "sortOrder": 60,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "f7ef9aa4-9c7b-4e2e-a35a-ae324555d101",
+      "question": "Quelles activités seront proposées ?",
+      "answer": "Le programme de La Marsa sera annoncé avant l’ouverture. Les disciplines présentées sur ce site sont celles de Cité El Khadhra.",
+      "published": true,
+      "sortOrder": 70,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "1eff5b8f-c624-48d9-a428-150b17c77556",
+      "question": "Comment contacter l’équipe ?",
+      "answer": "Par WhatsApp, par téléphone ou par e-mail. La ligne est partagée avec le club de Cité El Khadhra.",
+      "published": true,
+      "sortOrder": 80,
+      "updatedAt": "2026-12-25T13:23:00.473672Z"
+    },
+    {
+      "id": "ff217261-fc2c-416e-94b5-c830863709e6",
+      "question": "Quel est le lien avec le club de Cité El Khadhra ?",
+      "answer": "C’est la même maison. XTRA BBF a ouvert son premier club à Cité El Khadhra en 2019. Le club Premium de La Marsa est son deuxième chapitre.",
+      "published": true,
+      "sortOrder": 90,
+      "updatedAt": "2026-12-25T13:23:00.506936Z"
+    }
+  ],
+  "schedule": []
+}

@@ -4,6 +4,7 @@ dist/
 dist-pages/
 target/
 .astro/
+.vercel/
 .angular/
 coverage/
 test-results/

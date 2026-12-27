@@ -2,13 +2,14 @@
 import Prose from '../components/Prose.astro';
 import { dictionary } from '../i18n';
 import Layout from '../layouts/Layout.astro';
+import { PREVIEW } from '../lib/mode';
 import { loadSite } from '../lib/site';
 
 const t = dictionary('fr');
 const site = await loadSite();
 const email = site.get('email');
 const months = site.get('lead_retention_months');
-const preview = process.env.STATIC_PREVIEW === 'true';
+const preview = PREVIEW;
 const tracking = Boolean(site.get('ga4_measurement_id') || site.get('meta_pixel_id'));
 ---
 
