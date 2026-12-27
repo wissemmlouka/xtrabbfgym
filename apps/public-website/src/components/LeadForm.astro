@@ -1,5 +1,6 @@
 ---
 import type { Dictionary } from '../i18n';
+import { PREVIEW } from '../lib/mode';
 import { formatPhone, type Site } from '../lib/site';
 import type { Duration, Objective } from '../lib/types';
 
@@ -15,7 +16,7 @@ const requestType = { PRE_LAUNCH: 'LAUNCH_OFFER', OPENING: 'VISIT', OPERATIONAL:
 const objectives = Object.entries(t.objective) as [Objective, string][];
 const durations = Object.entries(t.duration) as [Duration, string][];
 const f = t.form;
-const preview = process.env.STATIC_PREVIEW === 'true';
+const preview = PREVIEW;
 ---
 
 <div class="lead-form" data-lead>

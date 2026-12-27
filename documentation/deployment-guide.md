@@ -21,6 +21,18 @@ The website hides anything that is missing or unconfirmed. Values taken from the
 | Privacy notice wording and retention period (24 months for now) | To be approved by the business, with a lawyer. Check the duties set by Tunisian data protection law, including any declaration to the authority (INPDP) | Réglages, and `src/i18n/fr.ts` |
 | Vector logo | The header uses lettering | `src/components/Logo.astro` |
 
+## Presentation on Vercel
+
+Vercel can host the public website alone: no dashboard, no API, no database. Built there, the site takes its content from `apps/public-website/src/content/snapshot.json`, its form says that it sends nothing, and search engines are asked to stay away.
+
+1. Import the repository, then choose **public-website**. The root directory is `apps/public-website` and the preset is Astro. No environment variable is needed.
+2. Vercel publishes the branch `main`, which holds the first version and no `apps` folder. In **Settings, Environments, Production, Branch Tracking**, enter `premium-platform`.
+3. In **Deployments, Create Deployment**, enter `premium-platform`. Later pushes to that branch are published on their own.
+
+After a change of content in the demonstration, run `npm run content` in `apps/public-website` while the platform runs, and commit the file.
+
+The free Hobby plan is for personal, non-commercial use. The club's real site needs a paid plan or another host, and `API_INTERNAL_URL` set to the address of the API. The form also needs `/api/public` to be forwarded to that API, which is not set up.
+
 ## Install
 
 1. Point two names at the server, for example `www.` and `admin.` of the club's domain. Open ports 80 and 443 only.

@@ -1,5 +1,6 @@
 ---
 import type { Dictionary } from '../i18n';
+import { PREVIEW } from '../lib/mode';
 import type { Faq } from '../lib/types';
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 }
 const { t, items: published } = Astro.props;
 /** The exported preview has no API: it says so here too. */
-const items = process.env.STATIC_PREVIEW === 'true' ? [...published, t.faq.preview] : published;
+const items = PREVIEW ? [...published, t.faq.preview] : published;
 /** French puts a space before these marks, and the line must not break there. */
 const text = (s: string) => s.replace(/ (?=[?!:;»])/g, '\u00a0');
 ---

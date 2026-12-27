@@ -1,3 +1,4 @@
+import { SNAPSHOT } from './mode';
 import type { Activity, ClassSession, Coach, Faq, GalleryImage, Plan, PublicSettings, Testimonial } from './types';
 
 const BASE = process.env.API_INTERNAL_URL || 'http://localhost:8080';
@@ -12,6 +13,7 @@ const pending = new Map<string, Promise<unknown>>();
  * the given fallback: the site stays online, only without the sections it could not load.
  */
 async function read<T>(path: string, fallback: T): Promise<T> {
+  if (SNAPSHOT) return ((await import('../content/snapshot.json')).default as Record<string, unknown>)[path] as T;
   const hit = cache.get(path);
   if (hit && Date.now() - hit.at < TTL_MS) return hit.value as T;
   let request = pending.get(path) as Promise<T> | undefined;
